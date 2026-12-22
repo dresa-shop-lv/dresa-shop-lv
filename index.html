@@ -41,29 +41,24 @@
     }
 
     .settings-fab {
-      position: fixed;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 45;
-      width: 46px;
-      height: 46px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      border: 1px solid rgba(229, 213, 195, 0.42);
-      background: rgba(24, 21, 18, 0.92);
-      backdrop-filter: blur(12px);
+      border: 1px solid rgba(229, 213, 195, 0.35);
+      background: rgba(28, 24, 21, 0.92);
       color: var(--accent);
       display: grid;
       place-items: center;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+      flex-shrink: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
     }
     .settings-fab:hover {
-      transform: translateY(-50%) scale(1.06) rotate(28deg);
+      transform: scale(1.06) rotate(28deg);
       background: var(--panel-2);
+      border-color: rgba(229, 213, 195, 0.65);
     }
-    .settings-fab svg { width: 22px; height: 22px; }
+    .settings-fab svg { width: 20px; height: 20px; }
 
     .hero {
       background: linear-gradient(160deg, rgba(28, 24, 21, 0.96), rgba(16, 14, 12, 0.96));
@@ -167,38 +162,58 @@
       position: sticky;
       top: 10px;
       z-index: 20;
-      display: flex;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 7px;
+      gap: 2px;
+      padding: 6px;
       border-radius: 999px;
-      background: rgba(14, 12, 10, 0.88);
+      background: rgba(14, 12, 10, 0.9);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .tab-indicator {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 6px;
+      width: 80px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 6px 18px rgba(229, 213, 195, 0.25);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), width 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .tabs-bar.dragging .tab-indicator {
+      transition: none;
     }
 
     .tab-btn {
+      position: relative;
+      z-index: 2;
       appearance: none;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      padding: 8px 13px;
+      padding: 8px 8px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 650;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.2s ease;
     }
 
     .tab-btn:hover { color: var(--ink); }
     .tab-btn.active {
-      background: var(--accent);
       color: #14110e;
-      box-shadow: 0 6px 18px rgba(229, 213, 195, 0.22);
     }
 
     .grid {
@@ -503,18 +518,11 @@
     </div>
   </div>
 
-  <button class="settings-fab" id="openSettingsBtn" aria-label="Settings">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="3"></circle>
-      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-    </svg>
-  </button>
-
   <div class="app">
     <header class="hero">
       <div class="hero-top">
         <div class="avatar-wrap">
-          <img id="avatarImg" src="avatar.jpg?v=20" alt="Dresa Shop LV"
+          <img id="avatarImg" src="avatar.jpg?v=25" alt="Dresa Shop LV"
                onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='block';" />
           <span class="avatar-fallback" id="avatarFallback" style="display:none;">LV</span>
         </div>
@@ -522,6 +530,12 @@
           <h1 class="brand-title" data-i18n="brandTitle">Dresa Shop LV</h1>
           <p class="brand-sub" data-i18n="brandSub">Одежда • обувь • аксессуары</p>
         </div>
+        <button class="settings-fab" id="openSettingsBtn" aria-label="Settings" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
       </div>
 
       <p class="hero-desc" data-i18n="heroDesc"></p>
@@ -544,11 +558,12 @@
       </div>
     </header>
 
-    <nav class="tabs-bar" aria-label="Categories">
-      <button class="tab-btn active" data-cat="all" data-i18n="catAll">Всё</button>
-      <button class="tab-btn" data-cat="clothes" data-i18n="catClothes">Одежда</button>
-      <button class="tab-btn" data-cat="shoes" data-i18n="catShoes">Обувь</button>
-      <button class="tab-btn" data-cat="accessories" data-i18n="catAccessories">Аксессуары</button>
+    <nav class="tabs-bar" id="tabsBar" aria-label="Categories">
+      <div class="tab-indicator" id="tabIndicator"></div>
+      <button class="tab-btn active" data-cat="all" data-i18n="catAll" type="button">Всё</button>
+      <button class="tab-btn" data-cat="clothes" data-i18n="catClothes" type="button">Одежда</button>
+      <button class="tab-btn" data-cat="shoes" data-i18n="catShoes" type="button">Обувь</button>
+      <button class="tab-btn" data-cat="accessories" data-i18n="catAccessories" type="button">Аксессуары</button>
     </nav>
 
     <main class="grid" id="catalogGrid"></main>
@@ -904,13 +919,92 @@ ${t.msgPay}`;
       renderCatalog();
     });
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
+    const tabsBar = document.getElementById("tabsBar");
+    const tabIndicator = document.getElementById("tabIndicator");
+    const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+
+    function positionIndicatorToButton(btn) {
+      if (!btn || !tabsBar || !tabIndicator) return;
+      const barRect = tabsBar.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      const offsetX = btnRect.left - barRect.left;
+      tabIndicator.style.width = `${btnRect.width}px`;
+      tabIndicator.style.transform = `translateX(${offsetX}px)`;
+    }
+
+    function selectCategory(cat) {
+      activeCat = cat;
+      tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.cat === cat));
+      const activeBtn = tabButtons.find((b) => b.dataset.cat === cat) || tabButtons[0];
+      positionIndicatorToButton(activeBtn);
+      renderCatalog();
+    }
+
+    tabButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCat = btn.dataset.cat;
-        renderCatalog();
+        if (tabsBar.dataset.justDragged === "1") {
+          tabsBar.dataset.justDragged = "0";
+          return;
+        }
+        selectCategory(btn.dataset.cat);
       });
+    });
+
+    // Pointer drag / swipe across the pill bar so the indicator slides smoothly
+    let isDraggingTab = false;
+    let dragStartX = 0;
+    let dragMoved = false;
+
+    function nearestTabByClientX(clientX) {
+      let best = tabButtons[0];
+      let bestDist = Infinity;
+      tabButtons.forEach((btn) => {
+        const r = btn.getBoundingClientRect();
+        const center = r.left + r.width / 2;
+        const d = Math.abs(clientX - center);
+        if (d < bestDist) { bestDist = d; best = btn; }
+      });
+      return best;
+    }
+
+    tabsBar.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      isDraggingTab = true;
+      dragStartX = e.clientX;
+      dragMoved = false;
+      tabsBar.classList.add("dragging");
+      tabsBar.setPointerCapture(e.pointerId);
+    });
+
+    tabsBar.addEventListener("pointermove", (e) => {
+      if (!isDraggingTab) return;
+      if (Math.abs(e.clientX - dragStartX) > 6) dragMoved = true;
+      const barRect = tabsBar.getBoundingClientRect();
+      const indWidth = tabIndicator.offsetWidth || 80;
+      const rawX = e.clientX - barRect.left - indWidth / 2;
+      const clampedX = Math.max(6, Math.min(barRect.width - indWidth - 6, rawX));
+      tabIndicator.style.transform = `translateX(${clampedX}px)`;
+      const hoverBtn = nearestTabByClientX(e.clientX);
+      tabButtons.forEach((b) => b.classList.toggle("active", b === hoverBtn));
+    });
+
+    function finishTabDrag(e) {
+      if (!isDraggingTab) return;
+      isDraggingTab = false;
+      tabsBar.classList.remove("dragging");
+      if (dragMoved) {
+        tabsBar.dataset.justDragged = "1";
+        const targetBtn = nearestTabByClientX(e.clientX);
+        selectCategory(targetBtn.dataset.cat);
+        setTimeout(() => { tabsBar.dataset.justDragged = "0"; }, 60);
+      }
+    }
+
+    tabsBar.addEventListener("pointerup", finishTabDrag);
+    tabsBar.addEventListener("pointercancel", finishTabDrag);
+    window.addEventListener("resize", () => {
+      const activeBtn = tabButtons.find((b) => b.dataset.cat === activeCat) || tabButtons[0];
+      positionIndicatorToButton(activeBtn);
     });
 
     const checkoutModal = document.getElementById("checkoutModal");
@@ -980,15 +1074,39 @@ ${t.msgPay}`;
       applySiteLock(statusObj);
     }
 
-    window.addEventListener("storage", (e) => {
-      if (e.key === STATUS_STORAGE_KEY) loadSiteStatus();
+    const shopChannel = ("BroadcastChannel" in window) ? new BroadcastChannel("dresa_shop_sync_v1") : null;
+    if (shopChannel) {
+      shopChannel.addEventListener("message", async (ev) => {
+        const msg = ev.data || {};
+        if (msg.type === "status") {
+          applySiteLock(msg.payload);
+        } else if (msg.type === "catalog") {
+          await loadCatalog();
+          renderCatalog();
+        }
+      });
+    }
+
+    window.addEventListener("storage", async (e) => {
+      if (e.key === STATUS_STORAGE_KEY) {
+        loadSiteStatus();
+      } else if (e.key === STORAGE_KEYS.catalog) {
+        await loadCatalog();
+        renderCatalog();
+      }
     });
+
+    setInterval(loadSiteStatus, 2500);
 
     (async function init() {
       await loadSiteStatus();
       loadCartFromStorage();
       await loadCatalog();
       applyTranslations();
+      requestAnimationFrame(() => {
+        const activeBtn = tabButtons.find((b) => b.dataset.cat === activeCat) || tabButtons[0];
+        positionIndicatorToButton(activeBtn);
+      });
     })();
   </script>
 </body>
