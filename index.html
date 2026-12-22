@@ -430,6 +430,13 @@
       from { opacity: 0; transform: translateY(-14px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    @media (min-width: 768px) {
+      .app { max-width: 920px; }
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .modal { width: min(720px, 100%); }
+      .checkout-bar { width: min(880px, calc(100% - 32px)); }
+    }
   </style>
 </head>
 <body>
@@ -437,7 +444,7 @@
     <header class="hero">
       <div class="hero-top">
         <div class="avatar-wrap" id="avatarWrap">
-          <img id="avatarImg" src="avatar.jpg" alt="Dresa Shop LV"
+          <img id="avatarImg" src="avatar.jpg?v=17" alt="Dresa Shop LV"
                onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='block';" />
           <span class="avatar-fallback" id="avatarFallback" style="display:none;">LV</span>
         </div>
@@ -509,6 +516,7 @@
           Написать
         </a>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
+                    <button class="ghost-btn" id="copyOrderBtn" type="button">Копировать</button>
           <button class="ghost-btn" id="closeModalBtn">Закрыть</button>
           <button class="ghost-btn" id="clearCartBtn">Очистить</button>
         </div>
@@ -683,6 +691,18 @@
     });
 
 
+
+
+    const copyBtn = document.getElementById("copyOrderBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(orderMessage.value);
+          copyBtn.textContent = "Скопировано";
+          setTimeout(() => { copyBtn.textContent = "Копировать"; }, 1500);
+        } catch (_) {}
+      });
+    }
 
     if (window.Telegram && Telegram.WebApp) {
       Telegram.WebApp.ready();
