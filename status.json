@@ -1,5 +1,6 @@
 {
-  "mode": "MAINTENANCE",
-  "message": "",
-  "updatedAt": "2026-12-23T13:27:55.369Z"
+  "mode": "online",
+  "purchasesDisabled": false,
+  "title": "Сайт работает",
+  "reason": ""
 }
