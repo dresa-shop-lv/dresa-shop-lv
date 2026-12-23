@@ -1,22 +1,98 @@
 [
   {
     "id": 1,
-    "nameEn": "Heavyweight Noir Hoodie",
-    "nameRu": "Худи Heavyweight Noir",
-    "nameLv": "Heavyweight Noir džemperis",
-    "category": "clothes",
-    "price": 49.0,
-    "image": "",
-    "icon": "🧥"
+    "cat": "clothes",
+    "title": "Heavyweight Noir Hoodie",
+    "title_i18n": {
+      "ru": "Худи Heavyweight Noir",
+      "en": "Heavyweight Noir Hoodie",
+      "lv": "Heavyweight Noir kapučjaka"
+    },
+    "price": 49,
+    "img": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=75"
   },
   {
     "id": 2,
-    "nameEn": "Boxy Fit Longsleeve",
-    "nameRu": "Лонгслив Boxy Fit",
-    "nameLv": "Boxy Fit longslīvs",
-    "category": "clothes",
-    "price": 32.0,
-    "image": "",
-    "icon": "👕"
+    "cat": "clothes",
+    "title": "Boxy Fit Long Sleeve",
+    "title_i18n": {
+      "ru": "Лонгслив Boxy Fit",
+      "en": "Boxy Fit Long Sleeve",
+      "lv": "Boxy Fit garroku krekls"
+    },
+    "price": 32,
+    "img": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=75"
+  },
+  {
+    "id": 3,
+    "cat": "clothes",
+    "title": "Utility Cargo Pants",
+    "title_i18n": {
+      "ru": "Карго-брюки Utility",
+      "en": "Utility Cargo Pants",
+      "lv": "Utility cargo bikses"
+    },
+    "price": 58,
+    "img": "https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=600&q=75"
+  },
+  {
+    "id": 4,
+    "cat": "shoes",
+    "title": "Retro Runner Sneakers",
+    "title_i18n": {
+      "ru": "Кроссовки Retro Runner",
+      "en": "Retro Runner Sneakers",
+      "lv": "Retro Runner kedas"
+    },
+    "price": 84,
+    "img": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=75"
+  },
+  {
+    "id": 5,
+    "cat": "shoes",
+    "title": "Low Court Sneakers",
+    "title_i18n": {
+      "ru": "Кеды Low Court",
+      "en": "Low Court Sneakers",
+      "lv": "Low Court kedas"
+    },
+    "price": 69,
+    "img": "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=75"
+  },
+  {
+    "id": 6,
+    "cat": "shoes",
+    "title": "Chunky Sole Boots",
+    "title_i18n": {
+      "ru": "Ботинки Chunky Sole",
+      "en": "Chunky Sole Boots",
+      "lv": "Chunky Sole zābaki"
+    },
+    "price": 96,
+    "img": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=600&q=75"
+  },
+  {
+    "id": 7,
+    "cat": "accessories",
+    "title": "Washed Cap",
+    "title_i18n": {
+      "ru": "Кепка Washed Cap",
+      "en": "Washed Cap",
+      "lv": "Washed cepure"
+    },
+    "price": 24,
+    "img": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=600&q=75"
+  },
+  {
+    "id": 8,
+    "cat": "accessories",
+    "title": "Crossbody Mini Bag",
+    "title_i18n": {
+      "ru": "Сумка Crossbody Mini",
+      "en": "Crossbody Mini Bag",
+      "lv": "Crossbody Mini soma"
+    },
+    "price": 39,
+    "img": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=75"
   }
 ]
