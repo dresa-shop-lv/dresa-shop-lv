@@ -43,9 +43,10 @@
       const banner = document.getElementById("statusBanner");
       try {
         const status = await loadJson("status.json");
-        if (status && status.mode && status.mode !== "ONLINE") {
+        const mode = String(status?.mode || "").toLowerCase();
+        if (status && mode && mode !== "online") {
           banner.style.display = "block";
-          banner.textContent = status.message || (status.mode === "MAINTENANCE"
+          banner.textContent = status.reason || status.message || (mode === "maintenance"
             ? "Технический перерыв. Сайт временно недоступен."
             : "Покупки временно отключены.");
         }
@@ -56,16 +57,18 @@
         const arr = Array.isArray(products) ? products : (products.products || []);
         const grid = document.getElementById("catalog");
         grid.innerHTML = arr.map((p) => {
-          const img = safeUrl(p.image);
+          const img = safeUrl(p.image || p.img);
           const icon = p.icon || "🛍️";
+          const title = p.nameRu || p.title_i18n?.ru || p.title || p.nameEn || p.nameLv || "Товар";
+          const cat = p.category || p.cat || "item";
           return `
             <div class="card">
               <div class="thumb">
                 ${img ? `<img src="${img}" alt="" /><span class="icon-tag">${icon}</span>` : `<span>${icon}</span>`}
               </div>
               <div class="body">
-                <div class="muted">${p.category || "item"}</div>
-                <div><strong>${p.nameRu || p.nameEn || p.nameLv || "Товар"}</strong></div>
+                <div class="muted">${cat}</div>
+                <div><strong>${title}</strong></div>
                 <div class="price">€${Number(p.price || 0).toFixed(2)}</div>
               </div>
             </div>
