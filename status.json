@@ -1,6 +1,6 @@
 {
-  "mode": "restock",
-  "purchasesDisabled": true,
-  "title": "Покупки отключены",
-  "reason": "Добавление новой продукции и новых товаров. Оформление заказов временно приостановлено."
+  "mode": "online",
+  "purchasesDisabled": false,
+  "title": "Сайт работает",
+  "reason": ""
 }
