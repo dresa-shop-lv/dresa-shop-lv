@@ -65,9 +65,7 @@
     }
     .settings-fab svg { width: 20px; height: 20px; }
 
-    .app {
-      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+
     body.settings-open .app {
       opacity: 0.22;
       transform: scale(0.98);
@@ -201,22 +199,25 @@
     .link-card span { font-size: 11.5px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .tabs-bar {
-      position: sticky;
+      position: relative;
       top: 10px;
       z-index: 20;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 2px;
+      gap: 4px;
       padding: 6px;
       border-radius: 999px;
-      background: rgba(14, 12, 10, 0.9);
+      background: rgba(14, 12, 10, 0.92);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-      touch-action: pan-y;
+      overflow-x: auto;
+      scrollbar-width: none;
+      touch-action: pan-x;
       user-select: none;
     }
+    .tabs-bar::-webkit-scrollbar { display: none; }
 
     .tab-indicator {
       position: absolute;
@@ -255,14 +256,13 @@
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      padding: 8px 8px;
+      padding: 8px 11px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 650;
       cursor: pointer;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      flex: 0 0 auto;
       transition: color 0.2s ease;
     }
 
@@ -285,12 +285,9 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
-      opacity: 0;
-      transform: translateY(20px) scale(0.98);
-      transition:
-        opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.25s ease;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: border-color 0.25s ease;
     }
 
     .product-card.in-view {
@@ -577,7 +574,7 @@
     <header class="hero">
       <div class="hero-top">
         <div class="avatar-wrap">
-          <img id="avatarImg" src="avatar.jpg?v=25" alt="Dresa Shop LV"
+          <img id="avatarImg" src="avatar.jpg?v=27" alt="Dresa Shop LV"
                onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='block';" />
           <span class="avatar-fallback" id="avatarFallback" style="display:none;">LV</span>
         </div>
@@ -943,8 +940,7 @@
         </div>
       `).join("");
 
-      const lines = items.map((i) => `• ${i.title} x${i.qty} — €${(i.qty * Number(i.price)).toFixed(2)}`).join("
-");
+      const lines = items.map((i) => `• ${i.title} x${i.qty} — €${(i.qty * Number(i.price)).toFixed(2)}`).join("\n");
       const text = `${t.msgGreeting}
 
 ${lines}
