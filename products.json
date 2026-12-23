@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": 1,
+    "cat": "shoes",
+    "title": "TEST",
+    "title_i18n": {
+      "ru": "TEST",
+      "en": "TEST",
+      "lv": "TEST"
+    },
+    "price": 35,
+    "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ79xTBhrKpXC63hTjZSUQVC22uoeqwf15pUmN-PQDG7w&s=10"
+  }
+]
