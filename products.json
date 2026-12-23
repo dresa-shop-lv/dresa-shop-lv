@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": 1,
+    "nameEn": "Heavyweight Noir Hoodie",
+    "nameRu": "Худи Heavyweight Noir",
+    "nameLv": "Heavyweight Noir džemperis",
+    "category": "clothes",
+    "price": 49.0,
+    "image": "",
+    "icon": "🧥"
+  },
+  {
+    "id": 2,
+    "nameEn": "Boxy Fit Longsleeve",
+    "nameRu": "Лонгслив Boxy Fit",
+    "nameLv": "Boxy Fit longslīvs",
+    "category": "clothes",
+    "price": 32.0,
+    "image": "",
+    "icon": "👕"
+  }
+]

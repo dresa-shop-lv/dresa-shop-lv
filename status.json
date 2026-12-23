@@ -1,6 +1,5 @@
 {
-  "mode": "online",
-  "purchasesDisabled": false,
-  "title": "Сайт работает",
-  "reason": ""
+  "mode": "ONLINE",
+  "message": "",
+  "updatedAt": "2026-12-23T15:23:00+02:00"
 }
