@@ -1,6 +1,6 @@
 {
-  "mode": "online",
-  "purchasesDisabled": false,
-  "title": "Сайт работает",
-  "reason": ""
+  "mode": "maintenance",
+  "purchasesDisabled": true,
+  "title": "Технический перерыв",
+  "reason": "Ведутся технические работы. Сайт временно недоступен до завершения обновления."
 }
