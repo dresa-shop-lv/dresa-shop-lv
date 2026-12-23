@@ -1138,14 +1138,51 @@
       }
     });
 
-    setInterval(async () => {
-      await loadSiteStatus();
-      const prevIds = JSON.stringify(products.map((p) => Number(p.id)));
-      await loadCatalog();
-      const nextIds = JSON.stringify(products.map((p) => Number(p.id)));
-      if (prevIds !== nextIds) {
-        renderCatalog();
-        updateCartUI();
+    let lastSyncAt = 0;
+    let isSyncing = false;
+
+    async function syncStoreNow(forceRender = false) {
+      const now = Date.now();
+      if (isSyncing || now - lastSyncAt < 600) return;
+      isSyncing = true;
+      lastSyncAt = now;
+
+      try {
+        await loadSiteStatus();
+        const prevSnapshot = JSON.stringify(
+          products.map((p) => [Number(p.id), p.cat, p.title, Number(p.price), p.img || ""])
+        );
+        await loadCatalog();
+        const nextSnapshot = JSON.stringify(
+          products.map((p) => [Number(p.id), p.cat, p.title, Number(p.price), p.img || ""])
+        );
+
+        if (forceRender || prevSnapshot !== nextSnapshot) {
+          renderCatalog();
+          updateCartUI();
+        }
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        syncStoreNow(false);
+      }
+    });
+
+    window.addEventListener("pageshow", () => {
+      syncStoreNow(false);
+    });
+
+    if (window.Telegram?.WebApp?.onEvent) {
+      Telegram.WebApp.onEvent("activated", () => syncStoreNow(false));
+    }
+
+    setInterval(() => {
+      if (document.visibilityState === "visible") {
+        syncStoreNow(false);
       }
     }, 8000);
 
