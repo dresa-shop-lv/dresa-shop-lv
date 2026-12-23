@@ -199,38 +199,33 @@
     .link-card span { font-size: 11.5px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .tabs-bar {
-      position: relative;
+      position: sticky;
       top: 10px;
       z-index: 20;
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       padding: 6px;
       border-radius: 999px;
       background: rgba(14, 12, 10, 0.92);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-      overflow-x: auto;
-      scrollbar-width: none;
-      touch-action: pan-x;
       user-select: none;
     }
-    .tabs-bar::-webkit-scrollbar { display: none; }
-
     .tab-indicator {
       position: absolute;
       top: 6px;
       bottom: 6px;
-      left: 6px;
+      left: 0;
       width: 80px;
       border-radius: 999px;
       background: #f5efe6;
       box-shadow:
         0 0 18px rgba(255, 255, 255, 0.45),
         0 6px 18px rgba(229, 213, 195, 0.35);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
       z-index: 1;
     }
@@ -256,14 +251,17 @@
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      padding: 8px 11px;
+      padding: 9px 4px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 650;
       cursor: pointer;
       white-space: nowrap;
-      flex: 0 0 auto;
-      transition: color 0.2s ease;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.25s ease;
     }
 
     .tab-btn:hover { color: var(--ink); }
@@ -285,9 +283,12 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      transition: border-color 0.25s ease;
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+      transition:
+        opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease;
     }
 
     .product-card.in-view {
@@ -574,7 +575,7 @@
     <header class="hero">
       <div class="hero-top">
         <div class="avatar-wrap">
-          <img id="avatarImg" src="avatar.jpg?v=27" alt="Dresa Shop LV"
+          <img id="avatarImg" src="avatar.jpg?v=29" alt="Dresa Shop LV"
                onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='block';" />
           <span class="avatar-fallback" id="avatarFallback" style="display:none;">LV</span>
         </div>
@@ -864,13 +865,16 @@
       observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            requestAnimationFrame(() => entry.target.classList.add("in-view"));
+            entry.target.classList.add("in-view");
+          } else {
+            entry.target.classList.remove("in-view");
           }
         });
-      }, { threshold: 0.08 });
+      }, { threshold: 0.08, rootMargin: "0px 0px -10px 0px" });
 
-      document.querySelectorAll(".product-card").forEach((card, idx) => {
-        card.style.transitionDelay = `${Math.min(idx * 40, 220)}ms`;
+      const cards = document.querySelectorAll(".product-card");
+      cards.forEach((card, idx) => {
+        card.style.transitionDelay = `${Math.min(idx * 35, 180)}ms`;
         observer.observe(card);
       });
     }
@@ -992,10 +996,9 @@ ${t.msgPay}`;
 
     function positionIndicatorToButton(btn) {
       if (!btn || !tabsBar || !tabIndicator) return;
-      const barRect = tabsBar.getBoundingClientRect();
-      const btnRect = btn.getBoundingClientRect();
-      const offsetX = btnRect.left - barRect.left;
-      tabIndicator.style.width = `${btnRect.width}px`;
+      const offsetX = btn.offsetLeft;
+      const width = btn.offsetWidth;
+      tabIndicator.style.width = `${width}px`;
       tabIndicator.style.transform = `translateX(${offsetX}px)`;
     }
 
@@ -1009,66 +1012,10 @@ ${t.msgPay}`;
 
     tabButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (tabsBar.dataset.justDragged === "1") {
-          tabsBar.dataset.justDragged = "0";
-          return;
-        }
         selectCategory(btn.dataset.cat);
       });
     });
 
-    // Pointer drag / swipe across the pill bar so the indicator slides smoothly
-    let isDraggingTab = false;
-    let dragStartX = 0;
-    let dragMoved = false;
-
-    function nearestTabByClientX(clientX) {
-      let best = tabButtons[0];
-      let bestDist = Infinity;
-      tabButtons.forEach((btn) => {
-        const r = btn.getBoundingClientRect();
-        const center = r.left + r.width / 2;
-        const d = Math.abs(clientX - center);
-        if (d < bestDist) { bestDist = d; best = btn; }
-      });
-      return best;
-    }
-
-    tabsBar.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0 && e.pointerType === "mouse") return;
-      isDraggingTab = true;
-      dragStartX = e.clientX;
-      dragMoved = false;
-      tabsBar.classList.add("dragging");
-      tabsBar.setPointerCapture(e.pointerId);
-    });
-
-    tabsBar.addEventListener("pointermove", (e) => {
-      if (!isDraggingTab) return;
-      if (Math.abs(e.clientX - dragStartX) > 6) dragMoved = true;
-      const barRect = tabsBar.getBoundingClientRect();
-      const indWidth = tabIndicator.offsetWidth || 80;
-      const rawX = e.clientX - barRect.left - indWidth / 2;
-      const clampedX = Math.max(6, Math.min(barRect.width - indWidth - 6, rawX));
-      tabIndicator.style.transform = `translateX(${clampedX}px)`;
-      const hoverBtn = nearestTabByClientX(e.clientX);
-      tabButtons.forEach((b) => b.classList.toggle("active", b === hoverBtn));
-    });
-
-    function finishTabDrag(e) {
-      if (!isDraggingTab) return;
-      isDraggingTab = false;
-      tabsBar.classList.remove("dragging");
-      if (dragMoved) {
-        tabsBar.dataset.justDragged = "1";
-        const targetBtn = nearestTabByClientX(e.clientX);
-        selectCategory(targetBtn.dataset.cat);
-        setTimeout(() => { tabsBar.dataset.justDragged = "0"; }, 60);
-      }
-    }
-
-    tabsBar.addEventListener("pointerup", finishTabDrag);
-    tabsBar.addEventListener("pointercancel", finishTabDrag);
     window.addEventListener("resize", () => {
       const activeBtn = tabButtons.find((b) => b.dataset.cat === activeCat) || tabButtons[0];
       positionIndicatorToButton(activeBtn);
