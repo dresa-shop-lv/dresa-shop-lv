@@ -22,5 +22,27 @@
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_211658_7743825399_1_3.jpg",
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_211658_7743825399_1_4.jpg"
     ]
+  },
+  {
+    "id": 2,
+    "cat": "clothes",
+    "title": "kkk",
+    "title_i18n": {
+      "ru": "ккк",
+      "en": "kkk",
+      "lv": "kkk"
+    },
+    "desc": "Окак",
+    "desc_i18n": {
+      "ru": "Окак",
+      "en": "Okak",
+      "lv": "Okak"
+    },
+    "price": 124,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_212159_7743825399_1_1.jpg",
+    "imgs": [
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_212159_7743825399_1_1.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_212159_7743825399_1_2.jpg"
+    ]
   }
 ]
