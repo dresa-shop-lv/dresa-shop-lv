@@ -464,7 +464,23 @@
       transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease;
     }
     .lang-option:hover { border-color: rgba(229, 213, 195, 0.5); transform: translateX(-2px); }
-    .lang-option.active { background: var(--accent); color: #14110e; border-color: var(--accent); }
+    .lang-option.active {
+      position: relative;
+      background: var(--accent);
+      color: #14110e;
+      border-color: var(--accent);
+      overflow: hidden;
+    }
+    .lang-option.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 4px;
+      border-radius: 999px;
+      background: #14110e;
+    }
 
     .order-preview { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
     .order-item {
@@ -918,41 +934,11 @@
       });
 
       document.querySelectorAll(".lang-option").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const nextLang = btn.dataset.lang;
-        const statusEl = document.getElementById("saveStatus");
-        const now = Date.now();
-
-        // Keep only switches within the last 10 seconds
-        langSwitchTimestamps.push(now);
-        while (langSwitchTimestamps.length && now - langSwitchTimestamps[0] > 10000) {
-          langSwitchTimestamps.shift();
-        }
-        const isSpam = langSwitchTimestamps.length > 5;
-        const copy = LANG_OVERLAY_TEXT[nextLang] || LANG_OVERLAY_TEXT.ru;
-
-        closeSettings();
-        if (statusEl) statusEl.textContent = copy.wait;
-        if (langOverlayTitle) {
-          langOverlayTitle.textContent = isSpam ? copy.chill : copy.translating;
-        }
-        if (langOverlaySub) {
-          langOverlaySub.textContent = isSpam ? copy.translating : "";
-        }
-        if (langOverlay) langOverlay.classList.add("active");
-
-        // Translate immediately without waiting 5 seconds
-        currentLang = nextLang;
-        localStorage.setItem(STORAGE_KEYS.lang, currentLang);
-        applyTranslations();
-
-        if (langSwitchTimer) clearTimeout(langSwitchTimer);
-        const hideDelay = isSpam ? 4500 : 900;
-        langSwitchTimer = setTimeout(() => {
-          if (langOverlay) langOverlay.classList.remove("active");
-        }, hideDelay);
+        const isSelected = btn.dataset.lang === currentLang;
+        btn.classList.toggle("active", isSelected);
+        const check = btn.querySelector(".lang-check");
+        if (check) check.textContent = isSelected ? "✓" : "";
       });
-    });
 
       document.getElementById("saveStatus").textContent = t.savedStatus;
       renderCatalog();
