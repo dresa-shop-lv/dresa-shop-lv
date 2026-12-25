@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dresa Shop LV</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0c0b0a;
+      --panel: #161412;
+      --panel-2: #1e1b18;
+      --ink: #f5f1ec;
+      --muted: #b5aba0;
+      --accent: #e5d5c3;
+      --accent-soft: rgba(229, 213, 195, 0.14);
+      --border: rgba(245, 241, 236, 0.14);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(229, 213, 195, 0.14), transparent 55%),
+        linear-gradient(180deg, #0e0c0b 0%, #090807 100%);
+      padding: 16px 14px 104px;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .settings-fab {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(229, 213, 195, 0.38);
+      background: rgba(28, 24, 21, 0.92);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
+    }
+    .settings-fab:hover {
+      transform: scale(1.06) rotate(35deg);
+      background: var(--panel-2);
+      border-color: rgba(229, 213, 195, 0.7);
+    }
+    .settings-fab.is-open {
+      transform: rotate(180deg) scale(1.04);
+      background: var(--accent);
+      color: #14110e;
+    }
+    .settings-fab svg { width: 20px; height: 20px; }
+
+    body.settings-open .app {
+      opacity: 0.22;
+      transform: scale(0.98);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .modal-header-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .close-x-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.2s ease;
+    }
+    .close-x-btn:hover {
+      background: var(--accent);
+      color: #14110e;
+      transform: rotate(90deg);
+    }
+
+    .hero {
+      background: linear-gradient(160deg, rgba(28, 24, 21, 0.96), rgba(16, 14, 12, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      animation: fadeDown 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid rgba(229, 213, 195, 0.45);
+      background: var(--panel-2);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-fallback {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .brand-meta { min-width: 0; flex: 1; }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-desc {
+      margin-top: 14px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #ded5ca;
+    }
+
+    .links-row {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      min-width: 0;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(229, 213, 195, 0.45);
+      background: var(--panel-2);
+    }
+
+    .link-card > div { min-width: 0; }
+    .link-card strong { font-size: 13px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .link-card span { font-size: 11.5px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .tabs-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: center;
+      gap: 2px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(14, 12, 10, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      user-select: none;
+    }
+    .tab-indicator {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 0;
+      width: 80px;
+      border-radius: 999px;
+      background: #f5efe6;
+      box-shadow:
+        0 0 18px rgba(255, 255, 255, 0.45),
+        0 6px 18px rgba(229, 213, 195, 0.35);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .tab-indicator::after {
+      content: "";
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      bottom: -5px;
+      height: 3px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.95);
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 2;
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 4px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.25s ease;
+    }
+
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active { color: #14110e; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .product-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+      transition:
+        opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease;
+    }
+
+    .product-card.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .product-card:hover { border-color: rgba(229, 213, 195, 0.42); }
+
+    .thumb {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      background: var(--panel-2);
+      overflow: hidden;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .thumb img { transform: scale(1.05); }
+
+    .product-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .product-title {
+      font-size: 13.5px;
+      font-weight: 650;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .product-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .price { font-size: 14px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    .add-btn {
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .add-btn:active { transform: scale(0.95); }
+    .add-btn:hover { background: var(--accent); color: #12100e; }
+
+    .checkout-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%) translateY(130%);
+      width: min(512px, calc(100% - 24px));
+      background: rgba(24, 21, 18, 0.95);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(229, 213, 195, 0.35);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 40;
+    }
+    .checkout-bar.visible { transform: translateX(-50%) translateY(0); }
+
+    .primary-btn {
+      border: none;
+      background: var(--accent);
+      color: #14110e;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    .primary-btn:hover { transform: translateY(-1px); }
+
+    .ghost-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal {
+      width: min(460px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #171412;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      transform: translateY(18px) scale(0.96);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backdrop.open .modal { transform: translateY(0) scale(1); }
+
+    .lang-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lang-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease;
+    }
+    .lang-option:hover { border-color: rgba(229, 213, 195, 0.5); transform: translateX(-2px); }
+    .lang-option.active { background: var(--accent); color: #14110e; border-color: var(--accent); }
+
+    .order-preview { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .order-item {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 10px; font-size: 12.5px;
+    }
+    .order-item img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
+
+    .payment-box {
+      margin-top: 12px; padding: 12px; border-radius: 12px;
+      background: var(--panel-2); border: 1px solid var(--border); font-size: 12.5px;
+    }
+
+    .msg-box {
+      margin-top: 12px; width: 100%; min-height: 96px;
+      border-radius: 12px; border: 1px solid var(--border);
+      background: #0f0d0b; color: var(--ink); padding: 10px;
+      font-family: inherit; font-size: 12.5px; resize: vertical;
+    }
+
+    .modal-actions { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .modal-row { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+    .save-toast {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(9, 8, 7, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      pointer-events: auto;
+      user-select: none;
+    }
+    .lock-overlay.active { display: flex; }
+    .lock-card {
+      width: min(440px, 100%);
+      background: rgba(24, 21, 18, 0.94);
+      border: 1px solid rgba(229, 213, 195, 0.35);
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .lock-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #14110e;
+      background: var(--accent);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .lock-title { font-size: 21px; font-weight: 800; margin-bottom: 10px; }
+    .lock-reason { font-size: 14px; line-height: 1.55; color: #ded5ca; }
+    body.site-locked .app,
+    body.site-locked .settings-fab,
+    body.site-locked .checkout-bar,
+    body.site-locked .backdrop {
+      filter: blur(10px);
+      pointer-events: none !important;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (min-width: 768px) {
+      .app { max-width: 920px; }
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .modal { width: min(680px, 100%); }
+      .checkout-bar { width: min(880px, calc(100% - 32px)); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="lock-overlay" id="siteLockOverlay" aria-live="polite" aria-modal="true" role="dialog">
+    <div class="lock-card">
+      <div class="lock-tag" id="lockTag">MAINTENANCE</div>
+      <h2 class="lock-title" id="lockTitle">Технический перерыв</h2>
+      <p class="lock-reason" id="lockReason">Ведутся технические работы.</p>
+    </div>
+  </div>
+
+  <div class="app">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="avatar-wrap">
+          <img id="avatarImg" src="avatar.jpg?v=29" alt="Dresa Shop LV"
+               onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='block';" />
+          <span class="avatar-fallback" id="avatarFallback" style="display:none;">LV</span>
+        </div>
+        <div class="brand-meta">
+          <h1 class="brand-title" data-i18n="brandTitle">Dresa Shop LV</h1>
+          <p class="brand-sub" data-i18n="brandSub">Одежда • обувь • аксессуары</p>
+        </div>
+        <button class="settings-fab" id="openSettingsBtn" aria-label="Settings" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p class="hero-desc" data-i18n="heroDesc"></p>
+
+      <div class="links-row">
+        <a class="link-card" href="https://t.me/drezashop" target="_blank" rel="noopener noreferrer">
+          <div>
+            <strong data-i18n="reviews">Отзывы</strong>
+            <span>@drezashop</span>
+          </div>
+          <span>↗</span>
+        </a>
+        <a class="link-card" href="https://www.tiktok.com/@dreza_shop_lv" target="_blank" rel="noopener noreferrer">
+          <div>
+            <strong data-i18n="tiktok">TikTok канал</strong>
+            <span>dreza_shop_lv</span>
+          </div>
+          <span>↗</span>
+        </a>
+      </div>
+    </header>
+
+    <nav class="tabs-bar" id="tabsBar" aria-label="Categories">
+      <div class="tab-indicator" id="tabIndicator"></div>
+      <button class="tab-btn active" data-cat="all" data-i18n="catAll" type="button">Всё</button>
+      <button class="tab-btn" data-cat="clothes" data-i18n="catClothes" type="button">Одежда</button>
+      <button class="tab-btn" data-cat="shoes" data-i18n="catShoes" type="button">Обувь</button>
+      <button class="tab-btn" data-cat="accessories" data-i18n="catAccessories" type="button">Аксессуары</button>
+    </nav>
+
+    <main class="grid" id="catalogGrid"></main>
+    <p class="save-toast" id="saveStatus"></p>
+  </div>
+
+  <div class="checkout-bar" id="checkoutBar">
+    <div>
+      <div id="cartSummary" style="font-size:13px;font-weight:700;">0 шт. в заказе</div>
+      <div id="cartTotal" style="font-size:12px;color:var(--muted);">Итого: €0.00</div>
+    </div>
+    <button class="primary-btn" id="openCheckoutBtn" data-i18n="checkoutBtn">Оформить заказ</button>
+  </div>
+
+  <div class="backdrop" id="settingsModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header-row">
+        <button class="close-x-btn" id="closeSettingsBtn" type="button" aria-label="Close">×</button>
+        <h3 data-i18n="settingsTitle">Настройки</h3>
+      </div>
+      <p data-i18n="settingsSubtitle">Выберите язык интерфейса. Выбор сохраняется автоматически.</p>
+      <div class="lang-list">
+        <button class="lang-option" data-lang="ru" type="button"><span>Русский</span><span class="lang-check">✓</span></button>
+        <button class="lang-option" data-lang="en" type="button"><span>English</span><span class="lang-check"></span></button>
+        <button class="lang-option" data-lang="lv" type="button"><span>Latviešu</span><span class="lang-check"></span></button>
+      </div>
+      <div class="modal-actions">
+        <div class="modal-row">
+          <button class="ghost-btn" id="resetCatalogBtn" type="button" data-i18n="resetCatalog">Обновить каталог</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="checkoutModal" aria-hidden="true">
+    <div class="modal">
+      <h3 data-i18n="orderTitle">Оформление заказа</h3>
+      <p data-i18n="orderNote">Для полного оформления заказа напишите владельцу магазина (@ramilkalv).</p>
+      <div class="order-preview" id="orderPreview"></div>
+      <div class="payment-box"><strong data-i18n="paymentLabel">Способы оплаты:</strong></div>
+      <textarea class="msg-box" id="orderMessage" readonly></textarea>
+      <div class="modal-actions">
+        <a class="primary-btn" id="tgDmLink" href="https://t.me/ramilkalv" target="_blank" rel="noopener noreferrer" style="text-decoration:none;text-align:center;" data-i18n="writeBtn">Написать</a>
+        <div class="modal-row">
+          <button class="ghost-btn" id="copyOrderBtn" type="button" data-i18n="copyBtn">Копировать</button>
+          <button class="ghost-btn" id="closeModalBtn" type="button" data-i18n="closeBtn">Закрыть</button>
+          <button class="ghost-btn" id="clearCartBtn" type="button" data-i18n="clearBtn">Очистить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const OWNER_USERNAME = "ramilkalv";
+    const RAW_BASE = "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main";
+    const STORAGE_KEYS = {
+      lang: "dresa_shop_lang_v1",
+      cart: "dresa_shop_cart_v1",
+      catalog: "dresa_shop_catalog_v1"
+    };
+
+    const I18N = {
+      ru: {
+        brandTitle: "Dresa Shop LV",
+        brandSub: "Одежда • обувь • аксессуары",
+        heroDesc: "Стиль без лишних переплат LV<br>• Доставка по Латвии<br>• Заказ в ЛС : Продажа реплик/оригиналов.",
+        reviews: "Отзывы",
+        tiktok: "TikTok канал",
+        catAll: "Всё",
+        catClothes: "Одежда",
+        catShoes: "Обувь",
+        catAccessories: "Аксессуары",
+        emptyCat: "В этом разделе пока нет товаров.",
+        addBtn: "+ В заказ",
+        cartCount: (n) => `${n} шт. в заказе`,
+        cartTotal: (t) => `Итого: €${t.toFixed(2)}`,
+        checkoutBtn: "Оформить заказ",
+        settingsTitle: "Настройки",
+        settingsSubtitle: "Выберите язык интерфейса. Выбор сохраняется автоматически.",
+        resetCatalog: "Обновить каталог",
+        closeBtn: "Закрыть",
+        orderTitle: "Оформление заказа",
+        orderNote: "Для полного оформления заказа напишите владельцу магазина (@ramilkalv).",
+        paymentLabel: "Способы оплаты:",
+        writeBtn: "Написать",
+        copyBtn: "Копировать",
+        copiedBtn: "Скопировано",
+        clearBtn: "Очистить",
+        savedStatus: "Мы всегда готовы выполнить ваш заказ",
+        msgGreeting: "Здравствуйте, я бы хотел приобрести данный товар:",
+        msgTotal: (t) => `Итого: €${t.toFixed(2)}`,
+        msgPay: "Оплата:"
+      },
+      en: {
+        brandTitle: "Dresa Shop LV",
+        brandSub: "Clothing • footwear • accessories",
+        heroDesc: "Style without overpaying LV<br>• Delivery across Latvia<br>• DM orders: replicas & originals.",
+        reviews: "Reviews",
+        tiktok: "TikTok channel",
+        catAll: "All",
+        catClothes: "Clothing",
+        catShoes: "Footwear",
+        catAccessories: "Accessories",
+        emptyCat: "No items in this category yet.",
+        addBtn: "+ Add",
+        cartCount: (n) => `${n} pcs in order`,
+        cartTotal: (t) => `Total: €${t.toFixed(2)}`,
+        checkoutBtn: "Checkout",
+        settingsTitle: "Settings",
+        settingsSubtitle: "Choose the interface language. Saved automatically.",
+        resetCatalog: "Refresh catalog",
+        closeBtn: "Close",
+        orderTitle: "Order checkout",
+        orderNote: "To complete your order, message the store owner (@ramilkalv).",
+        paymentLabel: "Payment methods:",
+        writeBtn: "Message",
+        copyBtn: "Copy",
+        copiedBtn: "Copied",
+        clearBtn: "Clear",
+        savedStatus: "Catalog synced with GitHub",
+        msgGreeting: "Hello, I would like to order these items:",
+        msgTotal: (t) => `Total: €${t.toFixed(2)}`,
+        msgPay: "Payment:"
+      },
+      lv: {
+        brandTitle: "Dresa Shop LV",
+        brandSub: "Apģērbs • apavi • aksesuāri",
+        heroDesc: "Stils bez liekām pārmaksām LV<br>• Piegāde visā Latvijā<br>• Pasūtījumi DM: replikas / oriģināli.",
+        reviews: "Atsauksmes",
+        tiktok: "TikTok kanāls",
+        catAll: "Viss",
+        catClothes: "Apģērbs",
+        catShoes: "Apavi",
+        catAccessories: "Aksesuāri",
+        emptyCat: "Šajā sadaļā vēl nav preču.",
+        addBtn: "+ Grozā",
+        cartCount: (n) => `${n} gab. pasūtījumā`,
+        cartTotal: (t) => `Kopā: €${t.toFixed(2)}`,
+        checkoutBtn: "Noformēt",
+        settingsTitle: "Iestatījumi",
+        settingsSubtitle: "Izvēlies valodu. Izvēle saglabājas automātiski.",
+        resetCatalog: "Atjaunot katalogu",
+        closeBtn: "Aizvērt",
+        orderTitle: "Pasūtījuma noformēšana",
+        orderNote: "Lai pabeigtu pasūtījumu, uzraksti veikala īpašniekam (@ramilkalv).",
+        paymentLabel: "Apmaksas veidi:",
+        writeBtn: "Rakstīt",
+        copyBtn: "Kopēt",
+        copiedBtn: "Nokopēts",
+        clearBtn: "Notīrīt",
+        savedStatus: "Katalogs sinhronizēts ar GitHub",
+        msgGreeting: "Sveiki, vēlos iegādāties šīs preces:",
+        msgTotal: (t) => `Kopā: €${t.toFixed(2)}`,
+        msgPay: "Apmaksa:"
+      }
+    };
+
+    let currentLang = localStorage.getItem(STORAGE_KEYS.lang) || "ru";
+    if (!I18N[currentLang]) currentLang = "ru";
+
+    let products = [];
+    const cart = new Map();
+    let activeCat = "all";
+
+    function safeUrl(u) {
+      if (!u) return "";
+      const s = String(u).trim();
+      return /^(https?:\/\/|data:image\/)/i.test(s) ? s : "";
+    }
+
+    function loadCartFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.cart);
+        if (!raw) return;
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          arr.forEach(([id, item]) => cart.set(Number(id), item));
+        }
+      } catch (_) {}
+    }
+
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(Array.from(cart.entries())));
+      } catch (_) {}
+    }
+
+    function pruneStaleCartItems() {
+      const validIds = new Set(products.map((p) => Number(p.id)));
+      let changed = false;
+      for (const id of Array.from(cart.keys())) {
+        if (!validIds.has(Number(id))) {
+          cart.delete(id);
+          changed = true;
+        }
+      }
+      if (changed) saveCartToStorage();
+    }
+
+    async function loadCatalog() {
+      const urls = [
+        `${RAW_BASE}/products.json?v=${Date.now()}`,
+        `products.json?v=${Date.now()}`
+      ];
+      for (const url of urls) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            const list = Array.isArray(data) ? data : (Array.isArray(data?.products) ? data.products : null);
+            if (list) {
+              products = list;
+              try { localStorage.setItem(STORAGE_KEYS.catalog, JSON.stringify(products)); } catch (_) {}
+              pruneStaleCartItems();
+              return;
+            }
+          }
+        } catch (_) {}
+      }
+
+      try {
+        const localOverride = localStorage.getItem(STORAGE_KEYS.catalog);
+        if (localOverride) {
+          const parsed = JSON.parse(localOverride);
+          if (Array.isArray(parsed)) {
+            products = parsed;
+            pruneStaleCartItems();
+            return;
+          }
+        }
+      } catch (_) {}
+
+      products = [];
+      pruneStaleCartItems();
+    }
+
+    function applyTranslations() {
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (!t[key]) return;
+        if (key === "heroDesc") el.innerHTML = t[key];
+        else el.textContent = t[key];
+      });
+
+      document.querySelectorAll(".lang-option").forEach((btn) => {
+        const isActive = btn.dataset.lang === currentLang;
+        btn.classList.toggle("active", isActive);
+        const chk = btn.querySelector(".lang-check");
+        if (chk) chk.textContent = isActive ? "✓" : "";
+      });
+
+      document.getElementById("saveStatus").textContent = t.savedStatus;
+      renderCatalog();
+      updateCartUI();
+    }
+
+    function getCatLabel(cat) {
+      const t = I18N[currentLang];
+      if (cat === "clothes") return t.catClothes;
+      if (cat === "shoes") return t.catShoes;
+      if (cat === "accessories") return t.catAccessories;
+      return cat;
+    }
+
+    let observer;
+    function setupObserver() {
+      if (observer) observer.disconnect();
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+          } else {
+            entry.target.classList.remove("in-view");
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -10px 0px" });
+
+      const cards = document.querySelectorAll(".product-card");
+      cards.forEach((card, idx) => {
+        card.style.transitionDelay = `${Math.min(idx * 35, 180)}ms`;
+        observer.observe(card);
+      });
+    }
+
+    function renderCatalog() {
+      const t = I18N[currentLang];
+      const grid = document.getElementById("catalogGrid");
+      const items = activeCat === "all" ? products : products.filter((p) => p.cat === activeCat);
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty-state">${t.emptyCat}</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((p) => {
+        const title = p.title_i18n?.[currentLang] || p.title || p.nameRu || p.nameEn || p.nameLv || "Товар";
+        const img = safeUrl(p.img || p.image);
+        return `
+          <article class="product-card" data-id="${p.id}">
+            ${img ? `<div class="thumb"><img src="${img}" alt="${title}" loading="lazy" /></div>` : ""}
+            <div class="product-body">
+              <span class="product-cat">${getCatLabel(p.cat)}</span>
+              <h2 class="product-title">${title}</h2>
+              <div class="product-footer">
+                <span class="price">€${Number(p.price || 0).toFixed(2)}</span>
+                <button class="add-btn" onclick="addToCart(${p.id})">${t.addBtn}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      setupObserver();
+    }
+
+    window.addToCart = function(id) {
+      const product = products.find((p) => Number(p.id) === Number(id));
+      if (!product) return;
+      const cur = cart.get(Number(id)) || { ...product, qty: 0 };
+      cur.qty += 1;
+      cart.set(Number(id), cur);
+      saveCartToStorage();
+      updateCartUI();
+      if (window.Telegram?.WebApp?.HapticFeedback) {
+        Telegram.WebApp.HapticFeedback.impactOccurred("light");
+      }
+    };
+
+    function updateCartUI() {
+      const t = I18N[currentLang];
+      let count = 0, total = 0;
+      cart.forEach((item) => {
+        count += item.qty;
+        total += item.qty * Number(item.price);
+      });
+      document.getElementById("cartSummary").textContent = t.cartCount(count);
+      document.getElementById("cartTotal").textContent = t.cartTotal(total);
+      document.getElementById("checkoutBar").classList.toggle("visible", count > 0);
+    }
+
+    function openCheckout() {
+      const t = I18N[currentLang];
+      const items = Array.from(cart.values());
+      const total = items.reduce((s, i) => s + i.qty * Number(i.price), 0);
+
+      document.getElementById("orderPreview").innerHTML = items.map((i) => {
+        const img = safeUrl(i.img || i.image);
+        return `
+          <div class="order-item">
+            ${img ? `<img src="${img}" alt="${i.title}" />` : ""}
+            <div style="flex:1;">
+              <div style="font-weight:650;">${i.title}</div>
+              <div style="color:var(--muted);">${i.qty} × €${Number(i.price).toFixed(2)}</div>
+            </div>
+            <strong>€${(i.qty * Number(i.price)).toFixed(2)}</strong>
+          </div>
+        `;
+      }).join("");
+
+      const lines = items.map((i) => `• ${i.title} x${i.qty} — €${(i.qty * Number(i.price)).toFixed(2)}`).join("\n");
+      const text = `${t.msgGreeting}\n\n${lines}\n${t.msgTotal(total)}\n\n${t.msgPay}`;
+
+      const msgEl = document.getElementById("orderMessage");
+      msgEl.value = text;
+      document.getElementById("tgDmLink").href = `https://t.me/${OWNER_USERNAME}?text=${encodeURIComponent(text)}`;
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    const settingsModal = document.getElementById("settingsModal");
+    const openSettingsBtn = document.getElementById("openSettingsBtn");
+    function openSettings() {
+      settingsModal.classList.add("open");
+      document.body.classList.add("settings-open");
+      openSettingsBtn.classList.add("is-open");
+    }
+    function closeSettings() {
+      settingsModal.classList.remove("open");
+      document.body.classList.remove("settings-open");
+      openSettingsBtn.classList.remove("is-open");
+    }
+    openSettingsBtn.addEventListener("click", openSettings);
+    document.getElementById("closeSettingsBtn").addEventListener("click", closeSettings);
+    settingsModal.addEventListener("click", (e) => { if (e.target === settingsModal) closeSettings(); });
+
+    let langSwitchTimer = null;
+
+    document.querySelectorAll(".lang-option").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextLang = btn.dataset.lang;
+        const statusEl = document.getElementById("saveStatus");
+
+        closeSettings();
+        if (statusEl) statusEl.textContent = "Пожалуйста, подождите";
+
+        if (langSwitchTimer) clearTimeout(langSwitchTimer);
+        langSwitchTimer = setTimeout(() => {
+          currentLang = nextLang;
+          localStorage.setItem(STORAGE_KEYS.lang, currentLang);
+          applyTranslations();
+        }, 4500);
+      });
+    });
+
+    document.getElementById("resetCatalogBtn").addEventListener("click", async () => {
+      localStorage.removeItem(STORAGE_KEYS.catalog);
+      await loadCatalog();
+      renderCatalog();
+      updateCartUI();
+      closeSettings();
+    });
+
+    const tabsBar = document.getElementById("tabsBar");
+    const tabIndicator = document.getElementById("tabIndicator");
+    const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+
+    function positionIndicatorToButton(btn) {
+      if (!btn || !tabsBar || !tabIndicator) return;
+      const offsetX = btn.offsetLeft;
+      const width = btn.offsetWidth;
+      tabIndicator.style.width = `${width}px`;
+      tabIndicator.style.transform = `translateX(${offsetX}px)`;
+    }
+
+    function selectCategory(cat) {
+      activeCat = cat;
+      tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.cat === cat));
+      const activeBtn = tabButtons.find((b) => b.dataset.cat === cat) || tabButtons[0];
+      positionIndicatorToButton(activeBtn);
+      renderCatalog();
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => selectCategory(btn.dataset.cat));
+    });
+
+    window.addEventListener("resize", () => {
+      const activeBtn = tabButtons.find((b) => b.dataset.cat === activeCat) || tabButtons[0];
+      positionIndicatorToButton(activeBtn);
+    });
+
+    const checkoutModal = document.getElementById("checkoutModal");
+    document.getElementById("openCheckoutBtn").addEventListener("click", openCheckout);
+    document.getElementById("closeModalBtn").addEventListener("click", () => checkoutModal.classList.remove("open"));
+    checkoutModal.addEventListener("click", (e) => { if (e.target === checkoutModal) checkoutModal.classList.remove("open"); });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      cart.clear();
+      saveCartToStorage();
+      updateCartUI();
+      checkoutModal.classList.remove("open");
+    });
+
+    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("copyOrderBtn");
+      try {
+        await navigator.clipboard.writeText(document.getElementById("orderMessage").value);
+        btn.textContent = I18N[currentLang].copiedBtn;
+        setTimeout(() => { btn.textContent = I18N[currentLang].copyBtn; }, 1500);
+      } catch (_) {}
+    });
+
+    if (window.Telegram?.WebApp) {
+      Telegram.WebApp.ready();
+      Telegram.WebApp.expand();
+    }
+
+    const STATUS_STORAGE_KEY = "dresa_shop_status_v1";
+
+    function applySiteLock(statusObj) {
+      const overlay = document.getElementById("siteLockOverlay");
+      const tagEl = document.getElementById("lockTag");
+      const titleEl = document.getElementById("lockTitle");
+      const reasonEl = document.getElementById("lockReason");
+
+      const mode = String(statusObj?.mode || "online").toLowerCase();
+      const locked = mode !== "online";
+      document.body.classList.toggle("site-locked", locked);
+      overlay.classList.toggle("active", locked);
+
+      if (locked) {
+        tagEl.textContent = mode === "restock" ? "RESTOCK • NO ORDERS" : "TECHNICAL BREAK";
+        titleEl.textContent = statusObj.title || (mode === "restock" ? "Покупки отключены" : "Технический перерыв");
+        reasonEl.textContent = statusObj.reason || "Ведутся технические работы и добавление новых товаров.";
+      }
+    }
+
+    async function loadSiteStatus() {
+      let statusObj = { mode: "online" };
+      try {
+        const res = await fetch(`${RAW_BASE}/status.json?v=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const remote = await res.json();
+          if (remote && remote.mode) {
+            statusObj = remote;
+            try { localStorage.setItem(STATUS_STORAGE_KEY, JSON.stringify(remote)); } catch (_) {}
+          }
+        }
+      } catch (_) {
+        try {
+          const local = localStorage.getItem(STATUS_STORAGE_KEY);
+          if (local) {
+            const parsed = JSON.parse(local);
+            if (parsed && parsed.mode) statusObj = parsed;
+          }
+        } catch (_) {}
+      }
+
+      applySiteLock(statusObj);
+    }
+
+    const shopChannel = ("BroadcastChannel" in window) ? new BroadcastChannel("dresa_shop_sync_v1") : null;
+    if (shopChannel) {
+      shopChannel.addEventListener("message", async (ev) => {
+        const msg = ev.data || {};
+        if (msg.type === "status") {
+          applySiteLock(msg.payload);
+        } else if (msg.type === "catalog") {
+          await loadCatalog();
+          renderCatalog();
+          updateCartUI();
+        }
+      });
+    }
+
+    window.addEventListener("storage", async (e) => {
+      if (e.key === STATUS_STORAGE_KEY) {
+        loadSiteStatus();
+      } else if (e.key === STORAGE_KEYS.catalog) {
+        await loadCatalog();
+        renderCatalog();
+        updateCartUI();
+      }
+    });
+
+    let lastSyncAt = 0;
+    let isSyncing = false;
+
+    async function syncStoreNow(forceRender = false) {
+      const now = Date.now();
+      if (isSyncing || now - lastSyncAt < 600) return;
+      isSyncing = true;
+      lastSyncAt = now;
+
+      try {
+        await loadSiteStatus();
+        const prevSnapshot = JSON.stringify(
+          products.map((p) => [Number(p.id), p.cat, p.title, Number(p.price), p.img || ""])
+        );
+        await loadCatalog();
+        const nextSnapshot = JSON.stringify(
+          products.map((p) => [Number(p.id), p.cat, p.title, Number(p.price), p.img || ""])
+        );
+
+        if (forceRender || prevSnapshot !== nextSnapshot) {
+          renderCatalog();
+          updateCartUI();
+        }
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        syncStoreNow(false);
+      }
+    });
+
+    window.addEventListener("pageshow", () => {
+      syncStoreNow(false);
+    });
+
+    if (window.Telegram?.WebApp?.onEvent) {
+      Telegram.WebApp.onEvent("activated", () => syncStoreNow(false));
+    }
+
+    setInterval(() => {
+      if (document.visibilityState === "visible") {
+        syncStoreNow(false);
+      }
+    }, 3000);
+
+    (async function init() {
+      await loadSiteStatus();
+      loadCartFromStorage();
+      await loadCatalog();
+      applyTranslations();
+      requestAnimationFrame(() => {
+        const activeBtn = tabButtons.find((b) => b.dataset.cat === activeCat) || tabButtons[0];
+        positionIndicatorToButton(activeBtn);
+      });
+    })();
+  </script>
+</body>
+</html>
