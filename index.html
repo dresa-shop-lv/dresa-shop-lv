@@ -624,6 +624,193 @@
       pointer-events: none !important;
     }
 
+
+    /* ---------- 3D FLIP (iPhone widget style) & CAROUSEL ---------- */
+    .product-card {
+      perspective: 1100px;
+      background: transparent;
+      border: none;
+      overflow: visible;
+    }
+    .product-card:hover { border-color: transparent; }
+
+    .card-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      transform-style: preserve-3d;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 16px;
+    }
+    .product-card.is-flipped .card-flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: border-color 0.25s ease;
+    }
+    .product-card:hover .card-face {
+      border-color: rgba(229, 213, 195, 0.42);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      padding: 12px;
+      background: linear-gradient(165deg, #1b1815 0%, #12100e 100%);
+      justify-content: space-between;
+    }
+
+    .back-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .back-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .flip-back-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .flip-back-btn:hover {
+      background: var(--accent);
+      color: #14110e;
+      transform: scale(1.08);
+    }
+    .back-desc {
+      flex: 1;
+      margin: 10px 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #ded5ca;
+      overflow-y: auto;
+      max-height: 165px;
+      padding-right: 4px;
+    }
+    .back-desc::-webkit-scrollbar { width: 3px; }
+    .back-desc::-webkit-scrollbar-thumb { background: rgba(229, 213, 195, 0.3); border-radius: 999px; }
+
+    /* Carousel */
+    .thumb {
+      position: relative;
+      cursor: pointer;
+    }
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 241, 236, 0.28);
+      background: rgba(14, 12, 10, 0.68);
+      backdrop-filter: blur(6px);
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 4;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .carousel-nav:hover {
+      background: rgba(229, 213, 195, 0.9);
+      color: #14110e;
+    }
+    .carousel-nav:active { transform: translateY(-50%) scale(0.92); }
+    .carousel-prev { left: 6px; }
+    .carousel-next { right: 6px; }
+    .carousel-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 7px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(14, 12, 10, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 4;
+    }
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(245, 241, 236, 0.38);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .carousel-dot.active {
+      width: 14px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .flip-hint-btn {
+      border: 1px solid var(--border);
+      background: rgba(229, 213, 195, 0.08);
+      color: var(--muted);
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .flip-hint-btn:hover {
+      color: var(--accent);
+      border-color: rgba(229, 213, 195, 0.45);
+    }
+
     @keyframes fadeDown {
       from { opacity: 0; transform: translateY(-14px); }
       to { opacity: 1; transform: translateY(0); }
@@ -778,6 +965,9 @@
         catAccessories: "Аксессуары",
         emptyCat: "В этом разделе пока нет товаров.",
         addBtn: "+ В заказ",
+        detailsBtn: "Описание",
+        backBtn: "Назад",
+        noDesc: "Качественный товар в наличии. Напишите владельцу, чтобы уточнить детали и размер.",
         cartCount: (n) => `${n} шт. в заказе`,
         cartTotal: (t) => `Итого: €${t.toFixed(2)}`,
         checkoutBtn: "Оформить заказ",
@@ -811,6 +1001,9 @@
         catAccessories: "Accessories",
         emptyCat: "No items in this category yet.",
         addBtn: "+ Add",
+        detailsBtn: "Details",
+        backBtn: "Back",
+        noDesc: "Quality item in stock. Message the owner for size and details.",
         cartCount: (n) => `${n} pcs in order`,
         cartTotal: (t) => `Total: €${t.toFixed(2)}`,
         checkoutBtn: "Checkout",
@@ -844,6 +1037,9 @@
         catAccessories: "Aksesuāri",
         emptyCat: "Šajā sadaļā vēl nav preču.",
         addBtn: "+ Grozā",
+        detailsBtn: "Apraksts",
+        backBtn: "Atpakaļ",
+        noDesc: "Kvalitatīva prece uz vietas. Raksti īpašniekam par izmēru un detaļām.",
         cartCount: (n) => `${n} gab. pasūtījumā`,
         cartTotal: (t) => `Kopā: €${t.toFixed(2)}`,
         checkoutBtn: "Noformēt",
@@ -1040,16 +1236,50 @@ function applyTranslations() {
 
       grid.innerHTML = items.map((p) => {
         const title = p.title_i18n?.[currentLang] || p.title || p.nameRu || p.nameEn || p.nameLv || "Товар";
-        const img = safeUrl(p.img || p.image);
+        const desc = p.desc_i18n?.[currentLang] || p.desc || t.noDesc;
+        const rawImgs = Array.isArray(p.imgs) && p.imgs.length ? p.imgs : (Array.isArray(p.images) && p.images.length ? p.images : (p.img || p.image ? [p.img || p.image] : []));
+        const imgs = rawImgs.map(safeUrl).filter(Boolean);
+        const multi = imgs.length > 1;
+        const slidesHtml = imgs.map((u) => `<div class="carousel-slide"><img src="${u}" alt="${title}" loading="lazy" /></div>`).join("");
+        const dotsHtml = multi ? `<div class="carousel-dots">${imgs.map((_, i) => `<span class="carousel-dot${i === 0 ? " active" : ""}"></span>`).join("")}</div>` : "";
+        const navHtml = multi
+          ? `<button class="carousel-nav carousel-prev" type="button" aria-label="Prev" onclick="event.stopPropagation(); moveSlide(${p.id}, -1)">‹</button>` +
+            `<button class="carousel-nav carousel-next" type="button" aria-label="Next" onclick="event.stopPropagation(); moveSlide(${p.id}, 1)">›</button>`
+          : "";
+
         return `
-          <article class="product-card" data-id="${p.id}">
-            ${img ? `<div class="thumb"><img src="${img}" alt="${title}" loading="lazy" /></div>` : ""}
-            <div class="product-body">
-              <span class="product-cat">${getCatLabel(p.cat)}</span>
-              <h2 class="product-title">${title}</h2>
-              <div class="product-footer">
-                <span class="price">€${Number(p.price || 0).toFixed(2)}</span>
-                <button class="add-btn" onclick="addToCart(${p.id})">${t.addBtn}</button>
+          <article class="product-card" data-id="${p.id}" data-slide="0" data-total="${imgs.length}">
+            <div class="card-flip-inner">
+              <div class="card-face card-front">
+                ${imgs.length ? `
+                  <div class="thumb" onclick="toggleFlip(${p.id})">
+                    <div class="carousel-track">${slidesHtml}</div>
+                    ${navHtml}
+                    ${dotsHtml}
+                  </div>
+                ` : ""}
+                <div class="product-body">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                    <span class="product-cat">${getCatLabel(p.cat)}</span>
+                    <button class="flip-hint-btn" type="button" onclick="toggleFlip(${p.id})">${t.detailsBtn}</button>
+                  </div>
+                  <h2 class="product-title" onclick="toggleFlip(${p.id})" style="cursor:pointer;">${title}</h2>
+                  <div class="product-footer">
+                    <span class="price">€${Number(p.price || 0).toFixed(2)}</span>
+                    <button class="add-btn" onclick="addToCart(${p.id})">${t.addBtn}</button>
+                  </div>
+                </div>
+              </div>
+              <div class="card-face card-back">
+                <div class="back-header">
+                  <span class="back-title">${title}</span>
+                  <button class="flip-back-btn" type="button" aria-label="${t.backBtn}" onclick="toggleFlip(${p.id})">↺</button>
+                </div>
+                <div class="back-desc">${desc}</div>
+                <div class="product-footer" style="border-top:1px solid var(--border);padding-top:8px;">
+                  <span class="price">€${Number(p.price || 0).toFixed(2)}</span>
+                  <button class="add-btn" onclick="addToCart(${p.id})">${t.addBtn}</button>
+                </div>
               </div>
             </div>
           </article>
@@ -1058,6 +1288,31 @@ function applyTranslations() {
 
       setupObserver();
     }
+
+    window.toggleFlip = function(id) {
+      const card = document.querySelector(`.product-card[data-id="${id}"]`);
+      if (!card) return;
+      card.classList.toggle("is-flipped");
+      if (window.Telegram?.WebApp?.HapticFeedback) {
+        Telegram.WebApp.HapticFeedback.impactOccurred("light");
+      }
+    };
+
+    window.moveSlide = function(id, delta) {
+      const card = document.querySelector(`.product-card[data-id="${id}"]`);
+      if (!card) return;
+      const total = Number(card.dataset.total || 0);
+      if (total <= 1) return;
+      let idx = Number(card.dataset.slide || 0) + delta;
+      if (idx < 0) idx = total - 1;
+      if (idx >= total) idx = 0;
+      card.dataset.slide = String(idx);
+      const track = card.querySelector(".carousel-track");
+      if (track) track.style.transform = `translateX(-${idx * 100}%)`;
+      card.querySelectorAll(".carousel-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === idx);
+      });
+    };
 
     window.addToCart = function(id) {
       const product = products.find((p) => Number(p.id) === Number(id));
