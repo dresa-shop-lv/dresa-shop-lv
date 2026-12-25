@@ -843,8 +843,8 @@
       }
     };
 
-    let currentLang = localStorage.getItem(STORAGE_KEYS.lang) || "ru";
-    if (!I18N[currentLang]) currentLang = "ru";
+    let currentLang = "ru";
+    localStorage.setItem(STORAGE_KEYS.lang, "ru");
 
     let products = [];
     const cart = new Map();
@@ -1078,66 +1078,38 @@
     const langOverlay = document.getElementById("langOverlay");
     const langOverlayTitle = document.getElementById("langOverlayTitle");
     const langOverlaySub = document.getElementById("langOverlaySub");
-    const langSwitchTimestamps = [];
 
     const LANG_OVERLAY_TEXT = {
-      ru: {
-        translating: "Переводим специально для вас!",
-        wait: "Пожалуйста, подождите",
-        chill: "Полегче, брат",
-      },
-      en: {
-        translating: "Translating especially for you!",
-        wait: "Please wait",
-        chill: "Easy, bro",
-      },
-      lv: {
-        translating: "Tulkojam tieši jums!",
-        wait: "Lūdzu, uzgaidiet",
-        chill: "Lēnāk, brāl",
-      },
+      ru: "Переводим специально для вас!",
+      en: "Translating especially for you!",
+      lv: "Tulkojam tieši jums!",
     };
 
     document.querySelectorAll(".lang-option").forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextLang = btn.dataset.lang;
-        const statusEl = document.getElementById("saveStatus");
-        const now = Date.now();
-
-        // Keep only switches within the last 10 seconds
-        langSwitchTimestamps.push(now);
-        while (langSwitchTimestamps.length && now - langSwitchTimestamps[0] > 10000) {
-          langSwitchTimestamps.shift();
-        }
-        const isSpam = langSwitchTimestamps.length > 5;
-        const copy = LANG_OVERLAY_TEXT[nextLang] || LANG_OVERLAY_TEXT.ru;
+        if (!I18N[nextLang]) return;
 
         closeSettings();
-
-        if (!isSpam) {
-          // Instant switch when not spamming
-          if (langSwitchTimer) clearTimeout(langSwitchTimer);
-          currentLang = nextLang;
-          localStorage.setItem(STORAGE_KEYS.lang, currentLang);
-          applyTranslations();
-          if (langOverlay) langOverlay.classList.remove("active");
-          return;
+        if (langOverlayTitle) {
+          langOverlayTitle.textContent = LANG_OVERLAY_TEXT[nextLang] || LANG_OVERLAY_TEXT.ru;
         }
-
-        // Delay + blur overlay only when spamming (>5 switches in 10 seconds)
-        if (statusEl) statusEl.textContent = copy.wait;
-        if (langOverlayTitle) langOverlayTitle.textContent = copy.chill;
-        if (langOverlaySub) langOverlaySub.textContent = copy.translating;
+        if (langOverlaySub) {
+          langOverlaySub.textContent = "";
+        }
         if (langOverlay) langOverlay.classList.add("active");
+
+        // Switch language immediately and update checkmarks/highlight
+        currentLang = nextLang;
+        localStorage.setItem(STORAGE_KEYS.lang, currentLang);
+        applyTranslations();
 
         if (langSwitchTimer) clearTimeout(langSwitchTimer);
         langSwitchTimer = setTimeout(() => {
-          currentLang = nextLang;
-          localStorage.setItem(STORAGE_KEYS.lang, currentLang);
-          applyTranslations();
           if (langOverlay) langOverlay.classList.remove("active");
-        }, 4500);
+        }, 900);
       });
+    });
     });
 
     document.getElementById("resetCatalogBtn").addEventListener("click", async () => {
