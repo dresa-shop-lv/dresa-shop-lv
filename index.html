@@ -482,8 +482,35 @@
     .order-item img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
 
     .payment-box {
-      margin-top: 12px; padding: 12px; border-radius: 12px;
-      background: var(--panel-2); border: 1px solid var(--border); font-size: 12.5px;
+      margin-top: 12px; padding: 12px; border-radius: 14px;
+      background: var(--panel-2); border: 1px solid var(--border); font-size: 13px;
+    }
+    .payment-methods {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pay-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .pay-option:hover { border-color: rgba(229, 213, 195, 0.5); }
+    .pay-option.active {
+      background: var(--accent);
+      color: #14110e;
+      border-color: var(--accent);
     }
 
     .msg-box {
@@ -494,7 +521,8 @@
     }
 
     .modal-actions { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .modal-row { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+    .modal-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .modal-row .ghost-btn { width: 100%; text-align: center; padding: 10px 8px; }
 
     .save-toast {
       font-size: 11.5px;
@@ -711,14 +739,20 @@
       <h3 data-i18n="orderTitle">Оформление заказа</h3>
       <p data-i18n="orderNote">Для полного оформления заказа напишите владельцу магазина (@ramilkalv).</p>
       <div class="order-preview" id="orderPreview"></div>
-      <div class="payment-box"><strong data-i18n="paymentLabel">Способы оплаты:</strong></div>
+      <div class="payment-box">
+        <strong data-i18n="paymentLabel">Способы оплаты:</strong>
+        <div class="payment-methods" id="paymentMethods">
+          <button class="pay-option active" data-pay="card" type="button"><span data-i18n="payCard">Перевод на карту</span><span class="pay-check">✓</span></button>
+          <button class="pay-option" data-pay="meet" type="button"><span data-i18n="payMeet">Личная встреча</span><span class="pay-check"></span></button>
+        </div>
+      </div>
       <textarea class="msg-box" id="orderMessage" readonly></textarea>
       <div class="modal-actions">
         <a class="primary-btn" id="tgDmLink" href="https://t.me/ramilkalv" target="_blank" rel="noopener noreferrer" style="text-decoration:none;text-align:center;" data-i18n="writeBtn">Написать</a>
         <div class="modal-row">
-          <button class="ghost-btn" id="copyOrderBtn" type="button" data-i18n="copyBtn">Копировать</button>
-          <button class="ghost-btn" id="closeModalBtn" type="button" data-i18n="closeBtn">Закрыть</button>
           <button class="ghost-btn" id="clearCartBtn" type="button" data-i18n="clearBtn">Очистить</button>
+          <button class="ghost-btn" id="closeModalBtn" type="button" data-i18n="closeBtn">Закрыть</button>
+          <button class="ghost-btn" id="copyOrderBtn" type="button" data-i18n="copyBtn">Копировать</button>
         </div>
       </div>
     </div>
@@ -756,6 +790,8 @@
         orderTitle: "Оформление заказа",
         orderNote: "Для полного оформления заказа напишите владельцу магазина (@ramilkalv).",
         paymentLabel: "Способы оплаты:",
+        payCard: "Перевод на карту",
+        payMeet: "Личная встреча",
         writeBtn: "Написать",
         copyBtn: "Копировать",
         copiedBtn: "Скопировано",
@@ -787,6 +823,8 @@
         orderTitle: "Order checkout",
         orderNote: "To complete your order, message the store owner (@ramilkalv).",
         paymentLabel: "Payment methods:",
+        payCard: "Bank card transfer",
+        payMeet: "Personal meeting",
         writeBtn: "Message",
         copyBtn: "Copy",
         copiedBtn: "Copied",
@@ -818,6 +856,8 @@
         orderTitle: "Pasūtījuma noformēšana",
         orderNote: "Lai pabeigtu pasūtījumu, uzraksti veikala īpašniekam (@ramilkalv).",
         paymentLabel: "Apmaksas veidi:",
+        payCard: "Pārskaitījums uz karti",
+        payMeet: "Personīga tikšanās",
         writeBtn: "Rakstīt",
         copyBtn: "Kopēt",
         copiedBtn: "Nokopēts",
@@ -1021,6 +1061,39 @@ function applyTranslations() {
       document.getElementById("checkoutBar").classList.toggle("visible", count > 0);
     }
 
+    let selectedPayment = "card";
+
+    function updatePayButtons() {
+      document.querySelectorAll(".pay-option").forEach((btn) => {
+        const isSelected = btn.dataset.pay === selectedPayment;
+        btn.classList.toggle("active", isSelected);
+        const check = btn.querySelector(".pay-check");
+        if (check) check.textContent = isSelected ? "✓" : "";
+      });
+    }
+
+    function updateOrderMessage() {
+      const t = I18N[currentLang];
+      const items = Array.from(cart.values());
+      const total = items.reduce((s, i) => s + i.qty * Number(i.price), 0);
+      const payLabel = selectedPayment === "meet" ? t.payMeet : t.payCard;
+      const lines = items.map((i) => `• ${i.title} x${i.qty} — €${(i.qty * Number(i.price)).toFixed(2)}`).join("\n");
+      const text = `${t.msgGreeting}\n\n${lines}\n${t.msgTotal(total)}\n\n${t.msgPay} ${payLabel}`;
+
+      const msgEl = document.getElementById("orderMessage");
+      if (msgEl) msgEl.value = text;
+      const dmLink = document.getElementById("tgDmLink");
+      if (dmLink) dmLink.href = `https://t.me/${OWNER_USERNAME}?text=${encodeURIComponent(text)}`;
+    }
+
+    document.querySelectorAll(".pay-option").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedPayment = btn.dataset.pay || "card";
+        updatePayButtons();
+        updateOrderMessage();
+      });
+    });
+
     function openCheckout() {
       const t = I18N[currentLang];
       const items = Array.from(cart.values());
@@ -1040,12 +1113,7 @@ function applyTranslations() {
         `;
       }).join("");
 
-      const lines = items.map((i) => `• ${i.title} x${i.qty} — €${(i.qty * Number(i.price)).toFixed(2)}`).join("\n");
-      const text = `${t.msgGreeting}\n\n${lines}\n${t.msgTotal(total)}\n\n${t.msgPay}`;
-
-      const msgEl = document.getElementById("orderMessage");
-      msgEl.value = text;
-      document.getElementById("tgDmLink").href = `https://t.me/${OWNER_USERNAME}?text=${encodeURIComponent(text)}`;
+      updateOrderMessage();
       document.getElementById("checkoutModal").classList.add("open");
     }
 
