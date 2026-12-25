@@ -811,6 +811,120 @@
       border-color: rgba(229, 213, 195, 0.45);
     }
 
+
+    /* ---------- FULLSCREEN 3D FLIP MODAL ---------- */
+    .product-zoom-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(8, 7, 6, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      perspective: 1400px;
+    }
+    .product-zoom-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .product-zoom-card {
+      width: min(440px, 100%);
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(165deg, #1d1a17 0%, #12100e 100%);
+      border: 1px solid rgba(229, 213, 195, 0.36);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      transform: rotateY(-90deg) scale(0.84);
+      opacity: 0;
+      transition:
+        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.32s ease;
+      transform-style: preserve-3d;
+    }
+    .product-zoom-backdrop.open .product-zoom-card {
+      transform: rotateY(0deg) scale(1);
+      opacity: 1;
+    }
+    .zoom-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--panel-2);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .zoom-media .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .zoom-media .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+    }
+    .zoom-media .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .zoom-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+    .zoom-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .zoom-title {
+      font-size: 18px;
+      font-weight: 750;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .zoom-cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .zoom-desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #ded5ca;
+      white-space: pre-wrap;
+    }
+    .zoom-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .zoom-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
     @keyframes fadeDown {
       from { opacity: 0; transform: translateY(-14px); }
       to { opacity: 1; transform: translateY(0); }
@@ -939,6 +1053,27 @@
           <button class="ghost-btn" id="closeModalBtn" type="button" data-i18n="closeBtn">Закрыть</button>
           <button class="ghost-btn" id="copyOrderBtn" type="button" data-i18n="copyBtn">Копировать</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-zoom-backdrop" id="productZoomBackdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="product-zoom-card" id="productZoomCard">
+      <div class="zoom-media" id="zoomMediaWrap"></div>
+      <div class="zoom-body">
+        <div class="zoom-header">
+          <div style="min-width:0;">
+            <div class="zoom-cat" id="zoomCat"></div>
+            <h3 class="zoom-title" id="zoomTitle"></h3>
+          </div>
+          <span class="price" id="zoomPrice" style="font-size:17px;"></span>
+        </div>
+        <div class="zoom-desc" id="zoomDesc"></div>
+        <div class="zoom-footer">
+          <button class="ghost-btn" id="zoomCloseBtn" type="button" data-i18n="closeBtn">Закрыть</button>
+          <button class="primary-btn" id="zoomAddBtn" type="button" data-i18n="addBtn">+ В заказ</button>
+        </div>
+        <p class="zoom-hint" id="zoomHint">Нажми в любое место на экране, чтобы закрыть</p>
       </div>
     </div>
   </div>
@@ -1289,14 +1424,85 @@ function applyTranslations() {
       setupObserver();
     }
 
+    let zoomProductId = null;
+    let zoomSlideIdx = 0;
+    let zoomTotalSlides = 0;
+
+    window.moveZoomSlide = function(delta) {
+      if (zoomTotalSlides <= 1) return;
+      zoomSlideIdx += delta;
+      if (zoomSlideIdx < 0) zoomSlideIdx = zoomTotalSlides - 1;
+      if (zoomSlideIdx >= zoomTotalSlides) zoomSlideIdx = 0;
+      const track = document.querySelector("#zoomMediaWrap .carousel-track");
+      if (track) track.style.transform = `translateX(-${zoomSlideIdx * 100}%)`;
+      document.querySelectorAll("#zoomMediaWrap .carousel-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === zoomSlideIdx);
+      });
+    };
+
+    window.closeProductZoom = function() {
+      const backdrop = document.getElementById("productZoomBackdrop");
+      if (!backdrop) return;
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+    };
+
     window.toggleFlip = function(id) {
-      const card = document.querySelector(`.product-card[data-id="${id}"]`);
-      if (!card) return;
-      card.classList.toggle("is-flipped");
+      const p = products.find((x) => Number(x.id) === Number(id));
+      if (!p) return;
+      const t = I18N[currentLang];
+      const title = p.title_i18n?.[currentLang] || p.title || p.nameRu || p.nameEn || p.nameLv || "Товар";
+      const desc = p.desc_i18n?.[currentLang] || p.desc || t.noDesc;
+      const rawImgs = Array.isArray(p.imgs) && p.imgs.length ? p.imgs : (Array.isArray(p.images) && p.images.length ? p.images : (p.img || p.image ? [p.img || p.image] : []));
+      const imgs = rawImgs.map(safeUrl).filter(Boolean);
+
+      zoomProductId = Number(p.id);
+      zoomSlideIdx = 0;
+      zoomTotalSlides = imgs.length;
+
+      const mediaWrap = document.getElementById("zoomMediaWrap");
+      if (imgs.length) {
+        const slidesHtml = imgs.map((u) => `<div class="carousel-slide"><img src="${u}" alt="${title}" /></div>`).join("");
+        const dotsHtml = imgs.length > 1 ? `<div class="carousel-dots">${imgs.map((_, i) => `<span class="carousel-dot${i === 0 ? " active" : ""}"></span>`).join("")}</div>` : "";
+        const navHtml = imgs.length > 1
+          ? `<button class="carousel-nav carousel-prev" type="button" aria-label="Prev" onclick="event.stopPropagation(); moveZoomSlide(-1)">‹</button>` +
+            `<button class="carousel-nav carousel-next" type="button" aria-label="Next" onclick="event.stopPropagation(); moveZoomSlide(1)">›</button>`
+          : "";
+        mediaWrap.style.display = "block";
+        mediaWrap.innerHTML = `<div class="carousel-track">${slidesHtml}</div>${navHtml}${dotsHtml}`;
+      } else {
+        mediaWrap.style.display = "none";
+        mediaWrap.innerHTML = "";
+      }
+
+      document.getElementById("zoomCat").textContent = getCatLabel(p.cat);
+      document.getElementById("zoomTitle").textContent = title;
+      document.getElementById("zoomPrice").textContent = `€${Number(p.price || 0).toFixed(2)}`;
+      document.getElementById("zoomDesc").textContent = desc;
+      document.getElementById("zoomAddBtn").textContent = t.addBtn;
+      document.getElementById("zoomCloseBtn").textContent = t.closeBtn;
+
+      const backdrop = document.getElementById("productZoomBackdrop");
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+
       if (window.Telegram?.WebApp?.HapticFeedback) {
         Telegram.WebApp.HapticFeedback.impactOccurred("light");
       }
     };
+
+    document.getElementById("productZoomBackdrop").addEventListener("click", (e) => {
+      if (e.target.closest(".carousel-nav") || e.target.closest("#zoomAddBtn")) return;
+      closeProductZoom();
+    });
+    document.getElementById("zoomCloseBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeProductZoom();
+    });
+    document.getElementById("zoomAddBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (zoomProductId !== null) addToCart(zoomProductId);
+    });
 
     window.moveSlide = function(id, delta) {
       const card = document.querySelector(`.product-card[data-id="${id}"]`);
