@@ -534,6 +534,18 @@
       font-size: 13.5px;
       color: var(--muted);
     }
+    .lang-spinner {
+      width: 34px;
+      height: 34px;
+      margin: 14px auto 0;
+      border-radius: 50%;
+      border: 3px solid rgba(229, 213, 195, 0.22);
+      border-top-color: var(--ink);
+      animation: langSpin 0.75s linear infinite;
+    }
+    @keyframes langSpin {
+      to { transform: rotate(360deg); }
+    }
 
     .lock-overlay {
       position: fixed;
@@ -600,6 +612,7 @@
     <div class="lang-card">
       <div class="lang-card-ru" id="langOverlayTitle">Переводим специально для вас!</div>
       <div class="lang-card-en" id="langOverlaySub"></div>
+      <div class="lang-spinner" aria-hidden="true"></div>
     </div>
   </div>
 
@@ -905,11 +918,41 @@
       });
 
       document.querySelectorAll(".lang-option").forEach((btn) => {
-        const isActive = btn.dataset.lang === currentLang;
-        btn.classList.toggle("active", isActive);
-        const chk = btn.querySelector(".lang-check");
-        if (chk) chk.textContent = isActive ? "✓" : "";
+      btn.addEventListener("click", () => {
+        const nextLang = btn.dataset.lang;
+        const statusEl = document.getElementById("saveStatus");
+        const now = Date.now();
+
+        // Keep only switches within the last 10 seconds
+        langSwitchTimestamps.push(now);
+        while (langSwitchTimestamps.length && now - langSwitchTimestamps[0] > 10000) {
+          langSwitchTimestamps.shift();
+        }
+        const isSpam = langSwitchTimestamps.length > 5;
+        const copy = LANG_OVERLAY_TEXT[nextLang] || LANG_OVERLAY_TEXT.ru;
+
+        closeSettings();
+        if (statusEl) statusEl.textContent = copy.wait;
+        if (langOverlayTitle) {
+          langOverlayTitle.textContent = isSpam ? copy.chill : copy.translating;
+        }
+        if (langOverlaySub) {
+          langOverlaySub.textContent = isSpam ? copy.translating : "";
+        }
+        if (langOverlay) langOverlay.classList.add("active");
+
+        // Translate immediately without waiting 5 seconds
+        currentLang = nextLang;
+        localStorage.setItem(STORAGE_KEYS.lang, currentLang);
+        applyTranslations();
+
+        if (langSwitchTimer) clearTimeout(langSwitchTimer);
+        const hideDelay = isSpam ? 4500 : 900;
+        langSwitchTimer = setTimeout(() => {
+          if (langOverlay) langOverlay.classList.remove("active");
+        }, hideDelay);
       });
+    });
 
       document.getElementById("saveStatus").textContent = t.savedStatus;
       renderCatalog();
