@@ -1120,6 +1120,7 @@
         copiedBtn: "Скопировано",
         clearBtn: "Очистить",
         savedStatus: "Мы всегда рады выполнить ваш заказ!",
+        zoomHint: "Нажми в любое место на экране, чтобы закрыть",
         msgGreeting: "Здравствуйте, я бы хотел приобрести данный товар:",
         msgTotal: (t) => `Итого: €${t.toFixed(2)}`,
         msgPay: "Оплата:"
@@ -1156,6 +1157,7 @@
         copiedBtn: "Copied",
         clearBtn: "Clear",
         savedStatus: "We are always happy to fulfill your order!",
+        zoomHint: "Tap anywhere on the screen to close",
         msgGreeting: "Hello, I would like to order these items:",
         msgTotal: (t) => `Total: €${t.toFixed(2)}`,
         msgPay: "Payment:"
@@ -1192,6 +1194,7 @@
         copiedBtn: "Nokopēts",
         clearBtn: "Notīrīt",
         savedStatus: "Mēs vienmēr priecājamies izpildīt jūsu pasūtījumu!",
+        zoomHint: "Pieskaries jebkurai vietai ekrānā, lai aizvērtu",
         msgGreeting: "Sveiki, vēlos iegādāties šīs preces:",
         msgTotal: (t) => `Kopā: €${t.toFixed(2)}`,
         msgPay: "Apmaksa:"
@@ -1327,6 +1330,8 @@ function applyTranslations() {
       updateLangButtons();
 
       document.getElementById("saveStatus").textContent = t.savedStatus;
+      const zoomHintEl = document.getElementById("zoomHint");
+      if (zoomHintEl && t.zoomHint) zoomHintEl.textContent = t.zoomHint;
       renderCatalog();
       updateCartUI();
     }
@@ -1478,6 +1483,8 @@ function applyTranslations() {
       document.getElementById("zoomDesc").textContent = desc;
       document.getElementById("zoomAddBtn").textContent = t.addBtn;
       document.getElementById("zoomCloseBtn").textContent = t.closeBtn;
+      const zoomHintEl = document.getElementById("zoomHint");
+      if (zoomHintEl && t.zoomHint) zoomHintEl.textContent = t.zoomHint;
 
       const backdrop = document.getElementById("productZoomBackdrop");
       backdrop.classList.add("open");
