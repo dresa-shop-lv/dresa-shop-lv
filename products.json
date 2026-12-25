@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": 1,
+    "cat": "shoes",
+    "title": "Хорошо спасибо арбуз да",
+    "title_i18n": {
+      "ru": "Хорошо спасибо арбуз да",
+      "en": "Ok thank you watermelon yes",
+      "lv": "Labi, paldies arbūzs jā"
+    },
+    "desc": "Хорошо спасибо арбуз да — аккуратная фурнитура, ровные швы и продуманный крой.",
+    "desc_i18n": {
+      "ru": "Хорошо спасибо арбуз да — аккуратная фурнитура, ровные швы и продуманный крой.",
+      "en": "Well thank you watermelon yes - neat fittings, even seams and thoughtful cut.",
+      "lv": "Nu paldies arbūzs jā - glīts furnitūra, vienmērīgas šuves un pārdomāts piegriezums."
+    },
+    "price": 26,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_211658_7743825399_1_1.jpg",
+    "imgs": [
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_211658_7743825399_1_1.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_211658_7743825399_1_2.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_211658_7743825399_1_3.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_211658_7743825399_1_4.jpg"
+    ]
+  }
+]
