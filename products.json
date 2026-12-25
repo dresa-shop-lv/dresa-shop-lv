@@ -22,5 +22,53 @@
     },
     "price": 123,
     "img": ""
+  },
+  {
+    "id": 3,
+    "cat": "clothes",
+    "title": "Обувь",
+    "title_i18n": {
+      "ru": "Обувь",
+      "en": "Footwear",
+      "lv": "Apavi"
+    },
+    "price": 25,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_162684_7743825399_1.jpg"
+  },
+  {
+    "id": 4,
+    "cat": "shoes",
+    "title": "123",
+    "title_i18n": {
+      "ru": "123",
+      "en": "123",
+      "lv": "123"
+    },
+    "price": 123,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_162692_7743825399_2.jpg"
+  },
+  {
+    "id": 5,
+    "cat": "shoes",
+    "title": "123",
+    "title_i18n": {
+      "ru": "123",
+      "en": "123",
+      "lv": "123"
+    },
+    "price": 123,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_162699_7743825399_3.jpg"
+  },
+  {
+    "id": 6,
+    "cat": "shoes",
+    "title": "123",
+    "title_i18n": {
+      "ru": "123",
+      "en": "123",
+      "lv": "123"
+    },
+    "price": 123,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_162704_7743825399_4.jpg"
   }
 ]
