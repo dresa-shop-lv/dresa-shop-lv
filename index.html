@@ -708,7 +708,7 @@
       </div>
       <p data-i18n="settingsSubtitle">Выберите язык интерфейса. Выбор сохраняется автоматически.</p>
       <div class="lang-list">
-        <button class="lang-option" data-lang="ru" type="button"><span>Русский</span><span class="lang-check">✓</span></button>
+        <button class="lang-option" data-lang="ru" type="button"><span>Русский</span><span class="lang-check"></span></button>
         <button class="lang-option" data-lang="en" type="button"><span>English</span><span class="lang-check"></span></button>
         <button class="lang-option" data-lang="lv" type="button"><span>Latviešu</span><span class="lang-check"></span></button>
       </div>
@@ -922,7 +922,18 @@
       pruneStaleCartItems();
     }
 
-    function applyTranslations() {
+        function updateLangButtons() {
+      document.querySelectorAll(".lang-option").forEach((btn) => {
+        const isSelected = btn.dataset.lang === currentLang;
+        btn.classList.toggle("active", isSelected);
+        const check = btn.querySelector(".lang-check");
+        if (check) {
+          check.textContent = isSelected ? "✓" : "";
+        }
+      });
+    }
+
+function applyTranslations() {
       const t = I18N[currentLang];
       document.documentElement.lang = currentLang;
 
@@ -933,12 +944,7 @@
         else el.textContent = t[key];
       });
 
-      document.querySelectorAll(".lang-option").forEach((btn) => {
-        const isSelected = btn.dataset.lang === currentLang;
-        btn.classList.toggle("active", isSelected);
-        const check = btn.querySelector(".lang-check");
-        if (check) check.textContent = isSelected ? "✓" : "";
-      });
+      updateLangButtons();
 
       document.getElementById("saveStatus").textContent = t.savedStatus;
       renderCatalog();
@@ -1060,6 +1066,7 @@
     const settingsModal = document.getElementById("settingsModal");
     const openSettingsBtn = document.getElementById("openSettingsBtn");
     function openSettings() {
+      updateLangButtons();
       settingsModal.classList.add("open");
       document.body.classList.add("settings-open");
       openSettingsBtn.classList.add("is-open");
@@ -1099,17 +1106,18 @@
         }
         if (langOverlay) langOverlay.classList.add("active");
 
-        // Switch language immediately and update checkmarks/highlight
+        // Switch language and move checkmark/highlight cleanly
         currentLang = nextLang;
         localStorage.setItem(STORAGE_KEYS.lang, currentLang);
         applyTranslations();
+        updateLangButtons();
 
         if (langSwitchTimer) clearTimeout(langSwitchTimer);
         langSwitchTimer = setTimeout(() => {
+          updateLangButtons();
           if (langOverlay) langOverlay.classList.remove("active");
         }, 900);
       });
-    });
     });
 
     document.getElementById("resetCatalogBtn").addEventListener("click", async () => {
