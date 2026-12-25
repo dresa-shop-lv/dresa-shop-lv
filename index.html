@@ -544,16 +544,12 @@
       font-size: 17px;
       font-weight: 750;
       color: var(--ink);
-    }
-    .lang-card-en {
-      margin-top: 6px;
-      font-size: 13.5px;
-      color: var(--muted);
+      margin-bottom: 4px;
     }
     .lang-spinner {
       width: 34px;
       height: 34px;
-      margin: 14px auto 0;
+      margin: 18px auto 0;
       border-radius: 50%;
       border: 3px solid rgba(229, 213, 195, 0.22);
       border-top-color: var(--ink);
@@ -627,7 +623,6 @@
   <div class="lang-overlay" id="langOverlay" aria-live="polite" role="status">
     <div class="lang-card">
       <div class="lang-card-ru" id="langOverlayTitle">Переводим специально для вас!</div>
-      <div class="lang-card-en" id="langOverlaySub"></div>
       <div class="lang-spinner" aria-hidden="true"></div>
     </div>
   </div>
@@ -1084,7 +1079,6 @@ function applyTranslations() {
 
     const langOverlay = document.getElementById("langOverlay");
     const langOverlayTitle = document.getElementById("langOverlayTitle");
-    const langOverlaySub = document.getElementById("langOverlaySub");
 
     const LANG_OVERLAY_TEXT = {
       ru: "Переводим специально для вас!",
@@ -1097,20 +1091,18 @@ function applyTranslations() {
         const nextLang = btn.dataset.lang;
         if (!I18N[nextLang]) return;
 
+        currentLang = nextLang;
+        localStorage.setItem(STORAGE_KEYS.lang, currentLang);
+        updateLangButtons();
+        applyTranslations();
+
         closeSettings();
         if (langOverlayTitle) {
           langOverlayTitle.textContent = LANG_OVERLAY_TEXT[nextLang] || LANG_OVERLAY_TEXT.ru;
         }
-        if (langOverlaySub) {
-          langOverlaySub.textContent = "";
-        }
         if (langOverlay) langOverlay.classList.add("active");
 
-        // Switch language and move checkmark/highlight cleanly
-        currentLang = nextLang;
-        localStorage.setItem(STORAGE_KEYS.lang, currentLang);
-        applyTranslations();
-        updateLangButtons();
+
 
         if (langSwitchTimer) clearTimeout(langSwitchTimer);
         langSwitchTimer = setTimeout(() => {
