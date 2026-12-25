@@ -70,5 +70,17 @@
     },
     "price": 123,
     "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_162704_7743825399_4.jpg"
+  },
+  {
+    "id": 7,
+    "cat": "accessories",
+    "title": "123",
+    "title_i18n": {
+      "ru": "123",
+      "en": "123",
+      "lv": "123"
+    },
+    "price": 12,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_162895_7743825399_1.jpg"
   }
 ]
