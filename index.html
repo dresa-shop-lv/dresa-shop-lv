@@ -496,6 +496,45 @@
       text-align: center;
     }
 
+    .lang-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(9, 8, 7, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .lang-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lang-card {
+      width: min(380px, 100%);
+      background: rgba(24, 21, 18, 0.94);
+      border: 1px solid rgba(229, 213, 195, 0.35);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .lang-card-ru {
+      font-size: 17px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+    .lang-card-en {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
     .lock-overlay {
       position: fixed;
       inset: 0;
@@ -556,6 +595,13 @@
   </style>
 </head>
 <body>
+
+  <div class="lang-overlay" id="langOverlay" aria-live="polite" role="status">
+    <div class="lang-card">
+      <div class="lang-card-ru" id="langOverlayTitle">Переводим специально для вас!</div>
+      <div class="lang-card-en" id="langOverlaySub"></div>
+    </div>
+  </div>
 
   <div class="lock-overlay" id="siteLockOverlay" aria-live="polite" aria-modal="true" role="dialog">
     <div class="lock-card">
@@ -1000,19 +1046,59 @@
 
     let langSwitchTimer = null;
 
+    const langOverlay = document.getElementById("langOverlay");
+    const langOverlayTitle = document.getElementById("langOverlayTitle");
+    const langOverlaySub = document.getElementById("langOverlaySub");
+    const langSwitchTimestamps = [];
+
+    const LANG_OVERLAY_TEXT = {
+      ru: {
+        translating: "Переводим специально для вас!",
+        wait: "Пожалуйста, подождите",
+        chill: "Полегче, брат",
+      },
+      en: {
+        translating: "Translating especially for you!",
+        wait: "Please wait",
+        chill: "Easy, bro",
+      },
+      lv: {
+        translating: "Tulkojam tieši jums!",
+        wait: "Lūdzu, uzgaidiet",
+        chill: "Lēnāk, brāl",
+      },
+    };
+
     document.querySelectorAll(".lang-option").forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextLang = btn.dataset.lang;
         const statusEl = document.getElementById("saveStatus");
+        const now = Date.now();
+
+        // Keep only switches within the last 10 seconds
+        langSwitchTimestamps.push(now);
+        while (langSwitchTimestamps.length && now - langSwitchTimestamps[0] > 10000) {
+          langSwitchTimestamps.shift();
+        }
+        const isSpam = langSwitchTimestamps.length > 5;
+        const copy = LANG_OVERLAY_TEXT[nextLang] || LANG_OVERLAY_TEXT.ru;
 
         closeSettings();
-        if (statusEl) statusEl.textContent = "Пожалуйста, подождите";
+        if (statusEl) statusEl.textContent = copy.wait;
+        if (langOverlayTitle) {
+          langOverlayTitle.textContent = isSpam ? copy.chill : copy.translating;
+        }
+        if (langOverlaySub) {
+          langOverlaySub.textContent = isSpam ? copy.translating : "";
+        }
+        if (langOverlay) langOverlay.classList.add("active");
 
         if (langSwitchTimer) clearTimeout(langSwitchTimer);
         langSwitchTimer = setTimeout(() => {
           currentLang = nextLang;
           localStorage.setItem(STORAGE_KEYS.lang, currentLang);
           applyTranslations();
+          if (langOverlay) langOverlay.classList.remove("active");
         }, 4500);
       });
     });
