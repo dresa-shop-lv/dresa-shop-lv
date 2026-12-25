@@ -1084,13 +1084,21 @@
         const copy = LANG_OVERLAY_TEXT[nextLang] || LANG_OVERLAY_TEXT.ru;
 
         closeSettings();
+
+        if (!isSpam) {
+          // Instant switch when not spamming
+          if (langSwitchTimer) clearTimeout(langSwitchTimer);
+          currentLang = nextLang;
+          localStorage.setItem(STORAGE_KEYS.lang, currentLang);
+          applyTranslations();
+          if (langOverlay) langOverlay.classList.remove("active");
+          return;
+        }
+
+        // Delay + blur overlay only when spamming (>5 switches in 10 seconds)
         if (statusEl) statusEl.textContent = copy.wait;
-        if (langOverlayTitle) {
-          langOverlayTitle.textContent = isSpam ? copy.chill : copy.translating;
-        }
-        if (langOverlaySub) {
-          langOverlaySub.textContent = isSpam ? copy.translating : "";
-        }
+        if (langOverlayTitle) langOverlayTitle.textContent = copy.chill;
+        if (langOverlaySub) langOverlaySub.textContent = copy.translating;
         if (langOverlay) langOverlay.classList.add("active");
 
         if (langSwitchTimer) clearTimeout(langSwitchTimer);
