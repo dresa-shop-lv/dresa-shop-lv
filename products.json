@@ -10,5 +10,17 @@
     },
     "price": 35,
     "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ79xTBhrKpXC63hTjZSUQVC22uoeqwf15pUmN-PQDG7w&s=10"
+  },
+  {
+    "id": 2,
+    "cat": "clothes",
+    "title": "123",
+    "title_i18n": {
+      "ru": "123",
+      "en": "123",
+      "lv": "123"
+    },
+    "price": 123,
+    "img": ""
   }
 ]
