@@ -727,9 +727,7 @@
         <button class="lang-option" data-lang="lv" type="button"><span>Latviešu</span><span class="lang-check"></span></button>
       </div>
       <div class="modal-actions">
-        <div class="modal-row">
-          <button class="ghost-btn" id="resetCatalogBtn" type="button" data-i18n="resetCatalog">Обновить каталог</button>
-        </div>
+        <button class="ghost-btn" id="resetCatalogBtn" type="button" style="width:100%;text-align:center;" data-i18n="resetCatalog">Обновить каталог</button>
       </div>
     </div>
   </div>
@@ -796,7 +794,7 @@
         copyBtn: "Копировать",
         copiedBtn: "Скопировано",
         clearBtn: "Очистить",
-        savedStatus: "Мы всегда готовы выполнить ваш заказ",
+        savedStatus: "Мы всегда рады выполнить ваш заказ!",
         msgGreeting: "Здравствуйте, я бы хотел приобрести данный товар:",
         msgTotal: (t) => `Итого: €${t.toFixed(2)}`,
         msgPay: "Оплата:"
@@ -829,7 +827,7 @@
         copyBtn: "Copy",
         copiedBtn: "Copied",
         clearBtn: "Clear",
-        savedStatus: "Catalog synced with GitHub",
+        savedStatus: "Мы всегда рады выполнить ваш заказ!",
         msgGreeting: "Hello, I would like to order these items:",
         msgTotal: (t) => `Total: €${t.toFixed(2)}`,
         msgPay: "Payment:"
@@ -862,7 +860,7 @@
         copyBtn: "Kopēt",
         copiedBtn: "Nokopēts",
         clearBtn: "Notīrīt",
-        savedStatus: "Katalogs sinhronizēts ar GitHub",
+        savedStatus: "Мы всегда рады выполнить ваш заказ!",
         msgGreeting: "Sveiki, vēlos iegādāties šīs preces:",
         msgTotal: (t) => `Kopā: €${t.toFixed(2)}`,
         msgPay: "Apmaksa:"
@@ -882,20 +880,45 @@
       return /^(https?:\/\/|data:image\/)/i.test(s) ? s : "";
     }
 
+    const CART_TTL_MS = 5 * 60 * 1000; // 5 минут без оформления заказа
+
+    function clearCartSilent() {
+      cart.clear();
+      try { localStorage.removeItem(STORAGE_KEYS.cart); } catch (_) {}
+      updateCartUI();
+    }
+
     function loadCartFromStorage() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.cart);
         if (!raw) return;
-        const arr = JSON.parse(raw);
-        if (Array.isArray(arr)) {
-          arr.forEach(([id, item]) => cart.set(Number(id), item));
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          const savedAt = Number(parsed.savedAt || 0);
+          if (!savedAt || Date.now() - savedAt > CART_TTL_MS) {
+            localStorage.removeItem(STORAGE_KEYS.cart);
+            return;
+          }
+          if (Array.isArray(parsed.items)) {
+            parsed.items.forEach(([id, item]) => cart.set(Number(id), item));
+          }
+        } else {
+          // Старый формат без метки времени — очищаем
+          localStorage.removeItem(STORAGE_KEYS.cart);
         }
       } catch (_) {}
     }
 
     function saveCartToStorage() {
       try {
-        localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(Array.from(cart.entries())));
+        if (cart.size === 0) {
+          localStorage.removeItem(STORAGE_KEYS.cart);
+          return;
+        }
+        localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify({
+          savedAt: Date.now(),
+          items: Array.from(cart.entries())
+        }));
       } catch (_) {}
     }
 
@@ -1331,10 +1354,27 @@ function applyTranslations() {
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") {
+      if (document.visibilityState === "hidden") {
+        clearCartSilent();
+      } else if (document.visibilityState === "visible") {
         syncStoreNow(false);
       }
     });
+    window.addEventListener("pagehide", () => {
+      clearCartSilent();
+    });
+    setInterval(() => {
+      if (cart.size > 0) {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.cart);
+          const parsed = raw ? JSON.parse(raw) : null;
+          const savedAt = Number(parsed?.savedAt || 0);
+          if (!savedAt || Date.now() - savedAt > CART_TTL_MS) {
+            clearCartSilent();
+          }
+        } catch (_) {}
+      }
+    }, 30000);
 
     window.addEventListener("pageshow", () => {
       syncStoreNow(false);
