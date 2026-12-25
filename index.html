@@ -1385,7 +1385,7 @@ function applyTranslations() {
         return `
           <article class="product-card" data-id="${p.id}" data-slide="0" data-total="${imgs.length}">
             <div class="card-flip-inner">
-              <div class="card-face card-front">
+              <div class="card-face card-front" onclick="if(!event.target.closest('.add-btn') && !event.target.closest('.carousel-nav')) toggleFlip(${p.id})" style="cursor:pointer;">
                 ${imgs.length ? `
                   <div class="thumb" onclick="toggleFlip(${p.id})">
                     <div class="carousel-track">${slidesHtml}</div>
@@ -1394,10 +1394,7 @@ function applyTranslations() {
                   </div>
                 ` : ""}
                 <div class="product-body">
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                    <span class="product-cat">${getCatLabel(p.cat)}</span>
-                    <button class="flip-hint-btn" type="button" onclick="toggleFlip(${p.id})">${t.detailsBtn}</button>
-                  </div>
+                  <span class="product-cat" onclick="toggleFlip(${p.id})" style="cursor:pointer;">${getCatLabel(p.cat)}</span>
                   <h2 class="product-title" onclick="toggleFlip(${p.id})" style="cursor:pointer;">${title}</h2>
                   <div class="product-footer">
                     <span class="price">€${Number(p.price || 0).toFixed(2)}</span>
@@ -1492,7 +1489,7 @@ function applyTranslations() {
     };
 
     document.getElementById("productZoomBackdrop").addEventListener("click", (e) => {
-      if (e.target.closest(".carousel-nav") || e.target.closest("#zoomAddBtn")) return;
+      if (e.target.closest("#zoomMediaWrap") || e.target.closest(".carousel-nav") || e.target.closest("#zoomAddBtn")) return;
       closeProductZoom();
     });
     document.getElementById("zoomCloseBtn").addEventListener("click", (e) => {
