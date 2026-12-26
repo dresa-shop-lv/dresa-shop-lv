@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": 1,
+    "cat": "shoes",
+    "title": "123",
+    "title_i18n": {
+      "ru": "123",
+      "en": "123",
+      "lv": "123"
+    },
+    "desc": "TEST",
+    "desc_i18n": {
+      "ru": "ТЕСТ",
+      "en": "TEST",
+      "lv": "TESTS"
+    },
+    "price": 123,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_218842_7743825399_1_1.jpg",
+    "imgs": [
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_218842_7743825399_1_1.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_218842_7743825399_1_2.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_218842_7743825399_1_3.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_218842_7743825399_1_4.jpg"
+    ]
+  }
+]
