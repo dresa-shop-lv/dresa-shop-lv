@@ -318,7 +318,7 @@
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .product-card:hover .thumb img { transform: scale(1.02); }
+    .product-card:hover .thumb img { transform: scale(1.05); }
 
     .product-body {
       padding: 12px;
@@ -471,7 +471,16 @@
       border-color: var(--accent);
       overflow: hidden;
     }
-
+    .lang-option.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 4px;
+      border-radius: 999px;
+      background: #14110e;
+    }
 
     .order-preview { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
     .order-item {
@@ -482,35 +491,8 @@
     .order-item img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
 
     .payment-box {
-      margin-top: 12px; padding: 12px; border-radius: 14px;
-      background: var(--panel-2); border: 1px solid var(--border); font-size: 13px;
-    }
-    .payment-methods {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .pay-option {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--ink);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-    .pay-option:hover { border-color: rgba(229, 213, 195, 0.5); }
-    .pay-option.active {
-      background: var(--accent);
-      color: #14110e;
-      border-color: var(--accent);
+      margin-top: 12px; padding: 12px; border-radius: 12px;
+      background: var(--panel-2); border: 1px solid var(--border); font-size: 12.5px;
     }
 
     .msg-box {
@@ -521,8 +503,7 @@
     }
 
     .modal-actions { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .modal-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .modal-row .ghost-btn { width: 100%; text-align: center; padding: 10px 8px; }
+    .modal-row { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 
     .save-toast {
       font-size: 11.5px;
@@ -563,12 +544,16 @@
       font-size: 17px;
       font-weight: 750;
       color: var(--ink);
-      margin-bottom: 4px;
+    }
+    .lang-card-en {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--muted);
     }
     .lang-spinner {
       width: 34px;
       height: 34px;
-      margin: 18px auto 0;
+      margin: 14px auto 0;
       border-radius: 50%;
       border: 3px solid rgba(229, 213, 195, 0.22);
       border-top-color: var(--ink);
@@ -624,312 +609,6 @@
       pointer-events: none !important;
     }
 
-
-    /* ---------- 3D FLIP (iPhone widget style) & CAROUSEL ---------- */
-    .product-card {
-      perspective: 1100px;
-      background: transparent;
-      border: none;
-      overflow: visible;
-    }
-    .product-card:hover { border-color: transparent; }
-
-    .card-flip-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: grid;
-      transform-style: preserve-3d;
-      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
-      border-radius: 16px;
-    }
-    .product-card.is-flipped .card-flip-inner {
-      transform: rotateY(180deg);
-    }
-
-    .card-face {
-      grid-area: 1 / 1;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      transition: border-color 0.25s ease;
-    }
-    .product-card:hover .card-face {
-      border-color: rgba(229, 213, 195, 0.42);
-    }
-
-    .card-back {
-      transform: rotateY(180deg);
-      padding: 12px;
-      background: linear-gradient(165deg, #1b1815 0%, #12100e 100%);
-      justify-content: space-between;
-    }
-
-    .back-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .back-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .flip-back-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--ink);
-      font-size: 14px;
-      line-height: 1;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .flip-back-btn:hover {
-      background: var(--accent);
-      color: #14110e;
-      transform: scale(1.08);
-    }
-    .back-desc {
-      flex: 1;
-      margin: 10px 0;
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: #ded5ca;
-      overflow-y: auto;
-      max-height: 165px;
-      padding-right: 4px;
-    }
-    .back-desc::-webkit-scrollbar { width: 3px; }
-    .back-desc::-webkit-scrollbar-thumb { background: rgba(229, 213, 195, 0.3); border-radius: 999px; }
-
-    /* Carousel */
-    .thumb {
-      position: relative;
-      cursor: pointer;
-      overflow: hidden;
-    }
-    .carousel-track {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    .carousel-slide {
-      flex: 0 0 100%;
-      min-width: 100%;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-    }
-    .carousel-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .carousel-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid rgba(245, 241, 236, 0.28);
-      background: rgba(14, 12, 10, 0.68);
-      backdrop-filter: blur(6px);
-      color: var(--accent);
-      font-size: 15px;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      z-index: 4;
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-    .carousel-nav:hover {
-      background: rgba(229, 213, 195, 0.9);
-      color: #14110e;
-    }
-    .carousel-nav:active { transform: translateY(-50%) scale(0.92); }
-    .carousel-prev { left: 6px; }
-    .carousel-next { right: 6px; }
-    .carousel-dots {
-      position: absolute;
-      left: 50%;
-      bottom: 7px;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 7px;
-      border-radius: 999px;
-      background: rgba(14, 12, 10, 0.55);
-      backdrop-filter: blur(4px);
-      z-index: 4;
-    }
-    .carousel-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(245, 241, 236, 0.38);
-      transition: width 0.25s ease, background 0.25s ease;
-    }
-    .carousel-dot.active {
-      width: 14px;
-      border-radius: 999px;
-      background: var(--accent);
-    }
-    .flip-hint-btn {
-      border: 1px solid var(--border);
-      background: rgba(229, 213, 195, 0.08);
-      color: var(--muted);
-      padding: 5px 8px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-    .flip-hint-btn:hover {
-      color: var(--accent);
-      border-color: rgba(229, 213, 195, 0.45);
-    }
-
-
-    /* ---------- FULLSCREEN 3D FLIP MODAL ---------- */
-    .product-zoom-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      background: rgba(8, 7, 6, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      perspective: 1400px;
-    }
-    .product-zoom-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .product-zoom-card {
-      width: min(440px, 100%);
-      max-height: 86vh;
-      display: flex;
-      flex-direction: column;
-      background: linear-gradient(165deg, #1d1a17 0%, #12100e 100%);
-      border: 1px solid rgba(229, 213, 195, 0.36);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
-      transform: rotateY(-90deg) scale(0.84);
-      opacity: 0;
-      transition:
-        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.32s ease;
-      transform-style: preserve-3d;
-    }
-    .product-zoom-backdrop.open .product-zoom-card {
-      transform: rotateY(0deg) scale(1);
-      opacity: 1;
-    }
-    .zoom-media {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: var(--panel-2);
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .zoom-media .carousel-track {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .zoom-media .carousel-slide {
-      flex: 0 0 100%;
-      min-width: 100%;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-    }
-    .zoom-media .carousel-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .zoom-body {
-      padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      overflow-y: auto;
-    }
-    .zoom-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .zoom-title {
-      font-size: 18px;
-      font-weight: 750;
-      color: var(--ink);
-      line-height: 1.25;
-    }
-    .zoom-cat {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-    .zoom-desc {
-      font-size: 14px;
-      line-height: 1.55;
-      color: #ded5ca;
-      white-space: pre-wrap;
-    }
-    .zoom-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-    .zoom-hint {
-      font-size: 11.5px;
-      color: var(--muted);
-      text-align: center;
-    }
-
     @keyframes fadeDown {
       from { opacity: 0; transform: translateY(-14px); }
       to { opacity: 1; transform: translateY(0); }
@@ -948,6 +627,7 @@
   <div class="lang-overlay" id="langOverlay" aria-live="polite" role="status">
     <div class="lang-card">
       <div class="lang-card-ru" id="langOverlayTitle">Переводим специально для вас!</div>
+      <div class="lang-card-en" id="langOverlaySub"></div>
       <div class="lang-spinner" aria-hidden="true"></div>
     </div>
   </div>
@@ -1033,7 +713,9 @@
         <button class="lang-option" data-lang="lv" type="button"><span>Latviešu</span><span class="lang-check"></span></button>
       </div>
       <div class="modal-actions">
-        <button class="ghost-btn" id="resetCatalogBtn" type="button" style="width:100%;text-align:center;" data-i18n="resetCatalog">Обновить каталог</button>
+        <div class="modal-row">
+          <button class="ghost-btn" id="resetCatalogBtn" type="button" data-i18n="resetCatalog">Обновить каталог</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1043,42 +725,15 @@
       <h3 data-i18n="orderTitle">Оформление заказа</h3>
       <p data-i18n="orderNote">Для полного оформления заказа напишите владельцу магазина (@ramilkalv).</p>
       <div class="order-preview" id="orderPreview"></div>
-      <div class="payment-box">
-        <strong data-i18n="paymentLabel">Способы оплаты:</strong>
-        <div class="payment-methods" id="paymentMethods">
-          <button class="pay-option active" data-pay="card" type="button"><span data-i18n="payCard">Перевод на карту</span><span class="pay-check">✓</span></button>
-          <button class="pay-option" data-pay="meet" type="button"><span data-i18n="payMeet">Личная встреча</span><span class="pay-check"></span></button>
-        </div>
-      </div>
+      <div class="payment-box"><strong data-i18n="paymentLabel">Способы оплаты:</strong></div>
       <textarea class="msg-box" id="orderMessage" readonly></textarea>
       <div class="modal-actions">
         <a class="primary-btn" id="tgDmLink" href="https://t.me/ramilkalv" target="_blank" rel="noopener noreferrer" style="text-decoration:none;text-align:center;" data-i18n="writeBtn">Написать</a>
         <div class="modal-row">
-          <button class="ghost-btn" id="clearCartBtn" type="button" data-i18n="clearBtn">Очистить</button>
-          <button class="ghost-btn" id="closeModalBtn" type="button" data-i18n="closeBtn">Закрыть</button>
           <button class="ghost-btn" id="copyOrderBtn" type="button" data-i18n="copyBtn">Копировать</button>
+          <button class="ghost-btn" id="closeModalBtn" type="button" data-i18n="closeBtn">Закрыть</button>
+          <button class="ghost-btn" id="clearCartBtn" type="button" data-i18n="clearBtn">Очистить</button>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="product-zoom-backdrop" id="productZoomBackdrop" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="product-zoom-card" id="productZoomCard">
-      <div class="zoom-media" id="zoomMediaWrap"></div>
-      <div class="zoom-body">
-        <div class="zoom-header">
-          <div style="min-width:0;">
-            <div class="zoom-cat" id="zoomCat"></div>
-            <h3 class="zoom-title" id="zoomTitle"></h3>
-          </div>
-          <span class="price" id="zoomPrice" style="font-size:17px;"></span>
-        </div>
-        <div class="zoom-desc" id="zoomDesc"></div>
-        <div class="zoom-footer">
-          <button class="ghost-btn" id="zoomCloseBtn" type="button" data-i18n="closeBtn">Закрыть</button>
-          <button class="primary-btn" id="zoomAddBtn" type="button" data-i18n="addBtn">+ В заказ</button>
-        </div>
-        <p class="zoom-hint" id="zoomHint">Нажми в любое место на экране, чтобы закрыть</p>
       </div>
     </div>
   </div>
@@ -1105,9 +760,6 @@
         catAccessories: "Аксессуары",
         emptyCat: "В этом разделе пока нет товаров.",
         addBtn: "+ В заказ",
-        detailsBtn: "Описание",
-        backBtn: "Назад",
-        noDesc: "Качественный товар в наличии. Напишите владельцу, чтобы уточнить детали и размер.",
         cartCount: (n) => `${n} шт. в заказе`,
         cartTotal: (t) => `Итого: €${t.toFixed(2)}`,
         checkoutBtn: "Оформить заказ",
@@ -1118,14 +770,11 @@
         orderTitle: "Оформление заказа",
         orderNote: "Для полного оформления заказа напишите владельцу магазина (@ramilkalv).",
         paymentLabel: "Способы оплаты:",
-        payCard: "Перевод на карту",
-        payMeet: "Личная встреча",
         writeBtn: "Написать",
         copyBtn: "Копировать",
         copiedBtn: "Скопировано",
         clearBtn: "Очистить",
-        savedStatus: "Мы всегда рады выполнить ваш заказ!",
-        zoomHint: "Нажми в любое место на экране, чтобы закрыть",
+        savedStatus: "Мы всегда готовы выполнить ваш заказ",
         msgGreeting: "Здравствуйте, я бы хотел приобрести данный товар:",
         msgTotal: (t) => `Итого: €${t.toFixed(2)}`,
         msgPay: "Оплата:"
@@ -1142,9 +791,6 @@
         catAccessories: "Accessories",
         emptyCat: "No items in this category yet.",
         addBtn: "+ Add",
-        detailsBtn: "Details",
-        backBtn: "Back",
-        noDesc: "Quality item in stock. Message the owner for size and details.",
         cartCount: (n) => `${n} pcs in order`,
         cartTotal: (t) => `Total: €${t.toFixed(2)}`,
         checkoutBtn: "Checkout",
@@ -1155,14 +801,11 @@
         orderTitle: "Order checkout",
         orderNote: "To complete your order, message the store owner (@ramilkalv).",
         paymentLabel: "Payment methods:",
-        payCard: "Bank card transfer",
-        payMeet: "Personal meeting",
         writeBtn: "Message",
         copyBtn: "Copy",
         copiedBtn: "Copied",
         clearBtn: "Clear",
-        savedStatus: "We are always happy to fulfill your order!",
-        zoomHint: "Tap anywhere on the screen to close",
+        savedStatus: "Catalog synced with GitHub",
         msgGreeting: "Hello, I would like to order these items:",
         msgTotal: (t) => `Total: €${t.toFixed(2)}`,
         msgPay: "Payment:"
@@ -1179,9 +822,6 @@
         catAccessories: "Aksesuāri",
         emptyCat: "Šajā sadaļā vēl nav preču.",
         addBtn: "+ Grozā",
-        detailsBtn: "Apraksts",
-        backBtn: "Atpakaļ",
-        noDesc: "Kvalitatīva prece uz vietas. Raksti īpašniekam par izmēru un detaļām.",
         cartCount: (n) => `${n} gab. pasūtījumā`,
         cartTotal: (t) => `Kopā: €${t.toFixed(2)}`,
         checkoutBtn: "Noformēt",
@@ -1192,14 +832,11 @@
         orderTitle: "Pasūtījuma noformēšana",
         orderNote: "Lai pabeigtu pasūtījumu, uzraksti veikala īpašniekam (@ramilkalv).",
         paymentLabel: "Apmaksas veidi:",
-        payCard: "Pārskaitījums uz karti",
-        payMeet: "Personīga tikšanās",
         writeBtn: "Rakstīt",
         copyBtn: "Kopēt",
         copiedBtn: "Nokopēts",
         clearBtn: "Notīrīt",
-        savedStatus: "Mēs vienmēr priecājamies izpildīt jūsu pasūtījumu!",
-        zoomHint: "Pieskaries jebkurai vietai ekrānā, lai aizvērtu",
+        savedStatus: "Katalogs sinhronizēts ar GitHub",
         msgGreeting: "Sveiki, vēlos iegādāties šīs preces:",
         msgTotal: (t) => `Kopā: €${t.toFixed(2)}`,
         msgPay: "Apmaksa:"
@@ -1219,45 +856,20 @@
       return /^(https?:\/\/|data:image\/)/i.test(s) ? s : "";
     }
 
-    const CART_TTL_MS = 5 * 60 * 1000; // 5 минут без оформления заказа
-
-    function clearCartSilent() {
-      cart.clear();
-      try { localStorage.removeItem(STORAGE_KEYS.cart); } catch (_) {}
-      updateCartUI();
-    }
-
     function loadCartFromStorage() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.cart);
         if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-          const savedAt = Number(parsed.savedAt || 0);
-          if (!savedAt || Date.now() - savedAt > CART_TTL_MS) {
-            localStorage.removeItem(STORAGE_KEYS.cart);
-            return;
-          }
-          if (Array.isArray(parsed.items)) {
-            parsed.items.forEach(([id, item]) => cart.set(Number(id), item));
-          }
-        } else {
-          // Старый формат без метки времени — очищаем
-          localStorage.removeItem(STORAGE_KEYS.cart);
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          arr.forEach(([id, item]) => cart.set(Number(id), item));
         }
       } catch (_) {}
     }
 
     function saveCartToStorage() {
       try {
-        if (cart.size === 0) {
-          localStorage.removeItem(STORAGE_KEYS.cart);
-          return;
-        }
-        localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify({
-          savedAt: Date.now(),
-          items: Array.from(cart.entries())
-        }));
+        localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(Array.from(cart.entries())));
       } catch (_) {}
     }
 
@@ -1335,8 +947,6 @@ function applyTranslations() {
       updateLangButtons();
 
       document.getElementById("saveStatus").textContent = t.savedStatus;
-      const zoomHintEl = document.getElementById("zoomHint");
-      if (zoomHintEl && t.zoomHint) zoomHintEl.textContent = t.zoomHint;
       renderCatalog();
       updateCartUI();
     }
@@ -1381,47 +991,16 @@ function applyTranslations() {
 
       grid.innerHTML = items.map((p) => {
         const title = p.title_i18n?.[currentLang] || p.title || p.nameRu || p.nameEn || p.nameLv || "Товар";
-        const desc = p.desc_i18n?.[currentLang] || p.desc || t.noDesc;
-        const rawImgs = Array.isArray(p.imgs) && p.imgs.length ? p.imgs : (Array.isArray(p.images) && p.images.length ? p.images : (p.img || p.image ? [p.img || p.image] : []));
-        const imgs = rawImgs.map(safeUrl).filter(Boolean);
-        const multi = imgs.length > 1;
-        const slidesHtml = imgs.map((u) => `<div class="carousel-slide"><img src="${u}" alt="${title}" loading="lazy" /></div>`).join("");
-        const dotsHtml = multi ? `<div class="carousel-dots">${imgs.map((_, i) => `<span class="carousel-dot${i === 0 ? " active" : ""}"></span>`).join("")}</div>` : "";
-        const navHtml = multi
-          ? `<button class="carousel-nav carousel-prev" type="button" aria-label="Prev" onclick="event.stopPropagation(); moveSlide(${p.id}, -1)">‹</button>` +
-            `<button class="carousel-nav carousel-next" type="button" aria-label="Next" onclick="event.stopPropagation(); moveSlide(${p.id}, 1)">›</button>`
-          : "";
-
+        const img = safeUrl(p.img || p.image);
         return `
-          <article class="product-card" data-id="${p.id}" data-slide="0" data-total="${imgs.length}">
-            <div class="card-flip-inner">
-              <div class="card-face card-front" onclick="if(!event.target.closest('.add-btn') && !event.target.closest('.carousel-nav')) toggleFlip(${p.id})" style="cursor:pointer;">
-                ${imgs.length ? `
-                  <div class="thumb" onclick="toggleFlip(${p.id})">
-                    <div class="carousel-track">${slidesHtml}</div>
-                    ${navHtml}
-                    ${dotsHtml}
-                  </div>
-                ` : ""}
-                <div class="product-body">
-                  <span class="product-cat" onclick="toggleFlip(${p.id})" style="cursor:pointer;">${getCatLabel(p.cat)}</span>
-                  <h2 class="product-title" onclick="toggleFlip(${p.id})" style="cursor:pointer;">${title}</h2>
-                  <div class="product-footer">
-                    <span class="price">€${Number(p.price || 0).toFixed(2)}</span>
-                    <button class="add-btn" onclick="addToCart(${p.id})">${t.addBtn}</button>
-                  </div>
-                </div>
-              </div>
-              <div class="card-face card-back">
-                <div class="back-header">
-                  <span class="back-title">${title}</span>
-                  <button class="flip-back-btn" type="button" aria-label="${t.backBtn}" onclick="toggleFlip(${p.id})">↺</button>
-                </div>
-                <div class="back-desc">${desc}</div>
-                <div class="product-footer" style="border-top:1px solid var(--border);padding-top:8px;">
-                  <span class="price">€${Number(p.price || 0).toFixed(2)}</span>
-                  <button class="add-btn" onclick="addToCart(${p.id})">${t.addBtn}</button>
-                </div>
+          <article class="product-card" data-id="${p.id}">
+            ${img ? `<div class="thumb"><img src="${img}" alt="${title}" loading="lazy" /></div>` : ""}
+            <div class="product-body">
+              <span class="product-cat">${getCatLabel(p.cat)}</span>
+              <h2 class="product-title">${title}</h2>
+              <div class="product-footer">
+                <span class="price">€${Number(p.price || 0).toFixed(2)}</span>
+                <button class="add-btn" onclick="addToCart(${p.id})">${t.addBtn}</button>
               </div>
             </div>
           </article>
@@ -1430,104 +1009,6 @@ function applyTranslations() {
 
       setupObserver();
     }
-
-    let zoomProductId = null;
-    let zoomSlideIdx = 0;
-    let zoomTotalSlides = 0;
-
-    window.moveZoomSlide = function(delta) {
-      if (zoomTotalSlides <= 1) return;
-      zoomSlideIdx += delta;
-      if (zoomSlideIdx < 0) zoomSlideIdx = zoomTotalSlides - 1;
-      if (zoomSlideIdx >= zoomTotalSlides) zoomSlideIdx = 0;
-      const track = document.querySelector("#zoomMediaWrap .carousel-track");
-      if (track) track.style.transform = `translateX(-${zoomSlideIdx * 100}%)`;
-      document.querySelectorAll("#zoomMediaWrap .carousel-dot").forEach((dot, i) => {
-        dot.classList.toggle("active", i === zoomSlideIdx);
-      });
-    };
-
-    window.closeProductZoom = function() {
-      const backdrop = document.getElementById("productZoomBackdrop");
-      if (!backdrop) return;
-      backdrop.classList.remove("open");
-      backdrop.setAttribute("aria-hidden", "true");
-    };
-
-    window.toggleFlip = function(id) {
-      const p = products.find((x) => Number(x.id) === Number(id));
-      if (!p) return;
-      const t = I18N[currentLang];
-      const title = p.title_i18n?.[currentLang] || p.title || p.nameRu || p.nameEn || p.nameLv || "Товар";
-      const desc = p.desc_i18n?.[currentLang] || p.desc || t.noDesc;
-      const rawImgs = Array.isArray(p.imgs) && p.imgs.length ? p.imgs : (Array.isArray(p.images) && p.images.length ? p.images : (p.img || p.image ? [p.img || p.image] : []));
-      const imgs = rawImgs.map(safeUrl).filter(Boolean);
-
-      zoomProductId = Number(p.id);
-      zoomSlideIdx = 0;
-      zoomTotalSlides = imgs.length;
-
-      const mediaWrap = document.getElementById("zoomMediaWrap");
-      if (imgs.length) {
-        const slidesHtml = imgs.map((u) => `<div class="carousel-slide"><img src="${u}" alt="${title}" /></div>`).join("");
-        const dotsHtml = imgs.length > 1 ? `<div class="carousel-dots">${imgs.map((_, i) => `<span class="carousel-dot${i === 0 ? " active" : ""}"></span>`).join("")}</div>` : "";
-        const navHtml = imgs.length > 1
-          ? `<button class="carousel-nav carousel-prev" type="button" aria-label="Prev" onclick="event.stopPropagation(); moveZoomSlide(-1)">‹</button>` +
-            `<button class="carousel-nav carousel-next" type="button" aria-label="Next" onclick="event.stopPropagation(); moveZoomSlide(1)">›</button>`
-          : "";
-        mediaWrap.style.display = "block";
-        mediaWrap.innerHTML = `<div class="carousel-track">${slidesHtml}</div>${navHtml}${dotsHtml}`;
-      } else {
-        mediaWrap.style.display = "none";
-        mediaWrap.innerHTML = "";
-      }
-
-      document.getElementById("zoomCat").textContent = getCatLabel(p.cat);
-      document.getElementById("zoomTitle").textContent = title;
-      document.getElementById("zoomPrice").textContent = `€${Number(p.price || 0).toFixed(2)}`;
-      document.getElementById("zoomDesc").textContent = desc;
-      document.getElementById("zoomAddBtn").textContent = t.addBtn;
-      document.getElementById("zoomCloseBtn").textContent = t.closeBtn;
-      const zoomHintEl = document.getElementById("zoomHint");
-      if (zoomHintEl && t.zoomHint) zoomHintEl.textContent = t.zoomHint;
-
-      const backdrop = document.getElementById("productZoomBackdrop");
-      backdrop.classList.add("open");
-      backdrop.setAttribute("aria-hidden", "false");
-
-      if (window.Telegram?.WebApp?.HapticFeedback) {
-        Telegram.WebApp.HapticFeedback.impactOccurred("light");
-      }
-    };
-
-    document.getElementById("productZoomBackdrop").addEventListener("click", (e) => {
-      if (e.target.closest("#zoomMediaWrap") || e.target.closest(".carousel-nav") || e.target.closest("#zoomAddBtn")) return;
-      closeProductZoom();
-    });
-    document.getElementById("zoomCloseBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      closeProductZoom();
-    });
-    document.getElementById("zoomAddBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (zoomProductId !== null) addToCart(zoomProductId);
-    });
-
-    window.moveSlide = function(id, delta) {
-      const card = document.querySelector(`.product-card[data-id="${id}"]`);
-      if (!card) return;
-      const total = Number(card.dataset.total || 0);
-      if (total <= 1) return;
-      let idx = Number(card.dataset.slide || 0) + delta;
-      if (idx < 0) idx = total - 1;
-      if (idx >= total) idx = 0;
-      card.dataset.slide = String(idx);
-      const track = card.querySelector(".carousel-track");
-      if (track) track.style.transform = `translateX(-${idx * 100}%)`;
-      card.querySelectorAll(".carousel-dot").forEach((dot, i) => {
-        dot.classList.toggle("active", i === idx);
-      });
-    };
 
     window.addToCart = function(id) {
       const product = products.find((p) => Number(p.id) === Number(id));
@@ -1554,39 +1035,6 @@ function applyTranslations() {
       document.getElementById("checkoutBar").classList.toggle("visible", count > 0);
     }
 
-    let selectedPayment = "card";
-
-    function updatePayButtons() {
-      document.querySelectorAll(".pay-option").forEach((btn) => {
-        const isSelected = btn.dataset.pay === selectedPayment;
-        btn.classList.toggle("active", isSelected);
-        const check = btn.querySelector(".pay-check");
-        if (check) check.textContent = isSelected ? "✓" : "";
-      });
-    }
-
-    function updateOrderMessage() {
-      const t = I18N[currentLang];
-      const items = Array.from(cart.values());
-      const total = items.reduce((s, i) => s + i.qty * Number(i.price), 0);
-      const payLabel = selectedPayment === "meet" ? t.payMeet : t.payCard;
-      const lines = items.map((i) => `• ${i.title} x${i.qty} — €${(i.qty * Number(i.price)).toFixed(2)}`).join("\n");
-      const text = `${t.msgGreeting}\n\n${lines}\n${t.msgTotal(total)}\n\n${t.msgPay} ${payLabel}`;
-
-      const msgEl = document.getElementById("orderMessage");
-      if (msgEl) msgEl.value = text;
-      const dmLink = document.getElementById("tgDmLink");
-      if (dmLink) dmLink.href = `https://t.me/${OWNER_USERNAME}?text=${encodeURIComponent(text)}`;
-    }
-
-    document.querySelectorAll(".pay-option").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectedPayment = btn.dataset.pay || "card";
-        updatePayButtons();
-        updateOrderMessage();
-      });
-    });
-
     function openCheckout() {
       const t = I18N[currentLang];
       const items = Array.from(cart.values());
@@ -1606,7 +1054,12 @@ function applyTranslations() {
         `;
       }).join("");
 
-      updateOrderMessage();
+      const lines = items.map((i) => `• ${i.title} x${i.qty} — €${(i.qty * Number(i.price)).toFixed(2)}`).join("\n");
+      const text = `${t.msgGreeting}\n\n${lines}\n${t.msgTotal(total)}\n\n${t.msgPay}`;
+
+      const msgEl = document.getElementById("orderMessage");
+      msgEl.value = text;
+      document.getElementById("tgDmLink").href = `https://t.me/${OWNER_USERNAME}?text=${encodeURIComponent(text)}`;
       document.getElementById("checkoutModal").classList.add("open");
     }
 
@@ -1631,6 +1084,7 @@ function applyTranslations() {
 
     const langOverlay = document.getElementById("langOverlay");
     const langOverlayTitle = document.getElementById("langOverlayTitle");
+    const langOverlaySub = document.getElementById("langOverlaySub");
 
     const LANG_OVERLAY_TEXT = {
       ru: "Переводим специально для вас!",
@@ -1643,18 +1097,20 @@ function applyTranslations() {
         const nextLang = btn.dataset.lang;
         if (!I18N[nextLang]) return;
 
-        currentLang = nextLang;
-        localStorage.setItem(STORAGE_KEYS.lang, currentLang);
-        updateLangButtons();
-        applyTranslations();
-
         closeSettings();
         if (langOverlayTitle) {
           langOverlayTitle.textContent = LANG_OVERLAY_TEXT[nextLang] || LANG_OVERLAY_TEXT.ru;
         }
+        if (langOverlaySub) {
+          langOverlaySub.textContent = "";
+        }
         if (langOverlay) langOverlay.classList.add("active");
 
-
+        // Switch language and move checkmark/highlight cleanly
+        currentLang = nextLang;
+        localStorage.setItem(STORAGE_KEYS.lang, currentLang);
+        applyTranslations();
+        updateLangButtons();
 
         if (langSwitchTimer) clearTimeout(langSwitchTimer);
         langSwitchTimer = setTimeout(() => {
@@ -1824,27 +1280,10 @@ function applyTranslations() {
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden") {
-        clearCartSilent();
-      } else if (document.visibilityState === "visible") {
+      if (document.visibilityState === "visible") {
         syncStoreNow(false);
       }
     });
-    window.addEventListener("pagehide", () => {
-      clearCartSilent();
-    });
-    setInterval(() => {
-      if (cart.size > 0) {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEYS.cart);
-          const parsed = raw ? JSON.parse(raw) : null;
-          const savedAt = Number(parsed?.savedAt || 0);
-          if (!savedAt || Date.now() - savedAt > CART_TTL_MS) {
-            clearCartSilent();
-          }
-        } catch (_) {}
-      }
-    }, 30000);
 
     window.addEventListener("pageshow", () => {
       syncStoreNow(false);
