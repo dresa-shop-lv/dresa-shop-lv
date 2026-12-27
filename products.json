@@ -43,5 +43,28 @@
     "imgs": [
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_367653_7743825399_1.jpg"
     ]
+  },
+  {
+    "id": 3,
+    "cat": "shoes",
+    "title": "LANVIN CURB",
+    "title_i18n": {
+      "ru": "LANVIN CURB",
+      "en": "LANVIN CURB",
+      "lv": "LANVIN CURB"
+    },
+    "desc": "⭐️Lanvin Curb⭐️\n\n\nSize: 42, 43✅\n\n\nPrice: 97€💸\n\n\n‼️REPLICA‼️\n\n\nFor order/ для заказа: @ramilkalv",
+    "desc_i18n": {
+      "ru": "⭐️Lanvin Curb⭐️\n\n\nSize: 42, 43✅\n\n\nPrice: 97€💸\n\n\n‼️REPLICA‼️\n\n\nFor order/ для заказа: @ramilkalv",
+      "en": "⭐️Lanvin Curb⭐️\n\n\nSize: 42, 43✅\n\n\nPrice: €97💸\n\n\n‼️REPLICA‼️\n\n\nFor orders: @ramilkalv",
+      "lv": "⭐️Lanvin Curb⭐️\n\n\nIzmērs: 42, 43✅\n\n\nCena: 97 €💸\n\n\n‼️REPLIKA‼️\n\n\nFor order/ lai veiktu pasūtījumu: @ramilkalv"
+    },
+    "price": 97,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_373181_7576941360_1_1.jpg",
+    "imgs": [
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_373181_7576941360_1_1.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_373181_7576941360_1_2.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_373181_7576941360_1_3.jpg"
+    ]
   }
 ]
