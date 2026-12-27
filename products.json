@@ -22,5 +22,26 @@
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_218842_7743825399_1_3.jpg",
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_218842_7743825399_1_4.jpg"
     ]
+  },
+  {
+    "id": 2,
+    "cat": "shoes",
+    "title": "TEST",
+    "title_i18n": {
+      "ru": "ТЕСТ",
+      "en": "TEST",
+      "lv": "TESTS"
+    },
+    "desc": "TEST",
+    "desc_i18n": {
+      "ru": "ТЕСТ",
+      "en": "TEST",
+      "lv": "TESTS"
+    },
+    "price": 25,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_367653_7743825399_1.jpg",
+    "imgs": [
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_367653_7743825399_1.jpg"
+    ]
   }
 ]
