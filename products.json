@@ -21,5 +21,28 @@
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_373181_7576941360_1_2.jpg",
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_373181_7576941360_1_3.jpg"
     ]
+  },
+  {
+    "id": 2,
+    "cat": "shoes",
+    "title": "BLACK JORDAN 4",
+    "title_i18n": {
+      "ru": "BLACK JORDAN 4",
+      "en": "BLACK JORDAN 4",
+      "lv": "MELNIE JORDAN 4"
+    },
+    "desc": "⭐️JORDAN 4⭐️\n\n\nSize 40✅\n\n\nPrice: 55€💸\n\n\n‼️REPLICA‼️\n\n\nFor order/ для заказа: @ramilkalv",
+    "desc_i18n": {
+      "ru": "⭐️JORDAN 4⭐️\n\n\nSize 40✅\n\n\nPrice: 55€💸\n\n\n‼️REPLICA‼️\n\n\nFor order/ для заказа: @ramilkalv",
+      "en": "⭐️JORDAN 4⭐️\n\n\nSize 40✅\n\n\nPrice: €55💸\n\n\n‼️REPLICA‼️\n\n\nTo place an order: @ramilkalv",
+      "lv": "⭐️JORDAN 4⭐️\n\n\nIzmērs 40✅\n\n\nCena: 55 €💸\n\n\n‼️REPLIKA‼️\n\n\nFor order/ lai veiktu pasūtījumu: @ramilkalv"
+    },
+    "price": 55,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_375312_7576941360_1_1.jpg",
+    "imgs": [
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_375312_7576941360_1_1.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_375312_7576941360_1_2.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_375312_7576941360_1_3.jpg"
+    ]
   }
 ]
