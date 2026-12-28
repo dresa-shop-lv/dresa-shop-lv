@@ -231,13 +231,13 @@
     .tab-indicator::after {
       content: "";
       position: absolute;
-      left: 14%;
-      right: 14%;
-      bottom: -5px;
-      height: 3px;
+      left: -18%;
+      right: -18%;
+      bottom: -6px;
+      height: 7px;
       border-radius: 999px;
-      background: #ffffff;
-      box-shadow: 0 0 12px rgba(255, 255, 255, 0.95);
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.14) 55%, rgba(255, 255, 255, 0) 100%);
+      filter: blur(3px);
     }
 
     .tab-btn {
@@ -266,7 +266,7 @@
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 22px;
     }
 
     .empty-state {
@@ -373,7 +373,7 @@
       position: fixed;
       left: 50%;
       bottom: 14px;
-      transform: translateX(-50%) translateY(130%);
+      transform: translateX(-50%) translateY(calc(100% + 90px));
       width: min(512px, calc(100% - 24px));
       background: rgba(24, 21, 18, 0.95);
       backdrop-filter: blur(14px);
@@ -385,10 +385,18 @@
       justify-content: space-between;
       gap: 12px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, visibility 0.25s ease;
       z-index: 40;
     }
-    .checkout-bar.visible { transform: translateX(-50%) translateY(0); }
+    .checkout-bar.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
 
     .primary-btn {
       border: none;
@@ -941,9 +949,1093 @@
       .modal { width: min(680px, 100%); }
       .checkout-bar { width: min(880px, calc(100% - 32px)); }
     }
+  
+    
+    /* ---------- CARD CONTOUR GARLAND (detailed bulbs + diffused glow) ---------- */
+    .card-garland {
+      display: none;
+      position: absolute;
+      inset: -6px;
+      pointer-events: none;
+      z-index: 9;
+      border-radius: 20px;
+      border: 1.5px solid rgba(56, 148, 98, 0.36);
+      box-shadow: inset 0 0 14px rgba(243, 198, 105, 0.06);
+    }
+    body.xmas-theme .card-garland {
+      display: block;
+    }
+    .cg-bulb {
+      position: absolute;
+      width: 9px;
+      height: 12px;
+      border-radius: 50% 50% 44% 44%;
+      transform: translate(-50%, -50%);
+      opacity: 0.55;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .cg-bulb::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 3px;
+      border-radius: 1.5px;
+      background: linear-gradient(90deg, #64748b, #e2e8f0, #475569);
+    }
+    .cg-bulb::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 2.5px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .cg-bulb.c0 {
+      background: radial-gradient(circle at 35% 30%, #ff9aa3, #be185d 72%, #500724);
+      color: rgba(244, 63, 94, 0.45);
+      box-shadow: 0 0 7px 1px rgba(244, 63, 94, 0.22);
+    }
+    .cg-bulb.c1 {
+      background: radial-gradient(circle at 35% 30%, #fde68a, #d97706 72%, #451a03);
+      color: rgba(245, 158, 11, 0.42);
+      box-shadow: 0 0 7px 1px rgba(245, 158, 11, 0.22);
+    }
+    .cg-bulb.c2 {
+      background: radial-gradient(circle at 35% 30%, #a7f3d0, #059669 72%, #022c22);
+      color: rgba(16, 185, 129, 0.42);
+      box-shadow: 0 0 7px 1px rgba(16, 185, 129, 0.2);
+    }
+    .cg-bulb.c3 {
+      background: radial-gradient(circle at 35% 30%, #bae6fd, #0284c7 72%, #082f49);
+      color: rgba(14, 165, 233, 0.42);
+      box-shadow: 0 0 7px 1px rgba(14, 165, 233, 0.2);
+    }
+    body.xmas-theme .product-card:hover .cg-bulb,
+    body.xmas-theme .product-card.is-touch-lit .cg-bulb {
+      animation: cardBulbChase 1.6s ease-in-out infinite;
+      animation-delay: var(--d, 0s);
+    }
+    @keyframes cardBulbChase {
+      0%, 100% {
+        opacity: 0.45;
+        transform: translate(-50%, -50%) scale(0.96);
+        filter: brightness(0.9);
+        box-shadow: 0 0 7px 2px currentColor;
+      }
+      30% {
+        opacity: 0.98;
+        transform: translate(-50%, -50%) scale(1.2);
+        filter: brightness(1.2);
+        box-shadow: 0 0 14px 4px currentColor, 0 0 22px 7px currentColor;
+      }
+      65% {
+        opacity: 0.65;
+        transform: translate(-50%, -50%) scale(1.04);
+        filter: brightness(1);
+        box-shadow: 0 0 9px 2px currentColor;
+      }
+    }
+      30% {
+        opacity: 0.88;
+        transform: translate(-50%, -50%) scale(1.14);
+        filter: brightness(1.06);
+        box-shadow: 0 0 11px 3px currentColor, 0 0 18px 5px currentColor;
+      }
+      65% {
+        opacity: 0.52;
+        transform: translate(-50%, -50%) scale(1);
+        filter: brightness(0.88);
+        box-shadow: 0 0 7px 2px currentColor;
+      }
+    }
+
+    /* ---------- CHRISTMAS THEME & TELEGRAM GIFT ---------- */
+    .theme-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483640;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      display: block;
+      transform: scale(1.02);
+      will-change: opacity, transform;
+      background:
+        radial-gradient(circle at 50% 45%, #ffffff 0%, #fff7db 28%, rgba(255, 215, 110, 0.94) 56%, rgba(185, 28, 28, 0.96) 82%, rgba(20, 83, 45, 0.99) 100%);
+      box-shadow: inset 0 0 150px rgba(255, 240, 180, 0.98);
+    }
+    .theme-transition.active {
+      visibility: visible;
+      opacity: 1;
+      transform: scale(1.12);
+    }
+    @keyframes xmasRadianceCycle {
+      0% {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+      10% {
+        opacity: 1;
+        transform: scale(1.02);
+      }
+      76% {
+        opacity: 0.98;
+        transform: scale(1.05);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.14);
+      }
+    }
+
+    .snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    body.xmas-theme .snow-canvas {
+      opacity: 1;
+    }
+
+    /* Detailed Top & Bottom Christmas Garlands */
+    .xmas-garland {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 20px;
+      z-index: 35;
+      pointer-events: none;
+      justify-content: space-evenly;
+      align-items: flex-start;
+      padding: 0 12px;
+    }
+    .xmas-garland.garland-top {
+      top: 0;
+      background: linear-gradient(180deg, rgba(8, 16, 12, 0.72), rgba(8, 16, 12, 0));
+    }
+    .xmas-garland.garland-top::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        #1f5c3a 0px, #1f5c3a 14px,
+        #2d7a4e 14px, #2d7a4e 22px,
+        #153f28 22px, #153f28 28px
+      );
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    }
+    .xmas-garland.garland-bottom {
+      bottom: 0;
+      align-items: flex-end;
+      background: transparent;
+    }
+    .xmas-garland.garland-bottom::before {
+      content: "";
+      position: absolute;
+      bottom: 3px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        #1f5c3a 0px, #1f5c3a 14px,
+        #2d7a4e 14px, #2d7a4e 22px,
+        #153f28 22px, #153f28 28px
+      );
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.65);
+    }
+    body.xmas-theme .xmas-garland {
+      display: flex;
+    }
+
+    .bulb-unit {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: bulbSwing 2.8s ease-in-out infinite;
+    }
+    .garland-bottom .bulb-unit {
+      flex-direction: column-reverse;
+      transform-origin: bottom center;
+    }
+    .bulb-cap {
+      width: 8px;
+      height: 5px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #6b7280, #d1d5db, #4b5563);
+      margin-top: 4px;
+    }
+    .garland-bottom .bulb-cap {
+      margin-top: 0;
+      margin-bottom: 4px;
+    }
+    .bulb {
+      position: relative;
+      width: 8px;
+      height: 11px;
+      border-radius: 50% 50% 45% 45%;
+      margin-top: -1px;
+      animation: bulbGlow 1.6s ease-in-out infinite alternate;
+    }
+    .garland-bottom .bulb {
+      border-radius: 45% 45% 50% 50%;
+      margin-top: 0;
+      margin-bottom: -1px;
+    }
+    .bulb::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 2.5px;
+      width: 3px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .bulb-unit:nth-child(4n+1) .bulb { background: radial-gradient(circle at 35% 30%, #ff8a93, #e11d48 70%, #881337); color: #ff4d5a; animation-delay: 0s; }
+    .bulb-unit:nth-child(4n+2) .bulb { background: radial-gradient(circle at 35% 30%, #fff0a8, #f59e0b 70%, #92400e); color: #ffd166; animation-delay: 0.35s; }
+    .bulb-unit:nth-child(4n+3) .bulb { background: radial-gradient(circle at 35% 30%, #a7f3d0, #10b981 70%, #065f46); color: #4cd97b; animation-delay: 0.7s; }
+    .bulb-unit:nth-child(4n)   .bulb { background: radial-gradient(circle at 35% 30%, #bae6fd, #0ea5e9 70%, #075985); color: #64d2ff; animation-delay: 1.05s; }
+    .bulb-unit:nth-child(odd) { animation-delay: -0.7s; }
+    @keyframes bulbSwing {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+    @keyframes bulbGlow {
+      from {
+        box-shadow: 0 0 8px 2px currentColor;
+        filter: brightness(0.95);
+        opacity: 0.85;
+      }
+      to {
+        box-shadow: 0 0 16px 5px currentColor, 0 0 24px 7px currentColor;
+        filter: brightness(1.22);
+        opacity: 1;
+      }
+    }
+      
+
+    body.xmas-theme {
+      --bg: #0b1210;
+      --panel: #14201b;
+      --panel-2: #1c2c25;
+      --ink: #fbf7f0;
+      --muted: #c7d1ca;
+      --accent: #f3c669;
+      --accent-soft: rgba(243, 198, 105, 0.18);
+      --border: rgba(243, 198, 105, 0.32);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(214, 48, 66, 0.28), transparent 52%),
+        radial-gradient(circle at 15% 20%, rgba(46, 139, 87, 0.24), transparent 48%),
+        linear-gradient(180deg, #0d1714 0%, #080d0b 100%);
+      padding-top: 38px;
+      padding-bottom: 108px;
+    }
+    body.xmas-theme .hero {
+      position: relative;
+      background: linear-gradient(160deg, rgba(38, 17, 23, 0.96), rgba(15, 31, 24, 0.97));
+      border-color: rgba(243, 198, 105, 0.44);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58), 0 0 32px rgba(214, 48, 66, 0.16), inset 0 1px 0 rgba(255, 235, 185, 0.22);
+    }
+    body.xmas-theme .hero::before {
+      content: "✦ ❄ ✦";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #b91c1c, #dc2626, #b91c1c);
+      color: #fde68a;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 2px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 198, 105, 0.65);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+    body.xmas-theme .tabs-bar {
+      background: linear-gradient(180deg, rgba(28, 17, 20, 0.96), rgba(14, 26, 21, 0.96));
+      border-color: rgba(243, 198, 105, 0.42);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 18px rgba(214, 48, 66, 0.16);
+    }
+    body.xmas-theme .tab-indicator {
+      background: linear-gradient(135deg, #fff0b8, #f3c669 55%, #d99b26);
+      box-shadow: 0 0 20px rgba(243, 198, 105, 0.65), 0 6px 18px rgba(214, 48, 66, 0.35);
+    }
+    body.xmas-theme .tab-indicator::after {
+      left: -26%;
+      right: -26%;
+      bottom: -7px;
+      height: 9px;
+      background: radial-gradient(ellipse at center, rgba(243, 198, 105, 0.42) 0%, rgba(243, 198, 105, 0.1) 58%, rgba(243, 198, 105, 0) 100%);
+      filter: blur(4px);
+    }
+    body.xmas-theme .link-card {
+      background: linear-gradient(160deg, rgba(32, 18, 22, 0.92), rgba(18, 32, 26, 0.92));
+      border-color: rgba(243, 198, 105, 0.32);
+    }
+    body.xmas-theme .link-card:hover {
+      border-color: #f3c669;
+      box-shadow: 0 8px 20px rgba(214, 48, 66, 0.22);
+    }
+    body.xmas-theme .add-btn,
+    body.xmas-theme .primary-btn {
+      background: linear-gradient(135deg, #ffdf8e, #f3c669 60%, #d49424);
+      color: #1b1209;
+      border-color: rgba(255, 236, 179, 0.7);
+      box-shadow: 0 4px 14px rgba(243, 198, 105, 0.28);
+    }
+    body.xmas-theme .settings-fab {
+      background: linear-gradient(145deg, #8b1524, #4e0b14);
+      border-color: rgba(243, 198, 105, 0.75);
+      color: #ffe8a3;
+      box-shadow: 0 6px 18px rgba(139, 21, 36, 0.45);
+    }
+    body.xmas-theme .modal,
+    body.xmas-theme .product-zoom-card {
+      background: linear-gradient(165deg, #241318 0%, #12211b 100%);
+      border-color: rgba(243, 198, 105, 0.48);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 32px rgba(214, 48, 66, 0.22);
+    }
+    body.xmas-theme .lang-option.active {
+      background: linear-gradient(135deg, #ffe59e, #f3c669);
+      color: #1a120a;
+      border-color: #fff0bd;
+    }
+    body.xmas-theme .checkout-bar {
+      bottom: 42px;
+      background: linear-gradient(135deg, rgba(44, 16, 22, 0.97), rgba(16, 32, 25, 0.97));
+      border-color: rgba(243, 198, 105, 0.65);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.68), 0 0 24px rgba(214, 48, 66, 0.25);
+    }
+    .xmas-ribbon-badge { display: none !important; }
+
+    /* Strict even 3-column grid on desktop & aligned cards */
+    @media (min-width: 768px) {
+      .app { max-width: 960px; }
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: stretch; }
+      .modal { width: min(680px, 100%); }
+      .checkout-bar { width: min(920px, calc(100% - 32px)); }
+    }
+    .product-card { height: 100%; }
+    .card-face { height: 100%; }
+    .product-title {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.6em;
+    }
+
+    .avatar-wrap { position: relative; overflow: visible; }
+    .avatar-wrap img, .avatar-wrap .avatar-fallback { border-radius: 50%; }
+    .santa-hat {
+      display: none;
+      position: absolute;
+      top: -16px;
+      right: -12px;
+      width: 42px;
+      height: 34px;
+      transform: rotate(22deg);
+      pointer-events: none;
+      z-index: 6;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+    }
+    body.xmas-theme .santa-hat { display: block; }
+
+
+
+    /* Telegram-style Gift Drop Overlay */
+    .gift-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 42%, rgba(214, 48, 66, 0.25), rgba(7, 11, 10, 0.92) 72%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+    .gift-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .gift-glow {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 198, 105, 0.45), rgba(214, 48, 66, 0.15) 55%, transparent 72%);
+      filter: blur(22px);
+      animation: giftPulse 2.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes giftPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.75; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    .gift-box-btn {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      animation: giftDropIn 0.82s cubic-bezier(0.22, 1.35, 0.36, 1) forwards, giftBodySway 3.2s ease-in-out 0.82s infinite;
+    }
+    @keyframes giftDropIn {
+      0% { transform: translateY(-140px) scale(0.65) rotate(-8deg); opacity: 0; }
+      70% { transform: translateY(10px) scale(1.04) rotate(3deg); opacity: 1; }
+      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes giftBodySway {
+      0%, 100% { transform: translateY(0) rotate(-1.6deg) scale(1, 1); }
+      25% { transform: translateY(-4px) rotate(1.4deg) scale(0.985, 1.02); }
+      50% { transform: translateY(2px) rotate(-1.2deg) scale(1.025, 0.975); }
+      75% { transform: translateY(-3px) rotate(1.8deg) scale(0.99, 1.015); }
+    }
+    .gift-box-btn.tap-1 {
+      animation: giftTapShake1 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both, giftBodySway 3.2s ease-in-out 0.36s infinite;
+    }
+    .gift-box-btn.tap-2 {
+      animation: giftTapShake2 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both, giftBodySway 3.2s ease-in-out 0.42s infinite;
+    }
+    @keyframes giftTapShake1 {
+      0% { transform: scale(1, 1) rotate(0deg); }
+      25% { transform: scale(1.06, 0.93) rotate(-6deg); }
+      55% { transform: scale(0.95, 1.05) rotate(5deg); }
+      80% { transform: scale(1.02, 0.98) rotate(-2deg); }
+      100% { transform: scale(1, 1) rotate(0deg); }
+    }
+    @keyframes giftTapShake2 {
+      0% { transform: scale(1, 1) rotate(0deg); }
+      20% { transform: scale(1.1, 0.9) rotate(-9deg); }
+      45% { transform: scale(0.92, 1.08) rotate(9deg); }
+      70% { transform: scale(1.06, 0.95) rotate(-5deg); }
+      100% { transform: scale(1, 1) rotate(0deg); }
+    }
+    .gift-box-btn.tap-1 .gift-lid {
+      transform: translateY(-6px) rotate(-4deg);
+      transition: transform 0.22s ease;
+    }
+    .gift-box-btn.tap-2 .gift-lid {
+      transform: translateY(-16px) rotate(11deg);
+      transition: transform 0.22s ease;
+    }
+    .gift-box-btn.opening .gift-lid {
+      transform: translateY(-76px) rotate(-32deg) scale(1.15);
+      opacity: 0;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+    }
+    .gift-box-btn.opening .gift-base {
+      transform: scale(1.16, 0.78);
+      opacity: 0;
+      transition: transform 0.38s ease, opacity 0.36s ease;
+    }
+    .gift-base {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: boxBreath 3.2s ease-in-out infinite;
+    }
+    @keyframes boxBreath {
+      0%, 100% { transform: scaleX(1) scaleY(1); }
+      50% { transform: scaleX(1.025) scaleY(0.975); }
+    }
+    .gift-lid {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      animation: lidSync 3.2s ease-in-out infinite;
+    }
+    @keyframes lidSync {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(2px) rotate(-0.8deg); }
+    }
+    .gift-shadow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: shadowMove 3.2s ease-in-out infinite;
+    }
+    @keyframes shadowMove {
+      0%, 100% { transform: scaleX(1) scaleY(1) translateX(0); opacity: 0.9; }
+      50% { transform: scaleX(1.05) scaleY(1.08) translateX(1px); opacity: 0.98; }
+    }
+    /* Bow stays attached to lid & stretches/tightens like tying & untying */
+    .gift-bow {
+      transform-box: fill-box;
+      transform-origin: 50% 88%;
+      animation: bowTiePull 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+    @keyframes bowTiePull {
+      0%   { transform: scaleX(1) scaleY(1) rotate(0deg); }
+      22%  { transform: scaleX(1.16) scaleY(0.84) rotate(-3deg); }
+      45%  { transform: scaleX(0.88) scaleY(1.13) rotate(3.5deg); }
+      70%  { transform: scaleX(1.12) scaleY(0.88) rotate(-2deg); }
+      100% { transform: scaleX(1) scaleY(1) rotate(0deg); }
+    }
+    .gift-box-btn.tap-1 .gift-bow { animation: bowTighten 0.36s ease-out, bowTiePull 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .gift-box-btn.tap-2 .gift-bow { animation: bowTighten 0.42s ease-out, bowTiePull 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    @keyframes bowTighten {
+      0%   { transform: scale(1, 1); }
+      40%  { transform: scale(1.25, 0.76); }
+      100% { transform: scale(1, 1); }
+    }
+    .gift-sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      will-change: transform;
+    }
+    .sp-1 { animation: sparkleOrbit1 3.2s ease-in-out infinite; }
+    .sp-2 { animation: sparkleOrbit2 3.8s ease-in-out infinite; }
+    .sp-3 { animation: sparkleOrbit3 3.5s ease-in-out infinite; }
+    .sp-4 { animation: sparkleOrbit4 4.1s ease-in-out infinite; }
+    .sp-5 { animation: sparkleOrbit5 2.9s ease-in-out infinite; }
+    @keyframes sparkleOrbit1 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(0.95); opacity: 0.9; }
+      50% { transform: translate(-7px, -11px) rotate(45deg) scale(1.2); opacity: 1; }
+    }
+    @keyframes sparkleOrbit2 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0.92; }
+      50% { transform: translate(8px, -12px) rotate(-45deg) scale(1.22); opacity: 1; }
+    }
+    @keyframes sparkleOrbit3 {
+      0%, 100% { transform: translate(0, 0) scale(0.9); opacity: 0.85; }
+      50% { transform: translate(-6px, -9px) scale(1.28); opacity: 1; }
+    }
+    @keyframes sparkleOrbit4 {
+      0%, 100% { transform: translate(0, 0) scale(0.95); opacity: 0.88; }
+      50% { transform: translate(7px, -10px) scale(1.24); opacity: 1; }
+    }
+    @keyframes sparkleOrbit5 {
+      0%, 100% { transform: translate(0, 0) scale(0.88); opacity: 0.85; }
+      50% { transform: translate(-8px, -10px) scale(1.32); opacity: 1; }
+    }
+    .gift-title {
+      position: relative;
+      z-index: 2;
+      font-size: 21px;
+      font-weight: 800;
+      text-align: center;
+      color: #fff6e0;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+    .gift-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 13.5px;
+      color: #e7dcc4;
+      text-align: center;
+      max-width: 300px;
+    }
+    .gift-actions {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .theme-toggle-card {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .theme-switch {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #2a2623;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.28s ease;
+    }
+    .theme-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.xmas-theme .theme-switch {
+      background: #c92a3d;
+      border-color: #f3c669;
+    }
+    body.xmas-theme .theme-switch::after {
+      transform: translateX(24px);
+      background: #fff4d6;
+    }
+
   </style>
+
+
+
+<style id="xmas-gift-burst-style">
+#xmas-gift-burst {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 95% 85% at 50% 54%,
+      rgba(255, 255, 255, 0.99) 0%,
+      rgba(255, 250, 240, 0.94) 24%,
+      rgba(176, 24, 48, 0.90) 58%,
+      rgba(12, 92, 58, 0.92) 84%,
+      rgba(130, 16, 38, 0.96) 100%);
+  transform-origin: 50% 56%;
+  transform: translateY(18%) scale(0.18, 0.12);
+  filter: blur(28px) saturate(1.15);
+  will-change: transform, opacity, filter;
+}
+
+#xmas-gift-burst::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background:
+    radial-gradient(circle at 50% 56%,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(255, 248, 235, 0.35) 32%,
+      transparent 62%),
+    conic-gradient(from 180deg at 50% 56%,
+      rgba(168, 22, 46, 0.72) 0deg,
+      rgba(16, 108, 66, 0.72) 120deg,
+      rgba(168, 22, 46, 0.72) 240deg,
+      rgba(168, 22, 46, 0.72) 360deg);
+  filter: blur(56px);
+  opacity: 0.9;
+  animation: giftBeamShift 2.9s ease-in-out infinite;
+}
+
+#xmas-gift-burst.play {
+  visibility: visible;
+  animation: xmasGiftBeamErupt 2.95s cubic-bezier(0.18, 0.88, 0.25, 1) forwards;
+}
+
+@keyframes giftBeamShift {
+  0%   { transform: rotate(0deg) scale(1.05); filter: blur(54px) hue-rotate(0deg); }
+  50%  { transform: rotate(18deg) scale(1.18); filter: blur(64px) hue-rotate(18deg); }
+  100% { transform: rotate(32deg) scale(1.1);  filter: blur(56px) hue-rotate(0deg); }
+}
+
+@keyframes xmasGiftBeamErupt {
+  0% {
+    opacity: 0;
+    transform: translateY(22%) scale(0.16, 0.1);
+    filter: blur(34px) brightness(1.25);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(4%) scale(0.95, 1.15);
+    filter: blur(22px) brightness(1.12);
+  }
+  45% {
+    opacity: 0.98;
+    transform: translateY(0%) scale(1.28, 1.32);
+    filter: blur(26px) brightness(1.02);
+  }
+  74% {
+    opacity: 0.92;
+    transform: translateY(-2%) scale(1.38, 1.38);
+    filter: blur(34px) brightness(0.98);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4%) scale(1.48, 1.48);
+    filter: blur(48px) brightness(0.95);
+  }
+}
+</style>
+
+
+<script id="xmas-v38-guard">
+(function() {
+  window.addEventListener("error", function(ev) {
+    // Prevent a single non-critical error from leaving page blank
+    var grid = document.getElementById("catalogGrid");
+    if (grid && !grid.children.length) {
+      grid.innerHTML = '<div class="empty-state">Каталог загружается...</div>';
+    }
+  });
+})();
+</script>
+
+
+<style id="xmas-garland-sync-style">
+body.xmas-theme .xmas-garland,
+body.xmas-theme #xmasGarland,
+body.xmas-theme #xmasGarlandBottom {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+body.xmas-theme .xmas-garland .bulb {
+  animation-name: bulbSyncBlink !important;
+  animation-timing-function: ease-in-out !important;
+  animation-iteration-count: infinite !important;
+  animation-direction: alternate !important;
+}
+@keyframes bulbSyncBlink {
+  0% {
+    opacity: 0.28;
+    filter: brightness(0.65);
+    box-shadow: 0 0 3px 0px currentColor;
+  }
+  45% {
+    opacity: 0.72;
+    filter: brightness(0.95);
+    box-shadow: 0 0 7px 2px currentColor;
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1.32);
+    box-shadow: 0 0 16px 5px currentColor, 0 0 26px 8px currentColor;
+  }
+}
+</style>
+
+
+<style id="xmas-solid-transition">
+#themeTransition,
+#xmas-gift-burst {
+  background-color: #0d1512 !important;
+}
+#xmas-gift-burst::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(ellipse 95% 85% at 50% 54%,
+      #ffffff 0%,
+      #fff7e2 28%,
+      #9e162e 62%,
+      #0b4d33 86%,
+      #7c1124 100%);
+  opacity: 0.96;
+  pointer-events: none;
+}
+@keyframes xmasGiftBeamErupt {
+  0% {
+    opacity: 0;
+    transform: translateY(18%) scale(0.22, 0.16);
+    filter: blur(26px) brightness(1.2);
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(2%) scale(1.04, 1.18);
+    filter: blur(18px) brightness(1.08);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(0%) scale(1.26, 1.3);
+    filter: blur(22px) brightness(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-2%) scale(1.42, 1.42);
+    filter: blur(36px) brightness(0.96);
+  }
+}
+</style>
+
+
+
+
+
+
+
+
+<style id="xmas-card-ornaments-style">
+.card-garland {
+  display: none;
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  z-index: 9;
+  border-radius: 20px;
+  border: 1.5px solid rgba(243, 198, 105, 0.58);
+  box-shadow:
+    0 0 12px rgba(243, 198, 105, 0.22),
+    inset 0 0 10px rgba(243, 198, 105, 0.12);
+}
+body.xmas-theme .card-garland {
+  display: block;
+}
+.card-garland .cg-bulb {
+  display: none !important;
+}
+.card-garland .cg-orn {
+  position: absolute;
+  width: 30px;
+  height: 36px;
+  transform-origin: 50% 0px;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  opacity: 0.98;
+  filter: drop-shadow(0 0 8px rgba(243, 198, 105, 0.45)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.65));
+}
+/* Brass/gold keychain clasp ring at top pivot (no green dots) */
+.card-garland .cg-orn::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3c4, #d4af37 70%, #8a5a0e);
+  border: 1.2px solid #fef3c7;
+  box-shadow: 0 0 6px rgba(243, 198, 105, 0.7);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.card-garland .cg-orn svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+body.xmas-theme .product-card:hover .cg-orn,
+body.xmas-theme .product-card.is-touch-lit .cg-orn {
+  animation: cgOrnPivotSwing 1.45s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+  filter: drop-shadow(0 0 11px rgba(243, 198, 105, 0.72)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+}
+@keyframes cgOrnPivotSwing {
+  0%, 100% { transform: translate(-50%, 0) rotate(0deg); }
+  25%      { transform: translate(-50%, 0) rotate(-9deg); }
+  50%      { transform: translate(-50%, 0) rotate(9deg); }
+  75%      { transform: translate(-50%, 0) rotate(-4deg); }
+}
+</style>
+
 </head>
 <body>
+
+  <canvas class="snow-canvas" id="snowCanvas"></canvas>
+  <div class="xmas-garland garland-top" id="xmasGarland" aria-hidden="true"></div>
+  <div class="xmas-garland garland-bottom" id="xmasGarlandBottom" aria-hidden="true"></div>
+  <div class="theme-transition" id="themeTransition" aria-hidden="true"></div>
+
+  <div class="gift-overlay" id="giftOverlay" role="dialog" aria-modal="true">
+    <div class="gift-glow"></div>
+    <button class="gift-box-btn" id="giftBoxBtn" type="button" aria-label="Open gift">
+      <svg viewBox="0 0 200 200" width="180" height="180" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;">
+        <defs>
+          <!-- Soft floor shadow -->
+          <radialGradient id="tgShadow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#000000" stop-opacity="0.55"/>
+            <stop offset="65%" stop-color="#000000" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+          </radialGradient>
+
+          <!-- Box body red velvet 3D gradients -->
+          <linearGradient id="boxLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff4b5c"/>
+            <stop offset="55%" stop-color="#d62839"/>
+            <stop offset="100%" stop-color="#8e1320"/>
+          </linearGradient>
+          <linearGradient id="boxRight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c91f30"/>
+            <stop offset="55%" stop-color="#9e1422"/>
+            <stop offset="100%" stop-color="#660b14"/>
+          </linearGradient>
+
+          <!-- Lid gradients -->
+          <linearGradient id="lidTop" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#ff6b78"/>
+            <stop offset="50%" stop-color="#e63244"/>
+            <stop offset="100%" stop-color="#b81d2c"/>
+          </linearGradient>
+          <linearGradient id="lidLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f03a4b"/>
+            <stop offset="100%" stop-color="#9b1523"/>
+          </linearGradient>
+          <linearGradient id="lidRight" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#b81d2c"/>
+            <stop offset="100%" stop-color="#6e0c16"/>
+          </linearGradient>
+
+          <!-- Satin Gold Ribbon Gradients -->
+          <linearGradient id="goldRibbon1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff4c4"/>
+            <stop offset="30%" stop-color="#ffd56b"/>
+            <stop offset="65%" stop-color="#e5a93c"/>
+            <stop offset="100%" stop-color="#b87b19"/>
+          </linearGradient>
+          <linearGradient id="goldRibbon2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffe799"/>
+            <stop offset="45%" stop-color="#f0b949"/>
+            <stop offset="100%" stop-color="#a86d12"/>
+          </linearGradient>
+          <linearGradient id="bowLoopL" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff6cc"/>
+            <stop offset="40%" stop-color="#ffd363"/>
+            <stop offset="100%" stop-color="#c4831a"/>
+          </linearGradient>
+          <linearGradient id="bowLoopR" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffecb0"/>
+            <stop offset="45%" stop-color="#ebb13f"/>
+            <stop offset="100%" stop-color="#9e6410"/>
+          </linearGradient>
+          <linearGradient id="bowInner" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#8c520a"/>
+            <stop offset="100%" stop-color="#5c3303"/>
+          </linearGradient>
+
+          <!-- Inner glow when lid lifts -->
+          <radialGradient id="innerGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff7d1" stop-opacity="0.95"/>
+            <stop offset="60%" stop-color="#ffd166" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+          </radialGradient>
+
+          <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="3.5" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Ground shadow -->
+        <ellipse class="gift-shadow" cx="100" cy="176" rx="64" ry="13" fill="url(#tgShadow)"/>
+
+        <!-- Subtle floating sparkles behind -->
+        <g class="gift-sparkles" filter="url(#softGlow)">
+          <path class="gift-sparkle sp-1" d="M36 62 L39 70 L47 73 L39 76 L36 84 L33 76 L25 73 L33 70 Z" fill="#fff3c4" opacity="0.95"/>
+          <path class="gift-sparkle sp-2" d="M164 48 L166.5 54 L173 56.5 L166.5 59 L164 65 L161.5 59 L155 56.5 L161.5 54 Z" fill="#ffe18c" opacity="0.95"/>
+          <circle class="gift-sparkle sp-3" cx="48" cy="128" r="2.8" fill="#fff6d6" opacity="0.9"/>
+          <circle class="gift-sparkle sp-4" cx="156" cy="118" r="3.2" fill="#ffd873" opacity="0.92"/>
+          <circle class="gift-sparkle sp-5" cx="148" cy="34" r="2.3" fill="#ffffff" opacity="0.95"/>
+        </g>
+
+        <!-- BOX BASE (isometric 3D) -->
+        <g class="gift-base">
+          <!-- Left face -->
+          <path d="M36 88 L100 120 L100 174 L40 144 C37.5 142.8 36 140.2 36 137.4 Z" fill="url(#boxLeft)"/>
+          <!-- Right face -->
+          <path d="M164 88 L100 120 L100 174 L160 144 C162.5 142.8 164 140.2 164 137.4 Z" fill="url(#boxRight)"/>
+          <!-- Inner top rim shadow -->
+          <path d="M36 88 L100 120 L164 88 L100 58 Z" fill="url(#innerGlow)" opacity="0.7"/>
+          <!-- Dark shadow under lid overhang -->
+          <path d="M36 88 L100 120 L100 128 L36 96 Z" fill="#000000" opacity="0.22"/>
+          <path d="M164 88 L100 120 L100 128 L164 96 Z" fill="#000000" opacity="0.28"/>
+
+          <!-- Left gold vertical ribbon -->
+          <path d="M61 100.5 L75 107.5 L75 161.5 L61 154.5 Z" fill="url(#goldRibbon1)"/>
+          <path d="M61 100.5 L63.5 101.75 L63.5 155.75 L61 154.5 Z" fill="#fff6d1" opacity="0.55"/>
+          <!-- Right gold vertical ribbon -->
+          <path d="M125 107.5 L139 100.5 L139 154.5 L125 161.5 Z" fill="url(#goldRibbon2)"/>
+          <path d="M136.5 101.75 L139 100.5 L139 154.5 L136.5 155.75 Z" fill="#7a4c08" opacity="0.45"/>
+
+          <!-- Soft glossy sheen on left face -->
+          <path d="M40 94 L56 102 L56 146 L40 138 Z" fill="#ffffff" opacity="0.08"/>
+        </g>
+
+        <!-- LID + SATIN BOW (lifts up on click) -->
+        <g class="gift-lid">
+          <!-- Lid Top face -->
+          <path d="M100 44 L172 78 L100 112 L28 78 Z" fill="url(#lidTop)"/>
+          <!-- Lid Left side -->
+          <path d="M28 78 L100 112 L100 126 L31 93.4 C29.1 92.5 28 90.6 28 88.6 Z" fill="url(#lidLeft)"/>
+          <!-- Lid Right side -->
+          <path d="M172 78 L100 112 L100 126 L169 93.4 C170.9 92.5 172 90.6 172 88.6 Z" fill="url(#lidRight)"/>
+
+          <!-- Subtle edge highlight on lid -->
+          <path d="M29 78.2 L100 111.6 L171 78.2" stroke="#ffb3ba" stroke-width="1.2" stroke-opacity="0.7" fill="none"/>
+
+          <!-- Ribbon cross across Lid Top -->
+          <path d="M56 64.5 L72 57 L144 91 L128 98.5 Z" fill="url(#goldRibbon1)"/>
+          <path d="M144 64.5 L128 57 L56 91 L72 98.5 Z" fill="url(#goldRibbon1)"/>
+
+          <!-- Ribbon down Lid Left side -->
+          <path d="M56 91 L72 98.5 L72 112.5 L56 105 Z" fill="url(#goldRibbon1)"/>
+          <!-- Ribbon down Lid Right side -->
+          <path d="M128 98.5 L144 91 L144 105 L128 112.5 Z" fill="url(#goldRibbon2)"/>
+
+          <g class="gift-bow">
+          <!-- Satin 3D Bow Back Inner Shadows -->
+          <path d="M98 66 C74 44 50 40 50 56 C50 68 78 70 98 66 Z" fill="url(#bowInner)"/>
+          <path d="M102 66 C126 44 150 40 150 56 C150 68 122 70 102 66 Z" fill="url(#bowInner)"/>
+
+          <!-- Satin Ribbon Tails -->
+          <path d="M92 71 C82 82 74 90 66 96 L74 98 C82 90 90 82 98 73 Z" fill="url(#goldRibbon2)"/>
+          <path d="M108 71 C118 82 126 90 134 96 L126 98 C118 90 110 82 102 73 Z" fill="url(#goldRibbon1)"/>
+
+          <!-- Left Big Bow Loop -->
+          <path d="M99 67 C76 34 42 26 42 49 C42 66 76 74 99 67 Z" fill="url(#bowLoopL)" stroke="#fff3c4" stroke-width="1"/>
+          <path d="M92 64 C74 46 53 42 53 52 C53 60 73 64 92 64 Z" fill="#a86d12" opacity="0.45"/>
+          <path d="M52 44 C64 36 80 42 93 59" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+
+          <!-- Right Big Bow Loop -->
+          <path d="M101 67 C124 34 158 26 158 49 C158 66 124 74 101 67 Z" fill="url(#bowLoopR)" stroke="#ffe9a6" stroke-width="1"/>
+          <path d="M108 64 C126 46 147 42 147 52 C147 60 127 64 108 64 Z" fill="#804f09" opacity="0.45"/>
+          <path d="M148 44 C136 36 120 42 107 59" stroke="#fff8d6" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+
+          <!-- Center Bow Knot -->
+          <path d="M90 61 C90 54 110 54 110 61 L109 71 C109 76 91 76 91 71 Z" fill="url(#goldRibbon1)" stroke="#fff4c4" stroke-width="1"/>
+          <path d="M94 58 C97 56 103 56 106 58" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+          </g>
+        </g>
+      </svg>
+    </button>
+    <div class="gift-title" id="giftTitle">С наступающим Новым годом от Dresa Shop LV!</div>
+    <div class="gift-sub" id="giftSub">Нажми на экран 3 раза, чтобы развязать и открыть подарок.</div>
+    <div id="giftTapDots" style="display:flex;gap:10px;z-index:2;" aria-hidden="true">
+      <span class="tap-dot" style="width:12px;height:12px;border-radius:50%;background:rgba(255,246,224,0.25);border:1px solid #f3c669;transition:all 0.25s ease;"></span>
+      <span class="tap-dot" style="width:12px;height:12px;border-radius:50%;background:rgba(255,246,224,0.25);border:1px solid #f3c669;transition:all 0.25s ease;"></span>
+      <span class="tap-dot" style="width:12px;height:12px;border-radius:50%;background:rgba(255,246,224,0.25);border:1px solid #f3c669;transition:all 0.25s ease;"></span>
+    </div>
+    <div class="gift-actions">
+      <button class="ghost-btn" id="giftSkipBtn" type="button">Классический дизайн</button>
+    </div>
+  </div>
+
 
   <div class="lang-overlay" id="langOverlay" aria-live="polite" role="status">
     <div class="lang-card">
@@ -964,7 +2056,13 @@
     <header class="hero">
       <div class="hero-top">
         <div class="avatar-wrap">
-          <img id="avatarImg" src="avatar.jpg?v=29" alt="Dresa Shop LV"
+          <span class="santa-hat"><svg viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10 38C14 16 32 7 50 18L55 38H10Z" fill="#d92b3a"/>
+  <path d="M26 14C34 11 43 14 50 18L53 38H39L26 14Z" fill="#b51d2a" opacity="0.55"/>
+  <rect x="6" y="34" width="52" height="11" rx="5.5" fill="#fffaf0"/>
+  <circle cx="53" cy="17" r="6.5" fill="#fffaf0"/>
+</svg></span>
+          <img id="avatarImg" src="avatar.jpg" alt="Dresa Shop LV"
                onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='block';" />
           <span class="avatar-fallback" id="avatarFallback" style="display:none;">LV</span>
         </div>
@@ -1032,7 +2130,16 @@
         <button class="lang-option" data-lang="en" type="button"><span>English</span><span class="lang-check"></span></button>
         <button class="lang-option" data-lang="lv" type="button"><span>Latviešu</span><span class="lang-check"></span></button>
       </div>
+      <div class="theme-toggle-card">
+        <div>
+          <strong id="themeLabel" style="font-size:13.5px;display:block;">Новогодняя тема</strong>
+          <span id="themeDesc" style="font-size:11.5px;color:var(--muted);">Отключить новогоднюю тематику!</span>
+        </div>
+        <button class="theme-switch" id="themeSwitchBtn" type="button" aria-label="Toggle Christmas theme"></button>
+      </div>
+      
       <div class="modal-actions">
+        <button class="ghost-btn" id="replayGiftBtn" type="button" style="width:100%;text-align:center;">Открыть подарок ещё раз</button>
         <button class="ghost-btn" id="resetCatalogBtn" type="button" style="width:100%;text-align:center;" data-i18n="resetCatalog">Обновить каталог</button>
       </div>
     </div>
@@ -1369,6 +2476,246 @@ function applyTranslations() {
       });
     }
 
+    
+    let __cardOrnCounter = 0;
+function buildCardGarland() {
+      const cardSeed = ++__cardOrnCounter;
+      const xs = [18, 50, 82];
+      const uid = (tag) => 'orn_' + cardSeed + '_' + tag + '_' + Math.floor(Math.random() * 1000000);
+
+      const makeBauble = () => {
+        const id = uid('ball');
+        const hi = uid('hi');
+        const palettes = [
+          ['#fff9d6', '#f2cf66', '#b88219', '#4a2d05'], // полированное золото
+          ['#ffd6d9', '#e11d48', '#881337', '#3b0712']  // глянцевый рубин
+        ];
+        const [c0, c1, c2, c3] = palettes[Math.floor(Math.random() * palettes.length)];
+        return `<svg viewBox="0 0 32 40">
+          <defs>
+            <radialGradient id="${id}" cx="32%" cy="26%" r="74%">
+              <stop offset="0%" stop-color="${c0}"/>
+              <stop offset="28%" stop-color="${c1}"/>
+              <stop offset="72%" stop-color="${c2}"/>
+              <stop offset="100%" stop-color="${c3}"/>
+            </radialGradient>
+            <linearGradient id="${hi}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="16" y1="0" x2="16" y2="9.5" stroke="#f5dfa6" stroke-width="1.4"/>
+          <rect x="13" y="8.5" width="6" height="4" rx="1.2" fill="#e5c158" stroke="#713f12" stroke-width="0.7"/>
+          <line x1="14.5" y1="9" x2="14.5" y2="12" stroke="#fef9c3" stroke-width="0.7" opacity="0.7"/>
+          <circle cx="16" cy="24.5" r="11.5" fill="url(#${id})" stroke="#f3c669" stroke-width="1"/>
+          <path d="M5.5 22 Q16 27.5 26.5 22" fill="none" stroke="#fde68a" stroke-width="0.9" opacity="0.55"/>
+          <ellipse cx="11.4" cy="18.8" rx="3.4" ry="2.2" transform="rotate(-28 11.4 18.8)" fill="url(#${hi})"/>
+          <circle cx="21.5" cy="30.5" r="1.4" fill="#fffbeb" opacity="0.35"/>
+        </svg>`;
+      };
+
+      const toyPool = [
+        // 0: Ultra-detailed felt & stitched rocking horse on twine
+        () => {
+          const id = uid('horse');
+          return `<svg viewBox="0 0 36 40">
+            <defs>
+              <linearGradient id="${id}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a85a2a"/>
+                <stop offset="55%" stop-color="#7c3f1d"/>
+                <stop offset="100%" stop-color="#451a03"/>
+              </linearGradient>
+            </defs>
+            <line x1="18" y1="0" x2="18" y2="8" stroke="#f5dfa6" stroke-width="1.35" stroke-dasharray="2 1"/>
+            <circle cx="18" cy="8.5" r="2" fill="none" stroke="#f3c669" stroke-width="1.2"/>
+            <!-- Rocking runners with stitch marks -->
+            <path d="M4.5 34.5 Q18 40.5 31.5 34.5" fill="none" stroke="#f8fafc" stroke-width="3.6" stroke-linecap="round"/>
+            <path d="M4.5 34.5 Q18 40.5 31.5 34.5" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2.2 2.2" stroke-linecap="round"/>
+            <path d="M10.5 29 L8.5 35.5 M25 29 L27 35.5" stroke="#fef3c7" stroke-width="2"/>
+            <!-- Body -->
+            <path d="M10.5 21.5 L7.5 14.5 L10.8 11.8 L14.5 16.2 L24.5 17.2 L27.5 22.5 L25 30 L21.5 30 L20.5 25 L14.8 25 L13.5 30 L10.2 30 Z" fill="url(#${id})" stroke="#290f03" stroke-width="0.9"/>
+            <!-- Mane & tail -->
+            <path d="M11 11.5 L14.5 15.8 M12.4 10.5 L15.9 14.8 M13.9 9.8 L17.2 14.2" stroke="#fef9c3" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M27.5 22.5 L32.5 26.5 M27.2 24 L31.2 28.5" stroke="#f5f5f4" stroke-width="2" stroke-linecap="round"/>
+            <!-- Saddle cloth & bridle -->
+            <rect x="14.5" y="17.8" width="8.5" height="6.5" rx="1.2" fill="#fafaf9" stroke="#d6d3d1" stroke-width="0.6"/>
+            <line x1="15" y1="18.2" x2="22.5" y2="23.8" stroke="#d4af37" stroke-width="0.8"/>
+            <path d="M8.4 16.2 L15.2 18.8" stroke="#fef3c7" stroke-width="0.9"/>
+            <circle cx="9.8" cy="14.3" r="1.1" fill="#1c1917"/>
+            <circle cx="9.5" cy="14" r="0.35" fill="#ffffff"/>
+          </svg>`;
+        },
+        // 1: Ultra-detailed snowman with knit cap, fair-isle band, scarf & mittens
+        () => {
+          const g = uid('sn');
+          return `<svg viewBox="0 0 34 40">
+            <defs>
+              <radialGradient id="${g}" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="70%" stop-color="#f1f5f9"/>
+                <stop offset="100%" stop-color="#cbd5e1"/>
+              </radialGradient>
+            </defs>
+            <line x1="17" y1="0" x2="17" y2="5.5" stroke="#f5dfa6" stroke-width="1.35"/>
+            <circle cx="17" cy="6.2" r="2.8" fill="#e11d48"/>
+            <path d="M10 13 Q17 5.5 24 13 Z" fill="#b91c1c" stroke="#fecdd3" stroke-width="0.6"/>
+            <rect x="9.2" y="12.2" width="15.6" height="4" rx="1.7" fill="#991b1b" stroke="#fde68a" stroke-width="0.45"/>
+            <circle cx="17" cy="19.8" r="5.8" fill="url(#${g})" stroke="#94a3b8" stroke-width="0.6"/>
+            <circle cx="14.8" cy="18.8" r="1.05" fill="#0f172a"/>
+            <circle cx="19.2" cy="18.8" r="1.05" fill="#0f172a"/>
+            <circle cx="14.5" cy="18.4" r="0.35" fill="#ffffff"/>
+            <circle cx="18.9" cy="18.4" r="0.35" fill="#ffffff"/>
+            <polygon points="17,19.6 20.6,20.8 17,21.7" fill="#f97316"/>
+            <path d="M14.3 22.8 Q17 24.4 19.7 22.8" fill="none" stroke="#334155" stroke-width="0.85" stroke-linecap="round"/>
+            <rect x="11.2" y="24.5" width="11.6" height="3.2" rx="1.4" fill="#dc2626"/>
+            <path d="M14.5 27.5 L12.8 35.5 M17.5 27.5 L18.5 34.5" stroke="#dc2626" stroke-width="2.1" stroke-linecap="round"/>
+            <ellipse cx="17" cy="31.5" r="8.2" ry="7.2" fill="url(#${g})" stroke="#94a3b8" stroke-width="0.6"/>
+            <circle cx="17" cy="29.4" r="1.05" fill="#451a03"/>
+            <circle cx="17" cy="32.4" r="1.05" fill="#451a03"/>
+            <circle cx="17" cy="35.3" r="1.05" fill="#451a03"/>
+            <circle cx="8.2" cy="30.2" r="2.2" fill="#dc2626" stroke="#fef2f2" stroke-width="0.5"/>
+            <circle cx="25.8" cy="30.2" r="2.2" fill="#dc2626" stroke="#fef2f2" stroke-width="0.5"/>
+          </svg>`;
+        },
+        // 2: Gold filigree & crystal-studded Christmas tree
+        () => {
+          const id = uid('gtree');
+          return `<svg viewBox="0 0 34 40">
+            <defs>
+              <linearGradient id="${id}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="40%" stop-color="#d4af37"/>
+                <stop offset="85%" stop-color="#92400e"/>
+                <stop offset="100%" stop-color="#fde68a"/>
+              </linearGradient>
+            </defs>
+            <line x1="17" y1="0" x2="17" y2="5.5" stroke="#f5dfa6" stroke-width="1.35"/>
+            <polygon points="17,4.8 18.6,8.2 22.4,8.6 19.5,11 20.4,14.6 17,12.7 13.6,14.6 14.5,11 11.6,8.6 15.4,8.2" fill="#fef08a" stroke="#92400e" stroke-width="0.6"/>
+            <circle cx="17" cy="9.8" r="1.4" fill="#ffffff"/>
+            <path d="M17 12.5 L10 19.5 L13.4 19.5 L7.5 26.5 L11.8 26.5 L6 34.5 L28 34.5 L22.2 26.5 L26.5 26.5 L20.6 19.5 L24 19.5 Z" fill="url(#${id})" stroke="#fef9c3" stroke-width="0.8"/>
+            <path d="M17 15 L17 34.5 M12 22 L22 22 M9.5 29.5 L24.5 29.5" stroke="#fffbeb" stroke-width="1" opacity="0.8"/>
+            <circle cx="13.5" cy="24.5" r="1.3" fill="#fef9c3"/>
+            <circle cx="20.5" cy="24.5" r="1.3" fill="#ef4444"/>
+            <circle cx="11.2" cy="31.5" r="1.3" fill="#ef4444"/>
+            <circle cx="17" cy="31.5" r="1.3" fill="#ffffff"/>
+            <circle cx="22.8" cy="31.5" r="1.3" fill="#fef9c3"/>
+            <rect x="14.5" y="34.5" width="5" height="3.8" rx="0.8" fill="#b45309"/>
+          </svg>`;
+        },
+        // 3: Glass green Christmas tree with bows & wrapped gifts
+        () => {
+          const id = uid('etree');
+          return `<svg viewBox="0 0 34 40">
+            <defs>
+              <linearGradient id="${id}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4ade80"/>
+                <stop offset="45%" stop-color="#15803d"/>
+                <stop offset="100%" stop-color="#052e16"/>
+              </linearGradient>
+            </defs>
+            <line x1="17" y1="0" x2="17" y2="6.2" stroke="#f5dfa6" stroke-width="1.35"/>
+            <circle cx="17" cy="6.8" r="2.2" fill="#facc15" stroke="#854d0e" stroke-width="0.6"/>
+            <path d="M17 8.5 L10.5 16 L13.5 16 L8 23.2 L11.5 23.2 L6.5 31.2 L27.5 31.2 L22.5 23.2 L26 23.2 L20.5 16 L23.5 16 Z" fill="url(#${id})" stroke="#bbf7d0" stroke-width="0.7"/>
+            <circle cx="14.2" cy="17.5" r="1.4" fill="#ef4444"/>
+            <circle cx="19.8" cy="19.5" r="1.4" fill="#facc15"/>
+            <circle cx="12.2" cy="25.5" r="1.4" fill="#ef4444"/>
+            <circle cx="17.5" cy="24.5" r="1.4" fill="#fef08a"/>
+            <circle cx="21.5" cy="27.5" r="1.4" fill="#ef4444"/>
+            <rect x="7.5" y="31.2" width="6" height="5.2" rx="0.8" fill="#eab308" stroke="#fef08a" stroke-width="0.4"/>
+            <rect x="14" y="31.2" width="6.2" height="5.2" rx="0.8" fill="#dc2626" stroke="#fecdd3" stroke-width="0.4"/>
+            <rect x="20.7" y="31.2" width="6" height="5.2" rx="0.8" fill="#2563eb" stroke="#bfdbfe" stroke-width="0.4"/>
+          </svg>`;
+        },
+        // 4: Gold / Ruby Bauble
+        makeBauble,
+        // 5: Detailed reindeer with antlers & red nose
+        () => `<svg viewBox="0 0 32 40">
+          <line x1="16" y1="0" x2="16" y2="7" stroke="#f5dfa6" stroke-width="1.35"/>
+          <path d="M13 12.5 L9.5 8 M11.4 10.4 L8.4 10.8 M12.2 9.1 L10.8 7.2" stroke="#d4a373" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M19 12.5 L22.5 8 M20.6 10.4 L23.6 10.8 M19.8 9.1 L21.2 7.2" stroke="#d4a373" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M13.8 15.5 C13.8 13.2 18.2 13.2 18.2 15.5 L18.9 19.5 L23.2 21.5 L22.2 23.8 L19.4 23.1 L19.4 28.5 L21.4 35.5 L18.8 35.5 L17 30.2 L15 30.2 L13.2 35.5 L10.6 35.5 L12.6 28.5 L12.6 23.1 L9.8 23.8 L8.8 21.5 L13.1 19.5 Z" fill="#8b522c" stroke="#451a03" stroke-width="0.85"/>
+          <circle cx="15.1" cy="16" r="1" fill="#fff7ed"/>
+          <circle cx="21.4" cy="21.8" r="1.45" fill="#e11d48"/>
+        </svg>`,
+        // 6: Velvet red gift box with gold bow
+        () => `<svg viewBox="0 0 32 40">
+          <line x1="16" y1="0" x2="16" y2="7.5" stroke="#f5dfa6" stroke-width="1.35"/>
+          <path d="M16 5.5 C19.5 5.5 19.5 9.8 16 11 C12.5 9.8 12.5 5.5 16 5.5 Z" fill="none" stroke="#e5c158" stroke-width="1.3"/>
+          <rect x="6.5" y="13" width="19" height="19.5" rx="2.4" fill="#b91c1c" stroke="#fef08a" stroke-width="0.7"/>
+          <rect x="14.1" y="13" width="3.8" height="19.5" fill="#e5c158"/>
+          <rect x="6.5" y="20.8" width="19" height="3.8" fill="#e5c158"/>
+          <path d="M16 13 C11 8.5 6.8 10.5 8.2 13.8 C10 15 13.5 13.8 16 13 Z" fill="#f3d274" stroke="#92400e" stroke-width="0.6"/>
+          <path d="M16 13 C21 8.5 25.2 10.5 23.8 13.8 C22 15 18.5 13.8 16 13 Z" fill="#f3d274" stroke="#92400e" stroke-width="0.6"/>
+        </svg>`,
+        // 7: Toy chest ornament
+        () => `<svg viewBox="0 0 32 40">
+          <line x1="16" y1="0" x2="16" y2="8" stroke="#f5dfa6" stroke-width="1.35"/>
+          <circle cx="16" cy="8.2" r="2.2" fill="none" stroke="#f3c669" stroke-width="1.2"/>
+          <rect x="13" y="10.2" width="6" height="2.8" rx="0.7" fill="#d4af37"/>
+          <rect x="5.5" y="17.5" width="21" height="15.5" rx="2" fill="#fef3f2" stroke="#e5c158" stroke-width="1"/>
+          <rect x="8" y="20" width="16" height="10.8" rx="1.2" fill="#c81e1e"/>
+          <path d="M5.5 17.5 L9 12.8 L23 12.8 L26.5 17.5 Z" fill="#dc2626" stroke="#e5c158" stroke-width="0.9"/>
+          <circle cx="20.8" cy="16.5" r="3.2" fill="#c98448"/>
+          <circle cx="11.2" cy="16.8" r="2.5" fill="#f8fafc"/>
+        </svg>`,
+        // 8: Engraved gold bell with red ribbon
+        () => `<svg viewBox="0 0 32 40">
+          <line x1="16" y1="0" x2="16" y2="7" stroke="#f5dfa6" stroke-width="1.35"/>
+          <path d="M16 9 C11.2 6 8.2 8.5 10.6 11.2 C12.5 12 14.5 10.8 16 9 Z" fill="#dc2626"/>
+          <path d="M16 9 C20.8 6 23.8 8.5 21.4 11.2 C19.5 12 17.5 10.8 16 9 Z" fill="#dc2626"/>
+          <path d="M16 11 C10.8 11 8.5 16.2 8.5 24 L6.2 28.5 L25.8 28.5 L23.5 24 C23.5 16.2 21.2 11 16 11 Z" fill="#eab308" stroke="#fef08a" stroke-width="0.8"/>
+          <path d="M12 16 Q16 19 20 16" fill="none" stroke="#fef9c3" stroke-width="0.9" opacity="0.7"/>
+          <circle cx="16" cy="31" r="2.6" fill="#f59e0b" stroke="#78350f" stroke-width="0.6"/>
+        </svg>`
+      ];
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      const used = new Set();
+      const allIndices = shuffle([...Array(toyPool.length).keys()]);
+      const picked = [];
+      for (const idx of allIndices) {
+        if (!used.has(idx)) {
+          used.add(idx);
+          picked.push(idx);
+        }
+        if (picked.length === 6) break;
+      }
+
+      if (picked[0] === (window.__lastTopRightOrn ?? -1)) {
+        [picked[0], picked[1]] = [picked[1], picked[0]];
+      }
+      if (picked[3] === (window.__lastBotRightOrn ?? -1)) {
+        [picked[3], picked[4]] = [picked[4], picked[3]];
+      }
+
+      const topChosen = picked.slice(0, 3);
+      const botChosen = picked.slice(3, 6);
+      window.__lastTopRightOrn = topChosen[2];
+      window.__lastBotRightOrn = botChosen[2];
+
+      const topNodes = xs.map((x, idx) => {
+        const delay = (idx * 0.14).toFixed(2);
+        const svg = toyPool[topChosen[idx]]();
+        return `<span class="cg-orn cg-top" style="left:${x}%;top:0px;transform:translate(-50%,0);--d:${delay}s;">${svg}</span>`;
+      }).join("");
+
+      const botNodes = xs.map((x, idx) => {
+        const delay = (idx * 0.14).toFixed(2);
+        const svg = toyPool[botChosen[idx]]();
+        return `<span class="cg-orn cg-bot" style="left:${x}%;top:calc(100% - 1px);transform:translate(-50%,0);--d:${delay}s;">${svg}</span>`;
+      }).join("");
+
+      return `<div class="card-garland" aria-hidden="true">${topNodes}${botNodes}</div>`;
+    }
+
     function renderCatalog() {
       const t = I18N[currentLang];
       const grid = document.getElementById("catalogGrid");
@@ -1395,7 +2742,7 @@ function applyTranslations() {
         return `
           <article class="product-card" data-id="${p.id}" data-slide="0" data-total="${imgs.length}">
             <div class="card-flip-inner">
-              <div class="card-face card-front" onclick="if(!event.target.closest('.add-btn') && !event.target.closest('.carousel-nav')) toggleFlip(${p.id})" style="cursor:pointer;">
+              <div class="card-face card-front" onclick="if(!event.target.closest('.add-btn') && !event.target.closest('.carousel-nav')) toggleFlip(${p.id})" style="cursor:pointer;">${buildCardGarland()}
                 ${imgs.length ? `
                   <div class="thumb" onclick="toggleFlip(${p.id})">
                     <div class="carousel-track">${slidesHtml}</div>
@@ -1429,6 +2776,12 @@ function applyTranslations() {
       }).join("");
 
       setupObserver();
+      document.querySelectorAll("#catalogGrid .product-card").forEach((card) => {
+        card.addEventListener("pointerdown", () => card.classList.add("is-touch-lit"), { passive: true });
+        card.addEventListener("pointerup", () => card.classList.remove("is-touch-lit"), { passive: true });
+        card.addEventListener("pointercancel", () => card.classList.remove("is-touch-lit"), { passive: true });
+        card.addEventListener("pointerleave", () => card.classList.remove("is-touch-lit"), { passive: true });
+      });
     }
 
     let zoomProductId = null;
@@ -1860,6 +3213,337 @@ function applyTranslations() {
       }
     }, 3000);
 
+
+
+    // Audio removed cleanly
+    // ---------- CHRISTMAS THEME, SNOW, GARLAND & GIFT ----------
+    const THEME_STORAGE_KEY = "dresa_shop_theme_v1";
+    const GIFT_SEEN_KEY = "dresa_shop_xmas_gift_v1";
+
+    const fillGarland = (el, count) => {
+      if (!el) return;
+      for (let i = 0; i < count; i++) {
+        const unit = document.createElement("span");
+        unit.className = "bulb-unit";
+        const cap = document.createElement("span");
+        cap.className = "bulb-cap";
+        const bulb = document.createElement("span");
+        bulb.className = "bulb";
+        unit.appendChild(cap);
+        unit.appendChild(bulb);
+        el.appendChild(unit);
+      }
+    };
+    fillGarland(document.getElementById("xmasGarland"), 11);
+    fillGarland(document.getElementById("xmasGarlandBottom"), 11);
+
+    function runThemeTransition(callback, onComplete, durationMs = 4500) {
+      const tr = document.getElementById("themeTransition");
+      if (!tr) {
+        if (callback) callback();
+        if (onComplete) onComplete();
+        return;
+      }
+      const dur = Math.max(1600, durationMs);
+      tr.style.visibility = "visible";
+      tr.style.transform = "scale(1.0)";
+      tr.style.opacity = "0";
+      void tr.offsetWidth;
+      requestAnimationFrame(() => {
+        tr.classList.add("active");
+        tr.style.opacity = "1";
+        tr.style.transform = "scale(1.12)";
+      });
+      setTimeout(() => {
+        if (callback) callback();
+      }, Math.min(500, Math.round(dur * 0.14)));
+      setTimeout(() => {
+        tr.style.opacity = "0";
+      }, Math.max(900, dur - 650));
+      setTimeout(() => {
+        tr.classList.remove("active");
+        tr.style.visibility = "hidden";
+        if (onComplete) onComplete();
+      }, dur);
+    }
+
+    function applyTheme(mode, animate = false) {
+      const isXmas = mode === "xmas";
+      const applyNow = () => {
+        document.body.classList.toggle("xmas-theme", isXmas);
+        try { localStorage.setItem(THEME_STORAGE_KEY, isXmas ? "xmas" : "classic"); } catch (_) {}
+      };
+      if (animate) runThemeTransition(applyNow);
+      else applyNow();
+    }
+
+    const themeSwitchBtn = document.getElementById("themeSwitchBtn");
+    if (themeSwitchBtn) {
+      themeSwitchBtn.addEventListener("click", () => {
+        const nextIsXmas = !document.body.classList.contains("xmas-theme");
+        applyTheme(nextIsXmas ? "xmas" : "classic", true);
+      });
+    }
+
+    // Canvas Snow
+    const snowCanvas = document.getElementById("snowCanvas");
+    if (snowCanvas) {
+      const ctx = snowCanvas.getContext("2d");
+      let flakes = [];
+      const resizeSnow = () => {
+        snowCanvas.width = window.innerWidth;
+        snowCanvas.height = window.innerHeight;
+        const count = Math.min(42, Math.floor((window.innerWidth * window.innerHeight) / 26000));
+        flakes = Array.from({ length: Math.max(28, count) }, () => ({
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * snowCanvas.height,
+          r: 1.4 + Math.random() * 2.8,
+          vy: 0.6 + Math.random() * 1.3,
+          vx: -0.35 + Math.random() * 0.7,
+          a: 0.35 + Math.random() * 0.55
+        }));
+      };
+      resizeSnow();
+      window.addEventListener("resize", resizeSnow);
+      (function drawSnow() {
+        if (document.body.classList.contains("xmas-theme")) {
+          ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+          for (const f of flakes) {
+            f.y += f.vy;
+            f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
+            if (f.y > snowCanvas.height) { f.y = -6; f.x = Math.random() * snowCanvas.width; }
+            if (f.x > snowCanvas.width) f.x = 0;
+            if (f.x < 0) f.x = snowCanvas.width;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 250, 240, ${f.a})`;
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(drawSnow);
+      })();
+    }
+
+    // Web Audio API synthesized gift sounds (3 taps + whoosh)
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTapSound(step) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const baseFreq = step === 1 ? 320 : step === 2 ? 430 : 560;
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(baseFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, now + 0.09);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.22, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    }
+
+    function playWhooshSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const duration = 0.55;
+      const bufferSize = Math.floor(ctx.sampleRate * duration);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.Q.value = 1.6;
+      filter.frequency.setValueAtTime(240, now);
+      filter.frequency.exponentialRampToValueAtTime(1850, now + 0.24);
+      filter.frequency.exponentialRampToValueAtTime(420, now + duration);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.01, now);
+      gain.gain.linearRampToValueAtTime(0.32, now + 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start(now);
+      noise.stop(now + duration);
+    }
+
+    // Telegram-style gift drop on first visit (3 taps anywhere on screen)
+    const giftOverlay = document.getElementById("giftOverlay");
+    const giftBoxBtn = document.getElementById("giftBoxBtn");
+    const giftSkipBtn = document.getElementById("giftSkipBtn");
+    const giftSubEl = document.getElementById("giftSub");
+    let giftTaps = 0;
+    let giftOpening = false;
+
+    function updateTapDots(count) {
+      const dots = document.querySelectorAll("#giftTapDots .tap-dot");
+      dots.forEach((d, idx) => {
+        const active = idx < count;
+        d.style.background = active ? "#f3c669" : "rgba(255, 246, 224, 0.25)";
+        d.style.transform = active ? "scale(1.25)" : "scale(1)";
+        d.style.boxShadow = active ? "0 0 12px rgba(243, 198, 105, 0.85)" : "none";
+      });
+    }
+
+    function handleGiftScreenTap(e) {
+      if (!giftOverlay || !giftOverlay.classList.contains("open") || giftOpening) return;
+      if (e && e.target && e.target.closest("#giftSkipBtn")) return;
+
+      giftTaps += 1;
+      updateTapDots(giftTaps);
+
+      if (giftTaps < 3) {
+        if (giftBoxBtn) {
+          giftBoxBtn.classList.remove("tap-1", "tap-2");
+          void giftBoxBtn.offsetWidth;
+          giftBoxBtn.classList.add(giftTaps === 1 ? "tap-1" : "tap-2");
+        }
+        if (giftSubEl) {
+          giftSubEl.textContent = `Нажатие ${giftTaps} из 3 — ещё ${3 - giftTaps}...`;
+        }
+        return;
+      }
+
+      giftOpening = true;
+      if (giftSubEl) giftSubEl.textContent = "Вух! Открываем подарок...";
+      if (giftBoxBtn) giftBoxBtn.classList.add("opening");
+      try { localStorage.setItem(GIFT_SEEN_KEY, "1"); } catch (_) {}
+
+      setTimeout(() => {
+        const tr = document.getElementById("themeTransition");
+        if (tr) {
+          tr.style.display = "block";
+          tr.style.visibility = "visible";
+          tr.style.opacity = "0";
+          tr.style.transform = "scale(1.0)";
+          tr.classList.add("active");
+        }
+
+        // Start  at volume 0 and ramp up with radiance
+        
+
+        let shineFinished = false;
+        const finishShineAndStartBg = () => {
+          if (shineFinished) return;
+          shineFinished = true;
+          
+          if (tr) {
+            tr.classList.remove("active");
+            tr.style.opacity = "0";
+            tr.style.visibility = "hidden";
+          }
+          giftOpening = false;
+          giftTaps = 0;
+          updateTapDots(0);
+        };
+
+        const runRadianceWithDuration = (durMs) => {
+          const totalMs = Math.max(1800, durMs);
+          const fadeInMs = Math.min(700, Math.round(totalMs * 0.16));
+          const fadeOutMs = Math.min(1200, Math.round(totalMs * 0.28));
+          const t0 = performance.now();
+
+          const frame = (now) => {
+            if (shineFinished) return;
+            const elapsed = now - t0;
+            let level = 1;
+            if (elapsed < fadeInMs) {
+              level = elapsed / fadeInMs;
+            } else if (elapsed > totalMs - fadeOutMs) {
+              level = Math.max(0, (totalMs - elapsed) / fadeOutMs);
+            }
+            if (tr) {
+              tr.style.opacity = String(level);
+              tr.style.transform = `scale(${1.0 + (elapsed / totalMs) * 0.12})`;
+            }
+            
+
+            if (elapsed >= totalMs) {
+              finishShineAndStartBg();
+            } else {
+              requestAnimationFrame(frame);
+            }
+          };
+
+          // Hide gift box once radiance begins covering screen
+          setTimeout(() => {
+            if (giftOverlay) giftOverlay.classList.remove("open");
+            applyTheme("xmas", false);
+          }, 160);
+
+          requestAnimationFrame(frame);
+        };
+
+        try {
+          runRadianceWithDuration(4500);
+        } catch (_) {}
+      }, 320);
+    }
+
+    if (giftOverlay) giftOverlay.addEventListener("click", handleGiftScreenTap);
+    const replayGiftBtn = document.getElementById("replayGiftBtn");
+    if (replayGiftBtn && giftOverlay) {
+      replayGiftBtn.addEventListener("click", () => {
+        closeSettings();
+        giftTaps = 0;
+        giftOpening = false;
+        updateTapDots(0);
+        if (giftBoxBtn) giftBoxBtn.classList.remove("opening", "tap-1", "tap-2");
+        if (giftSubEl) giftSubEl.textContent = "Нажми на экран 3 раза, чтобы развязать и открыть подарок.";
+        giftOverlay.classList.add("open");
+      });
+    }
+
+    if (giftSkipBtn) giftSkipBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      try { localStorage.setItem(GIFT_SEEN_KEY, "1"); } catch (_) {}
+      applyTheme("classic", true);
+      if (giftOverlay) giftOverlay.classList.remove("open");
+    });
+
+        let savedTheme = null;
+        let giftSeen = false;
+        try {
+          savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+          giftSeen = localStorage.getItem(GIFT_SEEN_KEY) === "1";
+        } catch (_) {}
+
+        const params = new URLSearchParams(window.location.search);
+        const forceGift = params.get("gift") === "1";
+
+        if (forceGift && giftOverlay) {
+          giftTaps = 0;
+          giftOpening = false;
+          updateTapDots(0);
+          if (giftBoxBtn) giftBoxBtn.classList.remove("opening", "tap-1", "tap-2");
+          if (giftSubEl) giftSubEl.textContent = "Нажми на экран 3 раза, чтобы развязать и открыть подарок.";
+          setTimeout(() => giftOverlay.classList.add("open"), 160);
+        } else if (!giftSeen && giftOverlay) {
+          setTimeout(() => giftOverlay.classList.add("open"), 260);
+        } else applyTheme("classic", false);
+
     (async function init() {
       await loadSiteStatus();
       loadCartFromStorage();
@@ -1871,5 +3555,194 @@ function applyTranslations() {
       });
     })();
   </script>
+
+
+
+<script id="xmas-gift-burst-script">
+(function() {
+  function ensureBurst() {
+    if (!document.body) return null;
+    var el = document.getElementById("xmas-gift-burst");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "xmas-gift-burst";
+      el.setAttribute("aria-hidden", "true");
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+
+  window.triggerGiftRadiance = function() {
+    var el = ensureBurst();
+    if (!el) return;
+    el.classList.remove("play");
+    void el.offsetWidth;
+    el.classList.add("play");
+    setTimeout(function() {
+      el.classList.remove("play");
+    }, 3000);
+  };
+
+  function wireGiftOverlay() {
+    var overlay = document.getElementById("giftOverlay");
+    var boxBtn = document.getElementById("giftBoxBtn");
+    var subEl = document.getElementById("giftSub");
+    var skipBtn = document.getElementById("giftSkipBtn");
+    if (!overlay || overlay.dataset.cleanGiftWired) return;
+    overlay.dataset.cleanGiftWired = "1";
+
+    var taps = 0;
+    var opening = false;
+
+    function setDots(n) {
+      var dots = overlay.querySelectorAll(".tap-dot");
+      dots.forEach(function(d, idx) {
+        var active = idx < n;
+        d.style.background = active ? "#f3c669" : "rgba(255, 246, 224, 0.25)";
+        d.style.transform = active ? "scale(1.25)" : "scale(1)";
+        d.style.boxShadow = active ? "0 0 12px rgba(243, 198, 105, 0.85)" : "none";
+      });
+    }
+
+    function resetGift() {
+      taps = 0;
+      opening = false;
+      setDots(0);
+      if (boxBtn) boxBtn.classList.remove("opening", "tap-1", "tap-2");
+      if (subEl) subEl.textContent = "Нажми на экран 3 раза, чтобы развязать и открыть подарок.";
+    }
+
+    overlay.addEventListener("click", function(e) {
+      if (!overlay.classList.contains("open") || opening) return;
+      if (e.target && e.target.closest("#giftSkipBtn")) return;
+      e.stopImmediatePropagation();
+
+      taps += 1;
+      setDots(taps);
+
+      if (taps < 3) {
+        if (boxBtn) {
+          boxBtn.classList.remove("tap-1", "tap-2");
+          void boxBtn.offsetWidth;
+          boxBtn.classList.add(taps === 1 ? "tap-1" : "tap-2");
+        }
+        if (subEl) subEl.textContent = "Нажатие " + taps + " из 3 — ещё " + (3 - taps) + "...";
+        return;
+      }
+
+      opening = true;
+      if (subEl) subEl.textContent = "Открываем подарок...";
+      if (boxBtn) boxBtn.classList.add("opening");
+      try { localStorage.setItem("dresa_shop_xmas_gift_v1", "1"); } catch (_) {}
+
+      setTimeout(function() {
+        window.triggerGiftRadiance();
+        document.body.classList.add("xmas-theme");
+        try { localStorage.setItem("dresa_shop_theme_v1", "xmas"); } catch (_) {}
+      }, 140);
+
+      setTimeout(function() {
+        overlay.classList.remove("open");
+        resetGift();
+      }, 420);
+    }, true);
+
+    if (skipBtn) {
+      skipBtn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        try { localStorage.setItem("dresa_shop_xmas_gift_v1", "1"); } catch (_) {}
+        try { localStorage.setItem("dresa_shop_theme_v1", "classic"); } catch (_) {}
+        document.body.classList.remove("xmas-theme");
+        overlay.classList.remove("open");
+        resetGift();
+      }, true);
+    }
+
+    var replayBtn = document.getElementById("replayGiftBtn");
+    if (replayBtn) {
+      replayBtn.addEventListener("click", function() {
+        resetGift();
+        overlay.classList.add("open");
+      }, true);
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("gift") === "1") {
+      resetGift();
+      setTimeout(function() { overlay.classList.add("open"); }, 140);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", wireGiftOverlay);
+  } else {
+    wireGiftOverlay();
+  }
+})();
+</script>
+
+
+
+<script id="xmas-garland-sync-script">
+(function() {
+  function seededRand(i) {
+    var x = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+    return x - Math.floor(x);
+  }
+
+  function syncGarlands() {
+    var topEl = document.getElementById("xmasGarland");
+    var botEl = document.getElementById("xmasGarlandBottom");
+    if (!topEl || !botEl) return;
+
+    var count = 11;
+    function ensureUnits(el) {
+      if (el.children.length === count) return;
+      el.innerHTML = "";
+      for (var i = 0; i < count; i++) {
+        var unit = document.createElement("span");
+        unit.className = "bulb-unit";
+        var cap = document.createElement("span");
+        cap.className = "bulb-cap";
+        var bulb = document.createElement("span");
+        bulb.className = "bulb";
+        unit.appendChild(cap);
+        unit.appendChild(bulb);
+        el.appendChild(unit);
+      }
+    }
+
+    ensureUnits(topEl);
+    ensureUnits(botEl);
+
+    var topBulbs = topEl.querySelectorAll(".bulb");
+    var botBulbs = botEl.querySelectorAll(".bulb");
+
+    for (var i = 0; i < count; i++) {
+      var r = seededRand(i + 1);
+      var dur = (1.1 + r * 1.45).toFixed(2) + "s";
+      // Negative delay keeps top and bottom bulbs locked in phase from t=0
+      var delay = (-1 * (r * 2.2)).toFixed(2) + "s";
+
+      if (topBulbs[i]) {
+        topBulbs[i].style.animationDuration = dur;
+        topBulbs[i].style.animationDelay = delay;
+      }
+      if (botBulbs[i]) {
+        botBulbs[i].style.animationDuration = dur;
+        botBulbs[i].style.animationDelay = delay;
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", syncGarlands);
+  } else {
+    syncGarlands();
+  }
+  setTimeout(syncGarlands, 150);
+})();
+</script>
+
 </body>
 </html>
