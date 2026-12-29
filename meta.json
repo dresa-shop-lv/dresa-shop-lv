@@ -1,6 +1,6 @@
 {
   "updated_by": 7743825399,
-  "action": "bulk_delete:1",
-  "target": "products.json",
-  "ts": 1798558264
+  "action": "status:maintenance",
+  "target": "status.json",
+  "ts": 1798558715
 }
