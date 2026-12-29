@@ -40,28 +40,49 @@
     body::before {
       content: "";
       position: fixed;
-      inset: -20%;
+      inset: -28%;
       pointer-events: none;
-      z-index: -1;
+      z-index: 0;
       background:
-        radial-gradient(circle at 30% 10%, rgba(229, 213, 195, 0.14), transparent 48%),
-        radial-gradient(circle at 75% 25%, rgba(180, 165, 148, 0.08), transparent 52%);
+        radial-gradient(circle at 22% 16%, rgba(229, 213, 195, 0.22), transparent 46%),
+        radial-gradient(circle at 82% 24%, rgba(181, 171, 160, 0.15), transparent 48%),
+        radial-gradient(circle at 52% 82%, rgba(92, 74, 58, 0.24), transparent 54%);
       will-change: transform, opacity;
-      animation: ambientBgDrift 18s ease-in-out infinite alternate;
+      animation: ambientBgDrift 14s ease-in-out infinite alternate;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    .app, .checkout-bar {
+      position: relative;
+      z-index: 1;
     }
     @keyframes ambientBgDrift {
       0% {
-        transform: translate3d(-2%, -1%, 0) scale(1);
-        opacity: 0.85;
+        transform: translate3d(-3.5%, -2.5%, 0) scale(1);
+        opacity: 0.82;
       }
       50% {
-        transform: translate3d(2%, 2%, 0) scale(1.04);
+        transform: translate3d(3.5%, 2%, 0) scale(1.06);
         opacity: 1;
       }
       100% {
-        transform: translate3d(-1%, 3%, 0) scale(1.02);
-        opacity: 0.9;
+        transform: translate3d(-2%, 3.5%, 0) scale(1.04);
+        opacity: 0.88;
       }
+    }
+    body[data-bg-mood="all"]::before {
+      transform: translate3d(calc(var(--bg-shift-x, 0%) - 1%), calc(var(--bg-shift-y, 0%) - 1%), 0) scale(1.02);
+    }
+    body[data-bg-mood="clothes"]::before {
+      transform: translate3d(calc(var(--bg-shift-x, 0%) + 4.5%), calc(var(--bg-shift-y, 0%) - 2.5%), 0) scale(1.06);
+    }
+    body[data-bg-mood="shoes"]::before {
+      transform: translate3d(calc(var(--bg-shift-x, 0%) - 4.5%), calc(var(--bg-shift-y, 0%) + 2.5%), 0) scale(1.05);
+    }
+    body[data-bg-mood="accessories"]::before {
+      transform: translate3d(calc(var(--bg-shift-x, 0%) + 2.5%), calc(var(--bg-shift-y, 0%) + 4.5%), 0) scale(1.08);
+    }
+    body.bg-pulse::before {
+      opacity: 1;
     }
 
     .app {
@@ -1702,6 +1723,7 @@ function applyTranslations() {
       card.querySelectorAll(".carousel-dot").forEach((dot, i) => {
         dot.classList.toggle("active", i === idx);
       });
+      triggerBgPulse(delta * 2.2, -1.2);
     };
 
     window.addToCart = function(id) {
@@ -1862,8 +1884,24 @@ function applyTranslations() {
     }
 
     let catSwitchTimer = null;
+    function triggerBgPulse(shiftX = 0, shiftY = 0) {
+      document.body.style.setProperty("--bg-shift-x", `${shiftX}%`);
+      document.body.style.setProperty("--bg-shift-y", `${shiftY}%`);
+      document.body.classList.remove("bg-pulse");
+      void document.body.offsetWidth;
+      document.body.classList.add("bg-pulse");
+      clearTimeout(window.__bgPulseTimer);
+      window.__bgPulseTimer = setTimeout(() => {
+        document.body.classList.remove("bg-pulse");
+      }, 420);
+    }
+
     function selectCategory(cat) {
       activeCat = cat;
+      document.body.setAttribute("data-bg-mood", cat || "all");
+      const moods = { all: [0, 0], clothes: [2.5, -1.5], shoes: [-2.5, 1.5], accessories: [3, 2] };
+      const [sx, sy] = moods[cat] || [0, 0];
+      triggerBgPulse(sx, sy);
       tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.cat === cat));
       const activeBtn = tabButtons.find((b) => b.dataset.cat === cat) || tabButtons[0];
       positionIndicatorToButton(activeBtn);
