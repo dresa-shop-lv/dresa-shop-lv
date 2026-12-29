@@ -1263,6 +1263,52 @@
       position: relative;
       z-index: 1;
     }
+  
+    /* Mobile GPU optimization (keeps all effects, animations, neon & layout intact) */
+    @media (max-width: 768px) {
+      .backdrop,
+      .lang-overlay {
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+      }
+      .checkout-bar {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+      body::before {
+        inset: -14%;
+        animation-duration: 18s;
+      }
+      .modal,
+      .lang-card {
+        contain: layout paint;
+      }
+      .card,
+      .link-card,
+      .tabs-bar,
+      .modal,
+      .lang-card {
+        transform: translateZ(0);
+      }
+      .modal::before,
+      .lang-card::before {
+        animation-duration: 8.5s;
+      }
+      .tabs-bar::before,
+      .link-card::before {
+        animation-duration: 8.0s;
+      }
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .card:hover,
+      .link-card:hover,
+      .lang-option:hover,
+      .pay-option:hover,
+      .modal .ghost-btn:hover {
+        transform: none;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2286,5 +2332,24 @@ function applyTranslations() {
       }
     })();
   </script>
+<script>
+    (function optimizeMobileWebApp() {
+      const isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      if (!isTouch) return;
+      document.documentElement.classList.add("is-mobile-touch");
+      const applyImgHints = () => {
+        document.querySelectorAll("img").forEach((img, idx) => {
+          if (!img.hasAttribute("decoding")) img.setAttribute("decoding", "async");
+          if (idx > 3 && !img.hasAttribute("loading")) img.setAttribute("loading", "lazy");
+        });
+      };
+      applyImgHints();
+      const gridEl = document.getElementById("catalogGrid") || document.querySelector(".grid");
+      if (gridEl && typeof MutationObserver !== "undefined") {
+        const obs = new MutationObserver(() => applyImgHints());
+        obs.observe(gridEl, { childList: true, subtree: true });
+      }
+    })();
+</script>
 </body>
 </html>
