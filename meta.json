@@ -1,6 +1,6 @@
 {
   "updated_by": 7576941360,
-  "action": "status:online",
+  "action": "status:restock",
   "target": "status.json",
-  "ts": 1798542174
+  "ts": 1798542185
 }
