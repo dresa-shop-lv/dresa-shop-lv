@@ -44,5 +44,28 @@
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_375312_7576941360_1_2.jpg",
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_375312_7576941360_1_3.jpg"
     ]
+  },
+  {
+    "id": 3,
+    "cat": "shoes",
+    "title": "⭐️NIKE AIR FORCE 1⭐️",
+    "title_i18n": {
+      "ru": "⭐️NIKE AIR FORCE 1⭐️",
+      "en": "⭐️NIKE AIR FORCE 1⭐️",
+      "lv": "⭐️NIKE AIR FORCE 1⭐️"
+    },
+    "desc": "⭐️NIKE AIR FORCE 1⭐️\n\n\nSize: 38✅\n\n\nPrice: 35€💸\n\n\n‼️REPLICA‼️\n\n\nFor order/ для заказа: @ramilkalv",
+    "desc_i18n": {
+      "ru": "⭐️NIKE AIR FORCE 1⭐️\n\n\nSize: 38✅\n\n\nPrice: 35€💸\n\n\n‼️REPLICA‼️\n\n\nFor order/ для заказа: @ramilkalv",
+      "en": "⭐️NIKE AIR FORCE 1⭐️\n\n\nSize: 38✅\n\n\nPrice: €35💸\n\n\n‼️REPLICA‼️\n\n\nTo place an order: @ramilkalv",
+      "lv": "⭐️NIKE AIR FORCE 1⭐️\n\n\nIzmērs: 38✅\n\n\nCena: 35 €💸\n\n\n‼️REPLIKA‼️\n\n\nFor order/ lai veiktu pasūtījumu: @ramilkalv"
+    },
+    "price": 35,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_513585_7576941360_1_1.jpg",
+    "imgs": [
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_513585_7576941360_1_1.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_513585_7576941360_1_2.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_513585_7576941360_1_3.jpg"
+    ]
   }
 ]
