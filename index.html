@@ -207,11 +207,11 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       align-items: center;
       gap: 4px;
-      padding: 5px;
+      padding: 6px;
       border-radius: 999px;
-      background: rgba(16, 14, 12, 0.96);
+      background: rgba(16, 14, 12, 0.95);
       border: 1px solid var(--border);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
       user-select: none;
       overflow: hidden;
       contain: layout style;
@@ -223,13 +223,27 @@
       left: 0;
       width: 80px;
       border-radius: 999px;
-      background: #f5efe6;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      background: linear-gradient(180deg, #faf5ee 0%, #ead9c5 100%);
+      box-shadow:
+        0 0 18px rgba(245, 239, 230, 0.55),
+        0 0 28px rgba(229, 213, 195, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
       transform: translate3d(0, 0, 0);
       will-change: transform, width;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
       z-index: 1;
+    }
+    .tab-indicator::after {
+      content: "";
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      bottom: -2px;
+      height: 3px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.95);
     }
 
     .tab-btn {
@@ -239,7 +253,7 @@
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      padding: 9px 4px;
+      padding: 9px 6px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 650;
@@ -249,16 +263,28 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: color 0.25s ease;
+      transition: color 0.22s ease, text-shadow 0.22s ease;
     }
 
-    .tab-btn:hover { color: var(--ink); }
-    .tab-btn.active { color: #14110e; }
+    .tab-btn:hover {
+      color: var(--ink);
+      text-shadow: 0 0 10px rgba(245, 239, 230, 0.35);
+    }
+    .tab-btn.active {
+      color: #14110e;
+      text-shadow: none;
+    }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
+      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .grid.is-switching {
+      opacity: 0;
+      transform: translate3d(0, -14px, 0);
     }
 
     .empty-state {
@@ -359,7 +385,14 @@
     }
 
     .add-btn:active { transform: scale(0.95); }
-    .add-btn:hover { background: var(--accent); color: #12100e; }
+    .add-btn {
+      box-shadow: 0 0 0 rgba(229, 213, 195, 0);
+    }
+    .add-btn:hover {
+      background: var(--accent);
+      color: #12100e;
+      box-shadow: 0 0 14px rgba(229, 213, 195, 0.38);
+    }
 
     .checkout-bar {
       position: fixed;
@@ -391,9 +424,13 @@
       padding: 10px 16px;
       border-radius: 12px;
       cursor: pointer;
-      transition: transform 0.18s ease;
+      box-shadow: 0 0 16px rgba(229, 213, 195, 0.26);
+      transition: transform 0.18s ease, box-shadow 0.22s ease;
     }
-    .primary-btn:hover { transform: translateY(-1px); }
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 24px rgba(229, 213, 195, 0.46);
+    }
 
     .ghost-btn {
       border: 1px solid var(--border);
@@ -1678,18 +1715,36 @@ function applyTranslations() {
 
     function positionIndicatorToButton(btn) {
       if (!btn || !tabsBar || !tabIndicator) return;
-      const offsetX = btn.offsetLeft;
-      const width = btn.offsetWidth;
+      const barRect = tabsBar.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      const width = btnRect.width;
+      const offsetX = (btnRect.left - barRect.left) + tabsBar.scrollLeft;
       tabIndicator.style.width = `${width}px`;
-      tabIndicator.style.transform = `translateX(${offsetX}px)`;
+      tabIndicator.style.transform = `translate3d(${offsetX}px, 0, 0)`;
     }
 
+    let catSwitchTimer = null;
     function selectCategory(cat) {
       activeCat = cat;
       tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.cat === cat));
       const activeBtn = tabButtons.find((b) => b.dataset.cat === cat) || tabButtons[0];
       positionIndicatorToButton(activeBtn);
-      renderCatalog();
+
+      const grid = document.getElementById("catalogGrid");
+      if (!grid) {
+        renderCatalog();
+        return;
+      }
+      if (catSwitchTimer) clearTimeout(catSwitchTimer);
+      grid.classList.add("is-switching");
+      catSwitchTimer = setTimeout(() => {
+        renderCatalog();
+        requestAnimationFrame(() => {
+          grid.classList.remove("is-switching");
+          const currentBtn = tabButtons.find((b) => b.dataset.cat === activeCat) || tabButtons[0];
+          positionIndicatorToButton(currentBtn);
+        });
+      }, 150);
     }
 
     tabButtons.forEach((btn) => {
@@ -1868,10 +1923,18 @@ function applyTranslations() {
       loadCartFromStorage();
       await loadCatalog();
       applyTranslations();
-      requestAnimationFrame(() => {
+      const syncIndicator = () => {
         const activeBtn = tabButtons.find((b) => b.dataset.cat === activeCat) || tabButtons[0];
         positionIndicatorToButton(activeBtn);
-      });
+      };
+      requestAnimationFrame(syncIndicator);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncIndicator);
+      }
+      if ("ResizeObserver" in window && tabsBar) {
+        const ro = new ResizeObserver(syncIndicator);
+        ro.observe(tabsBar);
+      }
     })();
   </script>
 </body>
