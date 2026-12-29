@@ -30,13 +30,38 @@
       min-height: 100vh;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: var(--ink);
-      background:
-        radial-gradient(circle at 50% -10%, rgba(229, 213, 195, 0.14), transparent 55%),
-        linear-gradient(180deg, #0e0c0b 0%, #090807 100%);
+      background: linear-gradient(180deg, #0e0c0b 0%, #090807 100%);
       padding: 16px 14px 104px;
       overflow-x: clip;
       width: 100%;
       max-width: 100vw;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 30% 10%, rgba(229, 213, 195, 0.14), transparent 48%),
+        radial-gradient(circle at 75% 25%, rgba(180, 165, 148, 0.08), transparent 52%);
+      will-change: transform, opacity;
+      animation: ambientBgDrift 18s ease-in-out infinite alternate;
+    }
+    @keyframes ambientBgDrift {
+      0% {
+        transform: translate3d(-2%, -1%, 0) scale(1);
+        opacity: 0.85;
+      }
+      50% {
+        transform: translate3d(2%, 2%, 0) scale(1.04);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(-1%, 3%, 0) scale(1.02);
+        opacity: 0.9;
+      }
     }
 
     .app {
@@ -73,7 +98,8 @@
     .settings-fab svg { width: 20px; height: 20px; }
 
     .app {
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      transition: opacity 0.2s ease;
+      contain: layout style;
     }
     body.settings-open .app {
       opacity: 0.28;
@@ -193,7 +219,7 @@
       color: var(--ink);
       text-decoration: none;
       min-width: 0;
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background-color 0.35s ease;
     }
 
     .link-card:hover {
@@ -275,7 +301,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: color 0.22s ease, text-shadow 0.22s ease;
+      transition: color 0.36s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .tab-btn:hover {
@@ -291,12 +317,11 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
+      min-height: 240px;
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .grid.is-switching {
-      opacity: 0;
-      transform: translate3d(0, -14px, 0);
+      opacity: 0.08;
     }
 
     .empty-state {
@@ -1037,12 +1062,17 @@
       overflow: hidden;
     }
 
+    .tabs-bar::before {
+      animation-duration: 6.4s;
+      animation-delay: 0s;
+    }
     .link-card::before {
-      animation-duration: 5.4s;
-      animation-delay: 0.6s;
+      animation-duration: 6.4s;
+      animation-delay: 0s;
     }
     .links-row .link-card:nth-child(2)::before {
-      animation-delay: 2.1s;
+      animation-duration: 6.4s;
+      animation-delay: 0s;
     }
     .pay-option::before {
       animation-duration: 5.0s;
@@ -1848,21 +1878,31 @@ function applyTranslations() {
       catSwitchTimer = setTimeout(() => {
         renderCatalog();
         requestAnimationFrame(() => {
-          grid.classList.remove("is-switching");
-          const currentBtn = tabButtons.find((b) => b.dataset.cat === activeCat) || tabButtons[0];
-          positionIndicatorToButton(currentBtn);
+          requestAnimationFrame(() => {
+            grid.classList.remove("is-switching");
+            const currentBtn = tabButtons.find((b) => b.dataset.cat === activeCat) || tabButtons[0];
+            positionIndicatorToButton(currentBtn);
+          });
         });
-      }, 150);
+      }, 220);
     }
 
     tabButtons.forEach((btn) => {
       btn.addEventListener("click", () => selectCategory(btn.dataset.cat));
     });
 
+    let resizeRaf = null;
     window.addEventListener("resize", () => {
-      const activeBtn = tabButtons.find((b) => b.dataset.cat === activeCat) || tabButtons[0];
-      positionIndicatorToButton(activeBtn);
-    });
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        if (tabIndicator) tabIndicator.style.transition = "none";
+        const activeBtn = tabButtons.find((b) => b.dataset.cat === activeCat) || tabButtons[0];
+        positionIndicatorToButton(activeBtn);
+        requestAnimationFrame(() => {
+          if (tabIndicator) tabIndicator.style.transition = "";
+        });
+      });
+    }, { passive: true });
 
     const checkoutModal = document.getElementById("checkoutModal");
     document.getElementById("openCheckoutBtn").addEventListener("click", openCheckout);
