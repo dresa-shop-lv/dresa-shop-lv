@@ -40,16 +40,16 @@
     body::before {
       content: "";
       position: fixed;
-      inset: -28%;
+      inset: -24%;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(circle at 22% 16%, rgba(229, 213, 195, 0.22), transparent 46%),
-        radial-gradient(circle at 82% 24%, rgba(181, 171, 160, 0.15), transparent 48%),
-        radial-gradient(circle at 52% 82%, rgba(92, 74, 58, 0.24), transparent 54%);
+        radial-gradient(circle at 22% 16%, rgba(229, 213, 195, 0.10), transparent 48%),
+        radial-gradient(circle at 82% 24%, rgba(181, 171, 160, 0.06), transparent 52%),
+        radial-gradient(circle at 52% 82%, rgba(72, 58, 46, 0.14), transparent 58%);
       will-change: transform, opacity;
-      animation: ambientBgDrift 14s ease-in-out infinite alternate;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      animation: ambientBgDrift 16s ease-in-out infinite alternate;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
     }
     .app, .checkout-bar {
       position: relative;
@@ -104,17 +104,38 @@
       place-items: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 0 12px rgba(229, 213, 195, 0.14);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
     }
-    .settings-fab:hover {
-      transform: scale(1.06) rotate(35deg);
-      background: var(--panel-2);
-      border-color: rgba(229, 213, 195, 0.7);
+    @keyframes gearSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes gearOpenBurst {
+      0% { transform: rotate(0deg) scale(1); }
+      55% { transform: rotate(150deg) scale(1.12); }
+      100% { transform: rotate(180deg) scale(1); }
+    }
+    @keyframes gearCloseBurst {
+      0% { transform: rotate(180deg) scale(1.06); }
+      55% { transform: rotate(30deg) scale(0.94); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .settings-fab:hover svg {
+      animation: gearSpinSlow 3.6s linear infinite;
     }
     .settings-fab.is-open {
-      transform: rotate(180deg) scale(1.04);
-      background: var(--accent);
-      color: #14110e;
+      border-color: rgba(229, 213, 195, 0.75);
+      box-shadow: 0 0 22px rgba(229, 213, 195, 0.34);
+    }
+    .settings-fab.is-open svg {
+      animation: gearSpinSlow 6.5s linear infinite;
+    }
+    .settings-fab.anim-opening svg {
+      animation: gearOpenBurst 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+    }
+    .settings-fab.anim-closing svg {
+      animation: gearCloseBurst 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
     }
     .settings-fab svg { width: 20px; height: 20px; }
 
@@ -123,8 +144,7 @@
       contain: layout style;
     }
     body.settings-open .app {
-      opacity: 0.28;
-      transform: translate3d(0, 0, 0) scale(0.985);
+      opacity: 0.22;
       pointer-events: none;
     }
 
@@ -503,31 +523,100 @@
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(6px);
-      display: flex;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 60;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .backdrop.open {
+      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .backdrop.closing {
+      display: flex;
+      opacity: 0;
+      pointer-events: none;
+    }
 
+    @keyframes modalNeonBorder {
+      0%, 100% {
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 14px rgba(229, 213, 195, 0.14);
+        border-color: rgba(229, 213, 195, 0.26);
+      }
+      50% {
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 26px rgba(229, 213, 195, 0.30);
+        border-color: rgba(229, 213, 195, 0.48);
+      }
+    }
+    @keyframes modalRevealOpen {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 16px, 0) scale(0.94);
+        clip-path: inset(10% 4% 10% 4% round 22px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        clip-path: inset(0% 0% 0% 0% round 22px);
+      }
+    }
+    @keyframes modalRevealClose {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        clip-path: inset(0% 0% 0% 0% round 22px);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0) scale(0.95);
+        clip-path: inset(12% 6% 12% 6% round 22px);
+      }
+    }
     .modal {
+      position: relative;
+      overflow-x: hidden;
       width: min(460px, 100%);
       max-height: 88vh;
       overflow-y: auto;
-      background: #171412;
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      background: linear-gradient(180deg, #1b1714 0%, #14110f 100%);
+      border: 1px solid rgba(229, 213, 195, 0.28);
+      border-radius: 22px;
       padding: 18px;
-      transform: translateY(18px) scale(0.96);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.96);
+      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .backdrop.open .modal { transform: translateY(0) scale(1); }
+    .modal::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 38%;
+      background: linear-gradient(
+        90deg,
+        rgba(229, 213, 195, 0) 0%,
+        rgba(229, 213, 195, 0.09) 50%,
+        rgba(229, 213, 195, 0) 100%
+      );
+      pointer-events: none;
+      animation: softNeonSweep 6.8s ease-in-out infinite;
+    }
+    .backdrop.open .modal {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      animation: modalRevealOpen 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards, modalNeonBorder 4.6s ease-in-out 0.34s infinite;
+    }
+    .backdrop.closing .modal {
+      animation: modalRevealClose 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
 
     .lang-list {
       margin-top: 12px;
@@ -626,40 +715,81 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(9, 8, 7, 0.58);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(9, 8, 7, 0.66);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .lang-overlay.active {
       opacity: 1;
       pointer-events: auto;
     }
+    @keyframes langCardPulse {
+      0%, 100% {
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.68), 0 0 16px rgba(229, 213, 195, 0.16);
+        border-color: rgba(229, 213, 195, 0.30);
+      }
+      50% {
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.74), 0 0 28px rgba(229, 213, 195, 0.32);
+        border-color: rgba(229, 213, 195, 0.50);
+      }
+    }
     .lang-card {
-      width: min(380px, 100%);
-      background: rgba(24, 21, 18, 0.94);
-      border: 1px solid rgba(229, 213, 195, 0.35);
-      border-radius: 20px;
-      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+      width: min(390px, 100%);
+      background: linear-gradient(180deg, rgba(28, 23, 19, 0.97) 0%, rgba(18, 15, 13, 0.98) 100%);
+      border: 1px solid rgba(229, 213, 195, 0.32);
+      border-radius: 22px;
+      padding: 26px 22px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      transform: translate3d(0, 12px, 0) scale(0.95);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: langCardPulse 3.8s ease-in-out infinite;
+    }
+    .lang-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 44%;
+      background: linear-gradient(
+        90deg,
+        rgba(229, 213, 195, 0) 0%,
+        rgba(229, 213, 195, 0.14) 50%,
+        rgba(229, 213, 195, 0) 100%
+      );
+      pointer-events: none;
+      animation: softNeonSweep 4.8s ease-in-out infinite;
+    }
+    .lang-overlay.active .lang-card {
+      transform: translate3d(0, 0, 0) scale(1);
     }
     .lang-card-ru {
+      position: relative;
+      z-index: 1;
       font-size: 17px;
       font-weight: 750;
       color: var(--ink);
+      letter-spacing: 0.2px;
       margin-bottom: 4px;
+      text-shadow: 0 0 14px rgba(229, 213, 195, 0.22);
     }
     .lang-spinner {
-      width: 34px;
-      height: 34px;
+      position: relative;
+      z-index: 1;
+      width: 38px;
+      height: 38px;
       margin: 18px auto 0;
       border-radius: 50%;
-      border: 3px solid rgba(229, 213, 195, 0.22);
-      border-top-color: var(--ink);
-      animation: langSpin 0.75s linear infinite;
+      border: 2.5px solid rgba(229, 213, 195, 0.18);
+      border-top-color: var(--accent);
+      border-right-color: rgba(229, 213, 195, 0.65);
+      box-shadow: 0 0 16px rgba(229, 213, 195, 0.28);
+      animation: langSpin 0.85s cubic-bezier(0.45, 0.15, 0.55, 0.85) infinite;
     }
     @keyframes langSpin {
       to { transform: rotate(360deg); }
@@ -1056,65 +1186,60 @@
     }
 
     .tabs-bar::before,
-    .link-card::before,
-    .pay-option::before,
-    .primary-btn::before {
+    .link-card::before {
       content: "";
       position: absolute;
       top: 0;
       bottom: 0;
       left: 0;
-      width: 42%;
+      width: 36%;
       background: linear-gradient(
         90deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.14) 50%,
-        rgba(255, 255, 255, 0) 100%
+        rgba(229, 213, 195, 0) 0%,
+        rgba(229, 213, 195, 0.08) 50%,
+        rgba(229, 213, 195, 0) 100%
       );
       pointer-events: none;
       z-index: 0;
-      animation: softNeonSweep 4.8s ease-in-out infinite;
+      animation: softNeonSweep 7.2s ease-in-out infinite;
     }
 
-    .link-card,
-    .pay-option,
-    .primary-btn {
+    .link-card {
       position: relative;
       overflow: hidden;
     }
 
-    .tabs-bar::before {
-      animation-duration: 6.4s;
-      animation-delay: 0s;
+    /* Settings & modal controls: calm, non-breaking glow synced with palette */
+    .lang-option,
+    .pay-option,
+    .primary-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease;
     }
-    .link-card::before {
-      animation-duration: 6.4s;
-      animation-delay: 0s;
+    .lang-option:hover,
+    .pay-option:hover {
+      transform: translate3d(2px, 0, 0);
+      border-color: rgba(229, 213, 195, 0.42);
+      box-shadow: 0 0 14px rgba(229, 213, 195, 0.16);
     }
-    .links-row .link-card:nth-child(2)::before {
-      animation-duration: 6.4s;
-      animation-delay: 0s;
+    .lang-option.active,
+    .pay-option.active {
+      box-shadow: 0 0 18px rgba(229, 213, 195, 0.30);
     }
-    .pay-option::before {
-      animation-duration: 5.0s;
-      animation-delay: 0.3s;
+    .modal .ghost-btn {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
     }
-    .pay-option.active::before {
-      background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.38) 50%,
-        rgba(255, 255, 255, 0) 100%
-      );
+    .modal .ghost-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(229, 213, 195, 0.45);
+      box-shadow: 0 0 14px rgba(229, 213, 195, 0.18);
     }
-    .primary-btn::before {
-      animation-duration: 4.2s;
-      background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.42) 50%,
-        rgba(255, 255, 255, 0) 100%
-      );
+    .modal .primary-btn {
+      box-shadow: 0 0 12px rgba(229, 213, 195, 0.18);
+    }
+    .modal .primary-btn:hover {
+      box-shadow: 0 0 18px rgba(229, 213, 195, 0.32);
     }
 
     /* Soft pulsing white border glow on .tabs-bar and .link-card */
@@ -1809,17 +1934,55 @@ function applyTranslations() {
 
     const settingsModal = document.getElementById("settingsModal");
     const openSettingsBtn = document.getElementById("openSettingsBtn");
+    let settingsCloseTimer = null;
     function openSettings() {
+      if (!settingsModal) return;
+      if (settingsCloseTimer) {
+        clearTimeout(settingsCloseTimer);
+        settingsCloseTimer = null;
+      }
       updateLangButtons();
+      settingsModal.classList.remove("closing");
       settingsModal.classList.add("open");
       document.body.classList.add("settings-open");
-      openSettingsBtn.classList.add("is-open");
+      if (openSettingsBtn) {
+        openSettingsBtn.classList.remove("anim-closing");
+        openSettingsBtn.classList.remove("anim-opening");
+        void openSettingsBtn.offsetWidth;
+        openSettingsBtn.classList.add("is-open", "anim-opening");
+        setTimeout(() => {
+          if (openSettingsBtn) openSettingsBtn.classList.remove("anim-opening");
+        }, 440);
+      }
     }
     function closeSettings() {
+      if (!settingsModal) return;
+      if (!settingsModal.classList.contains("open") && !settingsModal.classList.contains("closing")) return;
       settingsModal.classList.remove("open");
+      settingsModal.classList.add("closing");
       document.body.classList.remove("settings-open");
-      openSettingsBtn.classList.remove("is-open");
+      if (openSettingsBtn) {
+        openSettingsBtn.classList.remove("is-open", "anim-opening", "anim-closing");
+        void openSettingsBtn.offsetWidth;
+        openSettingsBtn.classList.add("anim-closing");
+      }
+      if (settingsCloseTimer) clearTimeout(settingsCloseTimer);
+      settingsCloseTimer = setTimeout(() => {
+        settingsModal.classList.remove("closing");
+        if (openSettingsBtn) openSettingsBtn.classList.remove("anim-closing");
+        settingsCloseTimer = null;
+      }, 300);
     }
+    if (settingsModal) {
+      settingsModal.addEventListener("click", (e) => {
+        if (e.target === settingsModal) closeSettings();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && settingsModal && settingsModal.classList.contains("open")) {
+        closeSettings();
+      }
+    });
     openSettingsBtn.addEventListener("click", openSettings);
     document.getElementById("closeSettingsBtn").addEventListener("click", closeSettings);
     settingsModal.addEventListener("click", (e) => { if (e.target === settingsModal) closeSettings(); });
