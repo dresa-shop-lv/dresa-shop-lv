@@ -65,10 +65,12 @@
     }
     .settings-fab svg { width: 20px; height: 20px; }
 
+    .app {
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
     body.settings-open .app {
-      opacity: 0.22;
-      transform: scale(0.98);
-      filter: blur(8px);
+      opacity: 0.28;
+      transform: translate3d(0, 0, 0) scale(0.985);
       pointer-events: none;
     }
 
@@ -204,40 +206,30 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       align-items: center;
-      gap: 2px;
-      padding: 6px;
+      gap: 4px;
+      padding: 5px;
       border-radius: 999px;
-      background: rgba(14, 12, 10, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(16, 14, 12, 0.96);
       border: 1px solid var(--border);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
       user-select: none;
+      overflow: hidden;
+      contain: layout style;
     }
     .tab-indicator {
       position: absolute;
-      top: 6px;
-      bottom: 6px;
+      top: 5px;
+      bottom: 5px;
       left: 0;
       width: 80px;
       border-radius: 999px;
       background: #f5efe6;
-      box-shadow:
-        0 0 18px rgba(255, 255, 255, 0.45),
-        0 6px 18px rgba(229, 213, 195, 0.35);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      transform: translate3d(0, 0, 0);
+      will-change: transform, width;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
       z-index: 1;
-    }
-    .tab-indicator::after {
-      content: "";
-      position: absolute;
-      left: 14%;
-      right: 14%;
-      bottom: -5px;
-      height: 3px;
-      border-radius: 999px;
-      background: #ffffff;
-      box-shadow: 0 0 12px rgba(255, 255, 255, 0.95);
     }
 
     .tab-btn {
@@ -540,8 +532,8 @@
       justify-content: center;
       padding: 20px;
       background: rgba(9, 8, 7, 0.58);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.28s ease;
@@ -587,8 +579,8 @@
       justify-content: center;
       padding: 20px;
       background: rgba(9, 8, 7, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       pointer-events: auto;
       user-select: none;
     }
@@ -620,7 +612,7 @@
     body.site-locked .settings-fab,
     body.site-locked .checkout-bar,
     body.site-locked .backdrop {
-      filter: blur(10px);
+      filter: blur(4px);
       pointer-events: none !important;
     }
 
@@ -825,8 +817,8 @@
       justify-content: center;
       padding: 18px;
       background: rgba(8, 7, 6, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -940,6 +932,15 @@
       .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
       .modal { width: min(680px, 100%); }
       .checkout-bar { width: min(880px, calc(100% - 32px)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
@@ -1356,8 +1357,7 @@ function applyTranslations() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("in-view");
-          } else {
-            entry.target.classList.remove("in-view");
+            observer.unobserve(entry.target);
           }
         });
       }, { threshold: 0.08, rootMargin: "0px 0px -10px 0px" });
@@ -1385,7 +1385,7 @@ function applyTranslations() {
         const rawImgs = Array.isArray(p.imgs) && p.imgs.length ? p.imgs : (Array.isArray(p.images) && p.images.length ? p.images : (p.img || p.image ? [p.img || p.image] : []));
         const imgs = rawImgs.map(safeUrl).filter(Boolean);
         const multi = imgs.length > 1;
-        const slidesHtml = imgs.map((u) => `<div class="carousel-slide"><img src="${u}" alt="${title}" loading="lazy" /></div>`).join("");
+        const slidesHtml = imgs.map((u) => `<div class="carousel-slide"><img src="${u}" alt="${title}" loading="lazy" decoding="async" /></div>`).join("");
         const dotsHtml = multi ? `<div class="carousel-dots">${imgs.map((_, i) => `<span class="carousel-dot${i === 0 ? " active" : ""}"></span>`).join("")}</div>` : "";
         const navHtml = multi
           ? `<button class="carousel-nav carousel-prev" type="button" aria-label="Prev" onclick="event.stopPropagation(); moveSlide(${p.id}, -1)">‹</button>` +
@@ -1855,10 +1855,13 @@ function applyTranslations() {
     }
 
     setInterval(() => {
-      if (document.visibilityState === "visible") {
+      const modalOpen = Boolean(
+        document.querySelector(".backdrop.open, .product-zoom-backdrop.open")
+      );
+      if (document.visibilityState === "visible" && !modalOpen) {
         syncStoreNow(false);
       }
-    }, 3000);
+    }, 20000);
 
     (async function init() {
       await loadSiteStatus();
