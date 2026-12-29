@@ -1,6 +1,6 @@
 {
   "updated_by": 7576941360,
-  "action": "status:online",
-  "target": "status.json",
-  "ts": 1798542892
+  "action": "batch_add:1",
+  "target": "products.json",
+  "ts": 1798543035
 }
