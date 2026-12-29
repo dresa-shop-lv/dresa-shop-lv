@@ -58,15 +58,15 @@
     @keyframes ambientBgDrift {
       0% {
         transform: translate3d(-3.5%, -2.5%, 0) scale(1);
-        opacity: 0.82;
+        opacity: 0.86;
       }
       50% {
-        transform: translate3d(3.5%, 2%, 0) scale(1.06);
+        transform: translate3d(3.5%, 2%, 0) scale(1.05);
         opacity: 1;
       }
       100% {
-        transform: translate3d(-2%, 3.5%, 0) scale(1.04);
-        opacity: 0.88;
+        transform: translate3d(-2%, 3.5%, 0) scale(1.03);
+        opacity: 0.90;
       }
     }
     body[data-bg-mood="all"]::before {
@@ -1309,6 +1309,37 @@
       }
     }
 
+  
+    /* High-FPS (120Hz) compositing & smooth frame pacing */
+    .tabs-bar,
+    .tabs-bar::before,
+    .link-card,
+    .link-card::before,
+    .modal::before,
+    .lang-card::before,
+    .lang-spinner,
+    .settings-fab svg {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform, opacity;
+    }
+    .grid,
+    .card,
+    .modal,
+    .lang-card {
+      content-visibility: auto;
+      contain-intrinsic-size: 300px;
+    }
+    .modal,
+    .lang-card {
+      content-visibility: visible;
+    }
+    body.tab-hidden *,
+    body.tab-hidden *::before,
+    body.tab-hidden *::after {
+      animation-play-state: paused !important;
+    }
+
   </style>
 </head>
 <body>
@@ -2349,6 +2380,19 @@ function applyTranslations() {
         const obs = new MutationObserver(() => applyImgHints());
         obs.observe(gridEl, { childList: true, subtree: true });
       }
+    })();
+</script>
+<script>
+    (function setupHighFpsLifecycle() {
+      const syncVisibility = () => {
+        if (document.hidden) {
+          document.body.classList.add("tab-hidden");
+        } else {
+          document.body.classList.remove("tab-hidden");
+        }
+      };
+      document.addEventListener("visibilitychange", syncVisibility, { passive: true });
+      syncVisibility();
     })();
 </script>
 </body>
