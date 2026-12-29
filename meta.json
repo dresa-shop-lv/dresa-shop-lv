@@ -1,6 +1,6 @@
 {
   "updated_by": 7743825399,
-  "action": "status:maintenance",
+  "action": "status:online",
   "target": "status.json",
-  "ts": 1798559732
+  "ts": 1798559740
 }
