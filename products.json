@@ -67,5 +67,28 @@
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_513585_7576941360_1_2.jpg",
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_513585_7576941360_1_3.jpg"
     ]
+  },
+  {
+    "id": 4,
+    "cat": "clothes",
+    "title": "⭐️POLO RALPH LAUREN⭐️",
+    "title_i18n": {
+      "ru": "⭐️POLO RALPH LAUREN⭐️",
+      "en": "⭐️POLO RALPH LAUREN⭐️",
+      "lv": "⭐️POLO RALPH LAUREN⭐️"
+    },
+    "desc": "⭐️POLO RALPH LAUREN⭐️\n\n\nSize: M✅\n\n\nPrice: 90€💸\n\n\n‼️REPLICA‼️\n\n\nFor order/ для заказа: @ramilkalv",
+    "desc_i18n": {
+      "ru": "⭐️POLO RALPH LAUREN⭐️\n\n\nSize: M✅\n\n\nPrice: 90€💸\n\n\n‼️REPLICA‼️\n\n\nFor order/ для заказа: @ramilkalv",
+      "en": "⭐️POLO RALPH LAUREN⭐️\n\n\nSize: M✅\n\n\nPrice: €90💸\n\n\n‼️REPLICA‼️\n\n\nTo place an order: @ramilkalv",
+      "lv": "⭐️POLO RALPH LAUREN⭐️\n\n\nIzmērs: M✅\n\n\nCena: 90 €💸\n\n\n‼️REPLIKA‼️\n\n\nFor order/ lai veiktu pasūtījumu: @ramilkalv"
+    },
+    "price": 90,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_599415_7576941360_1_1.jpg",
+    "imgs": [
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_599415_7576941360_1_1.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_599415_7576941360_1_2.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_599415_7576941360_1_3.jpg"
+    ]
   }
 ]
