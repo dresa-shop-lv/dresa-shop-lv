@@ -89,5 +89,31 @@
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_599415_7576941360_1_2.jpg",
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_599415_7576941360_1_3.jpg"
     ]
+  },
+  {
+    "id": 5,
+    "cat": "accessories",
+    "title": "⭐️NIKE⭐️",
+    "title_i18n": {
+      "ru": "⭐️NIKE⭐️",
+      "en": "⭐️NIKE⭐️",
+      "lv": "⭐️NIKE⭐️"
+    },
+    "desc": "⭐️NIKE⭐️\n\nOne Size✅\n\nPrice: 33€💸\n\n\n‼️REPLICA‼️\n\n(Дата/время/год уже настроены)✅ (Datums/laiks/gads jau ir iestatīti) ✅\n\n\nFor order/ для заказа:@ramilkalv",
+    "desc_i18n": {
+      "ru": "⭐️NIKE⭐️\n\nOne Size✅\n\nPrice: 33€💸\n\n\n‼️REPLICA‼️\n\n(Дата/время/год уже настроены)✅ (Datums/laiks/gads jau ir iestatīti) ✅\n\n\nFor order/ для заказа:@ramilkalv",
+      "en": "⭐️NIKE⭐️\n\nOne Size✅\n\nPrice: €33💸\n\n\n‼️REPLICA‼️\n\n(Date/time/year are already set)✅ (Datums/laiks/gads jau ir iestatīti) ✅\n\n\nTo place an order:@ramilkalv",
+      "lv": "⭐️NIKE⭐️\n\nViens izmērs✅\n\nCena: 33 €💸\n\n\n‼️REPLIKA‼️\n\n(Datums/laiks/gads jau ir iestatīti)✅ (Datums/laiks/gads jau ir iestatīti) ✅\n\n\nFor order/ lai veiktu pasūtījumu:@ramilkalv"
+    },
+    "price": 33,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_694815_7576941360_1_1.jpg",
+    "imgs": [
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_694815_7576941360_1_1.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_694815_7576941360_1_2.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_694815_7576941360_1_3.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_694815_7576941360_1_4.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_694815_7576941360_1_5.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_694815_7576941360_1_6.jpg"
+    ]
   }
 ]
