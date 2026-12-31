@@ -139,5 +139,31 @@
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_695476_7576941360_1_3.jpg",
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_695476_7576941360_1_4.jpg"
     ]
+  },
+  {
+    "id": 7,
+    "cat": "clothes",
+    "title": "Americanos Original Jeans (SPD 102), клёш (женские)",
+    "title_i18n": {
+      "ru": "Americanos Original Jeans (SPD 102), клёш (женские)",
+      "en": "Americanos Original Jeans (SPD 102), flared (women's)",
+      "lv": "Americanos Original Jeans (SPD 102), paplatināti (sieviešu)"
+    },
+    "desc": "Americanos Original Jeans (SPD 102), клёш (женские)\n\n\nSize: W29 L32 (fotos)\n\n\nPrice: 25€💸\n\n\n✅ORIGINAL✅\n\n\nFor order/ для заказа: @ramilkalv",
+    "desc_i18n": {
+      "ru": "Americanos Original Jeans (SPD 102), клёш (женские)\n\n\nSize: W29 L32 (fotos)\n\n\nPrice: 25€💸\n\n\n✅ORIGINAL✅\n\n\nFor order/ для заказа: @ramilkalv",
+      "en": "Americanos Original Jeans (SPD 102), flared (women's)\n\n\nSize: W29 L32 (photos)\n\n\nPrice: €25💸\n\n\n✅ORIGINAL✅\n\n\nTo place an order: @ramilkalv",
+      "lv": "Americanos Original Jeans (SPD 102), paplašināti (sieviešu)\n\n\nIzmērs: W29 L32 (foto)\n\n\nCena: 25 €💸\n\n\n✅ORIĢINĀLS✅\n\n\nFor order/ lai veiktu pasūtījumu: @ramilkalv"
+    },
+    "price": 20,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_696259_7576941360_1_1.jpg",
+    "imgs": [
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_696259_7576941360_1_1.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_696259_7576941360_1_2.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_696259_7576941360_1_3.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_696259_7576941360_1_4.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_696259_7576941360_1_5.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_696259_7576941360_1_6.jpg"
+    ]
   }
 ]
