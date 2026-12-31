@@ -115,5 +115,29 @@
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_694815_7576941360_1_5.jpg",
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_694815_7576941360_1_6.jpg"
     ]
+  },
+  {
+    "id": 6,
+    "cat": "clothes",
+    "title": "⭐️C.P. COMPANY⭐️",
+    "title_i18n": {
+      "ru": "⭐️C.P. COMPANY⭐️",
+      "en": "⭐️C.P. COMPANY⭐️",
+      "lv": "⭐️C.P. COMPANY⭐️"
+    },
+    "desc": "⭐️C.P. COMPANY⭐️\n\n\nSize: L✅\n\n\nPrice: 75€💸\n\n\n‼️REPLICA‼️\n\n\nFor order/ для заказа: @ramilkalv",
+    "desc_i18n": {
+      "ru": "⭐️C.P. COMPANY⭐️\n\n\nSize: L✅\n\n\nPrice: 75€💸\n\n\n‼️REPLICA‼️\n\n\nFor order/ для заказа: @ramilkalv",
+      "en": "⭐️C.P. COMPANY⭐️\n\n\nSize: L✅\n\n\nPrice: €75💸\n\n\n‼️REPLICA‼️\n\n\nTo place an order: @ramilkalv",
+      "lv": "⭐️C.P. COMPANY⭐️\n\n\nIzmērs: L✅\n\n\nCena: 75 €💸\n\n\n‼️REPLIKA‼️\n\n\nFor order/ pasūtīšanai: @ramilkalv"
+    },
+    "price": 75,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_695476_7576941360_1_1.jpg",
+    "imgs": [
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_695476_7576941360_1_1.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_695476_7576941360_1_2.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_695476_7576941360_1_3.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_695476_7576941360_1_4.jpg"
+    ]
   }
 ]
