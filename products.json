@@ -165,5 +165,32 @@
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_696259_7576941360_1_5.jpg",
       "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_696259_7576941360_1_6.jpg"
     ]
+  },
+  {
+    "id": 8,
+    "cat": "accessories",
+    "title": "⭐️GUCCI⭐️",
+    "title_i18n": {
+      "ru": "⭐️ГУЧЧИ⭐️",
+      "en": "⭐️GUCCI⭐️",
+      "lv": "⭐️GUCCI⭐️"
+    },
+    "desc": "✅ORIGINAL✅\n\n\nCondition: Очень хорошие (имеют не большие потертости)\n\n\nFor order/ для заказа: @ramilkalv",
+    "desc_i18n": {
+      "ru": "✅ORIGINAL✅\n\n\nCondition: Очень хорошие (имеют не большие потертости)\n\n\nFor order/ для заказа: @ramilkalv",
+      "en": "✅ORIGINAL✅\n\n\nCondition: Very good (no major wear)\n\n\nFor order/ for ordering: @ramilkalv",
+      "lv": "✅ORIĢINĀLS✅\n\n\nStāvoklis: ļoti labs (bez liela nolietojuma)\n\n\nPasūtīšanai/ pasūtīšanai: @ramilkalv"
+    },
+    "price": 70,
+    "img": "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_701828_7576941360_1_1.jpg",
+    "imgs": [
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_701828_7576941360_1_1.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_701828_7576941360_1_2.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_701828_7576941360_1_3.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_701828_7576941360_1_4.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_701828_7576941360_1_5.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_701828_7576941360_1_6.jpg",
+      "https://raw.githubusercontent.com/dresa-shop-lv/dresa-shop-lv/main/images/product_701828_7576941360_1_7.jpg"
+    ]
   }
 ]
